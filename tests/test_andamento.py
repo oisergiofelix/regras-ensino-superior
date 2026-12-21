@@ -85,3 +85,14 @@ def test_pagina_inicial_sai_com_a_arvore_pronta(tmp_path):
     assert "Decreto de exemplo" in antes_do_script and "extraindo #9" in antes_do_script
     assert "21 de dezembro de 2026" in antes_do_script
     assert "<loc>https://oisergiofelix.github.io/regras-ensino-superior/</loc>" in mapa_do_site()
+    assert "/regras/x.md</loc>" in mapa_do_site(["regras/x.md"])
+
+
+def test_regras_saem_em_texto_no_html():
+    from andamento import _regra_html
+    html_ = _regra_html({"id": "RA-DOC-900", "titulo": "A <b>", "enunciado": "Texto da regra.", "status": "historica",
+                         "confianca": "media", "conferido_em": "2026-12-21", "vigente_desde": None, "url": "u",
+                         "base_legal": [{"norma": "LDB", "artigo": "Art. 52", "url": "a"}],
+                         "fontes": [{"titulo": "Lei", "url": "f"}]})
+    assert 'id="RA-DOC-900"' in html_ and "A &lt;b&gt;" in html_
+    assert "Situação: histórica" in html_ and "LDB, Art. 52" in html_

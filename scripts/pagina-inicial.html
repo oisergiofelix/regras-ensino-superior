@@ -13,23 +13,31 @@
 <meta property="og:title" content="Regras Abertas do Ensino Superior">
 <meta property="og:description" content="Cada regra com o artigo de lei, a vigência e a data de conferência.">
 <meta property="og:url" content="https://oisergiofelix.github.io/regras-ensino-superior/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://oisergiofelix.github.io/regras-ensino-superior/compartilhamento.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Regras Abertas do Ensino Superior: cada regra com o artigo da lei, a vigência e a data de conferência.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#123f8c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='6' fill='%23123f8c'/%3E%3Cpath d='M8 26h8v10H8zM18 18h8v18h-8z' fill='%23fff'/%3E%3Cpath d='M28 9h8v27h-8z' fill='%23f2b705'/%3E%3C/svg%3E">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="llms-full.txt" title="Base completa em texto">
+<link rel="alternate" type="application/json" href="regras.json" title="Regras em JSON">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Public+Sans:wght@400..700&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Public+Sans:wght@400..700&display=swap"></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Regras Abertas do Ensino Superior","description":"Regras de gestão acadêmica do ensino superior privado brasileiro, com fonte, vigência e histórico.","url":"https://oisergiofelix.github.io/regras-ensino-superior/","inLanguage":"pt-BR","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Person","name":"Sérgio Felix","url":"https://www.linkedin.com/in/oisergiofelix"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://oisergiofelix.github.io/regras-ensino-superior/regras.json"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Regras Abertas do Ensino Superior","description":"Regras de gestão acadêmica do ensino superior privado brasileiro, com fonte, vigência e histórico.","url":"https://oisergiofelix.github.io/regras-ensino-superior/","inLanguage":"pt-BR","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Person","name":"Sérgio Felix","url":"https://www.linkedin.com/in/oisergiofelix"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/plain","contentUrl":"https://oisergiofelix.github.io/regras-ensino-superior/llms.txt"},{"@type":"DataDownload","encodingFormat":"text/plain","contentUrl":"https://oisergiofelix.github.io/regras-ensino-superior/llms-full.txt"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://oisergiofelix.github.io/regras-ensino-superior/regras.json"}]}</script>
 <style>
+@font-face{font-family:"Serif reserva";src:local("Georgia");size-adjust:80%;ascent-override:129.5%;descent-override:42%;line-gap-override:0%}
+@font-face{font-family:"Sans reserva";src:local("Arial");size-adjust:103%;ascent-override:92%;descent-override:22%;line-gap-override:0%}
 :root{color-scheme:light;--azul:#123f8c;--azul2:#0d2f6b;--ceu:#e8eef8;--ceu2:#d4e0f2;--ouro:#f2b705;--ink:#16202e;--mute:#5b6472;--fio:#dfe3ea;--fundo:#f6f7f9;--ok:#1f7a45;--terra:#b9472a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Public Sans","Sans reserva",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--azul);text-underline-offset:3px}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;margin:0;line-height:1.08;letter-spacing:-.01em}
+h1,h2,h3{font-family:"Source Serif 4","Serif reserva",Georgia,serif;font-weight:600;margin:0;line-height:1.08;letter-spacing:-.01em}
 h1{font-size:clamp(40px,5.6vw,68px)}
 h2{font-size:clamp(32px,3.8vw,46px)}
 h3{font-size:24px}
@@ -44,7 +52,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .cab.rolou{box-shadow:0 8px 24px -12px rgba(13,47,107,.55)}
 .cab .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
 .brasao{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;margin-right:auto;flex:none}
-.brasao b{display:block;font-family:"Source Serif 4";font-size:21px;font-weight:600;line-height:1.05}
+.brasao b{display:block;font-family:"Source Serif 4","Serif reserva",serif;font-size:21px;font-weight:600;line-height:1.05}
 .brasao small{display:block;font-size:13px;opacity:.8;line-height:1.2}
 .menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .menu a{flex:none;color:#fff;text-decoration:none;font-weight:500;font-size:15.5px;padding:10px 12px;border-bottom:3px solid transparent}
@@ -122,15 +130,23 @@ html:not(.js) .menu{position:static;visibility:visible;opacity:1;transform:none}
 @media(max-width:960px){.usos{grid-template-columns:minmax(0,1fr)}}
 .uso{background:#fff;border:1px solid var(--fio);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
 .uso .topo{padding:22px 22px 14px}
-.uso .topo b{display:block;font-family:"Source Serif 4";font-size:22px;font-weight:600}
+.uso .topo b{display:block;font-family:"Source Serif 4","Serif reserva",serif;font-size:22px;font-weight:600}
 .uso .topo span{color:var(--mute);font-size:15px}
 .uso pre{margin:0 14px;padding:14px;background:var(--ceu);border-radius:8px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;color:var(--azul2)}
 .uso button{margin:14px 22px 20px;align-self:flex-start;font:inherit;font-weight:600;font-size:15px;min-height:42px;padding:0 18px;border-radius:6px;border:2px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer}
 .uso button:hover{background:var(--azul);color:#fff}
 
+/* lista de regras */
+#regras{padding:0 0 8px}
+.todas{border-block:1px solid var(--fio)}
+.todas summary{cursor:pointer;min-height:60px;display:flex;align-items:center;font-weight:600;color:var(--azul)}
+.todas article{padding:16px 0;border-top:1px solid var(--fio);max-width:52em;overflow-wrap:anywhere}
+.todas h3{font-size:19px;margin-bottom:6px}
+.todas article p+p{margin-top:6px;font-size:14.5px;color:var(--mute)}
+
 /* roadmap */
 .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.numeros b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(40px,5vw,60px);font-weight:600;line-height:1;color:var(--azul);font-variant-numeric:tabular-nums}
+.numeros b{display:block;font-family:"Source Serif 4","Serif reserva",Georgia,serif;font-size:clamp(40px,5vw,60px);font-weight:600;line-height:1;color:var(--azul);font-variant-numeric:tabular-nums}
 .numeros span{display:block;margin-top:6px;font-size:15px}
 @media(max-width:640px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .trilho{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--fio);margin:32px 0 12px}
@@ -143,9 +159,9 @@ html:not(.js) .menu{position:static;visibility:visible;opacity:1;transform:none}
 .filtros button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border:1px solid var(--fio);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
 .filtros button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
 .arvore{background:#fff;border:1px solid var(--fio);border-radius:10px;padding:4px clamp(12px,2vw,28px) 8px}
-.ramo summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:56px;font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:600;color:var(--azul);border-bottom:2px solid var(--azul)}
+.ramo summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:56px;font-family:"Source Serif 4","Serif reserva",Georgia,serif;font-size:19px;font-weight:600;color:var(--azul);border-bottom:2px solid var(--azul)}
 .ramo summary::-webkit-details-marker{display:none}
-.ramo summary span{font:600 13px "Public Sans",system-ui,sans-serif;background:var(--ceu);border-radius:999px;padding:1px 9px}
+.ramo summary span{font:600 13px "Public Sans","Sans reserva",system-ui,sans-serif;background:var(--ceu);border-radius:999px;padding:1px 9px}
 .ramo summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s;flex:none}
 .ramo[open] summary::after{transform:rotate(225deg)}
 .no{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:10px 0 10px calc(var(--n)*clamp(14px,2.4vw,22px));border-bottom:1px solid var(--fio);position:relative;overflow-wrap:anywhere}
@@ -198,7 +214,7 @@ a.chip:hover{transform:translateY(-2px);box-shadow:0 6px 12px -8px rgba(13,47,10
 .abre .lede{animation-delay:.08s}.abre .caixa{animation-delay:.16s}
 .folha svg{animation:sobe .8s .1s cubic-bezier(.2,.7,.2,1) backwards}
 .grifo{transform-box:fill-box;transform-origin:left;animation:grifa .7s .7s cubic-bezier(.4,0,.2,1) backwards}
-.fio{animation:corre 1.2s linear infinite,surge .4s 1.3s backwards}
+.fio{animation:surge .5s 1.3s backwards}
 .ficha{animation:sobe .6s 1.5s cubic-bezier(.2,.7,.2,1) backwards}
 .res li{animation:sobe .3s backwards}
 .res li:nth-child(2){animation-delay:.04s}.res li:nth-child(3){animation-delay:.08s}.res li:nth-child(4){animation-delay:.12s}.res li:nth-child(5){animation-delay:.16s}
@@ -210,14 +226,13 @@ a.chip:hover{transform:translateY(-2px);box-shadow:0 6px 12px -8px rgba(13,47,10
 }
 @keyframes sobe{from{opacity:0;transform:translateY(16px)}}
 @keyframes grifa{from{transform:scaleX(0)}}
-@keyframes corre{to{stroke-dashoffset:-20}}
 @keyframes surge{from{opacity:0}}
 </style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="cab"><div class="wrap">
-  <a class="brasao" href="#inicio" aria-label="Regras Abertas do Ensino Superior, início">
+  <a class="brasao" href="#inicio">
     <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#fff"/><rect x="8" y="26" width="8" height="10" fill="#123f8c"/><rect x="18" y="18" width="8" height="18" fill="#123f8c"/><rect x="28" y="9" width="8" height="27" fill="#f2b705"/></svg>
     <span><b>Regras Abertas</b><small>do Ensino Superior</small></span>
   </a>
@@ -317,6 +332,13 @@ a.chip:hover{transform:translateY(-2px);box-shadow:0 6px 12px -8px rgba(13,47,10
     <div class="uso"><div class="topo"><b>No seu código</b><span>Todas as regras em um JSON.</span></div><pre id="u2"></pre><button data-copia="u2">Copiar código</button></div>
     <div class="uso"><div class="topo"><b>Na leitura</b><span>Um arquivo por regra no GitHub, com o histórico.</span></div><pre id="u3"></pre><button data-copia="u3">Copiar endereço</button></div>
   </div>
+</div></section>
+
+<section class="sec" id="regras"><div class="wrap">
+  <details class="todas">
+    <summary>Todas as regras, em texto</summary>
+    __REGRAS__
+  </details>
 </div></section>
 
 <section class="sec" id="roadmap"><div class="wrap">
@@ -419,6 +441,8 @@ document.querySelectorAll('[data-copia]').forEach(b => b.addEventListener('click
   setTimeout(() => { b.textContent = antes; b.classList.remove('ok'); }, 1500);
 }));
 
+if (location.hash.startsWith('#RA-')) document.querySelector('.todas').open = true;
+
 // Roadmap: a árvore vem pronta; aqui só o filtro.
 const ramos = document.querySelectorAll('.ramo');
 if (matchMedia('(max-width:600px)').matches) ramos.forEach((r, i) => { r.open = i === 0; });
@@ -469,8 +493,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     el.querySelectorAll('[data-n]').forEach(conta);
   }), {rootMargin: '0px 0px -8% 0px'});
   const abaixo = el => el.getBoundingClientRect().top > innerHeight;
-  document.querySelectorAll('.cabsec,.card,.uso,.numeros,.porque>*').forEach((el, i) => {
-    if (!abaixo(el)) return;
+  [...document.querySelectorAll('.cabsec,.card,.uso,.numeros,.porque>*')].filter(abaixo).forEach((el, i) => {
     el.style.animationDelay = el.matches('.card,.uso') ? (i % 3) * 90 + 'ms' : '';
     el.classList.add('espera'); ver.observe(el);
   });

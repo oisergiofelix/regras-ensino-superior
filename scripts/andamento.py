@@ -23,6 +23,7 @@ import argparse
 import html
 import json
 import re
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -261,6 +262,22 @@ def _no_html(n: dict, nivel: int, agentes: dict) -> str:
             f'{e(n["titulo"])}</a><span>{e(" · ".join(detalhes))}</span></div><div class="chips">{"".join(chips)}</div></div>')
 
 
+def _regra_html(r: dict) -> str:
+    """A regra em texto, para quem lê a página sem rodar script: buscadores e LLMs."""
+    e = html.escape
+    base = [f'<a href="{e(b["url"])}">{e(b["norma"])}{", " + e(b["artigo"]) if b["artigo"] else ""}</a>'
+            for b in r["base_legal"]]
+    fontes = [f'<a href="{e(f["url"])}">{e(f["titulo"])}</a>' for f in r["fontes"]]
+    status = {"historica": "histórica", "em_revisao": "em revisão", "a_confirmar": "a confirmar"}
+    dados = [f'Situação: {status.get(r["status"], r["status"])}', f'confiança {r["confianca"]}',
+             f'conferida em {e(r["conferido_em"])}']
+    if r["vigente_desde"]:
+        dados.insert(1, f'vale desde {e(r["vigente_desde"])}')
+    legal = f'Base legal: {"; ".join(base)}. ' if base else ""
+    return (f'<article id="{e(r["id"])}"><h3>{e(r["id"])}: {e(r["titulo"])}</h3><p>{e(r["enunciado"])}</p>'
+            f'<p>{" · ".join(dados)}. {legal}Fonte: {"; ".join(fontes)}. <a href="{e(r["url"])}">Regra completa</a></p></article>')
+
+
 def partes_da_pagina(dados: dict) -> dict:
     """Os trechos prontos em HTML: a árvore, os números e a barra aparecem sem depender de script."""
     e = html.escape
@@ -296,6 +313,7 @@ def partes_da_pagina(dados: dict) -> dict:
         for g in dados["agentes"].values())
     return {
         "__ARVORE__": "".join(blocos),
+        "__REGRAS__": "".join(_regra_html(r) for r in dados["regras"]),
         "__NUMEROS__": "".join(f"<div><b data-n>{n}</b><span>{t}</span></div>" for n, t in numeros),
         "__FEITAS__": f"{100 * conta['feita'] / total:.1f}%",
         "__FAZENDO__": f"{100 * conta['fazendo'] / total:.1f}%",
@@ -314,8 +332,9 @@ def roadmap_html(dados: dict) -> str:
     return re.sub("|".join(partes), lambda m: partes[m.group(0)], modelo)
 
 
-def mapa_do_site() -> str:
-    urls = "".join(f"<url><loc>{SITE}/{c}</loc></url>" for c in ("", "indice.html", "llms.txt"))
+def mapa_do_site(caminhos: list[str] = ()) -> str:
+    urls = "".join(f"<url><loc>{html.escape(f'{SITE}/{c}')}</loc></url>"
+                   for c in ("", "indice.html", "llms.txt", "llms-full.txt", *caminhos))
     return f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
 
 
@@ -329,7 +348,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
         args.html.write_text(roadmap_html(dados_roadmap(normas, regras, situacao, agora)), encoding="utf-8")
-        (args.html.parent / "sitemap.xml").write_text(mapa_do_site(), encoding="utf-8")
+        caminhos = [r.caminho for r in regras] + [n.caminho for n in normas]
+        (args.html.parent / "sitemap.xml").write_text(mapa_do_site(caminhos), encoding="utf-8")
+        shutil.copyfile(Path(__file__).resolve().parent / "compartilhamento.png", args.html.parent / "compartilhamento.png")
         print(f"{args.html} gravada")
     else:
         print(arvore_com_agentes(normas, regras, situacao, agora))
