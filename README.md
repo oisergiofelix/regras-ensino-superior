@@ -6,7 +6,7 @@ Cada regra é um arquivo em markdown com fonte, vigência, escopo e histórico p
 
 Serve para quem constrói produto para instituições de ensino, para quem opera coordenação de curso, planejamento acadêmico ou recrutamento docente, e para agentes de IA que precisam responder com base na norma, não na memória.
 
-Para entender de onde vêm as regras, comece por [normas/](normas/README.md): ela mostra a escada que vai da Constituição aos documentos do INEP e traz o texto da Constituição sobre educação e a LDB completa, com o histórico de cada artigo desde 1996.
+Para entender de onde vêm as regras, comece por [normas/](normas/README.md): ela mostra a escada que vai da Constituição aos documentos do INEP e traz o texto da Constituição sobre educação e a LDB completa, com o histórico de cada artigo desde 1996. A [árvore de normas](normas/ARVORE.md) põe cada norma embaixo da norma de onde vem e serve de roteiro do que falta extrair.
 
 Não é parecer jurídico e não substitui a leitura da norma. Também não traz opinião sobre política educacional nem dados de nenhuma instituição específica.
 
@@ -22,12 +22,13 @@ Fora do escopo por enquanto: instituições públicas, sistemas estaduais de ens
 
 | quero | onde |
 | --- | --- |
-| entender de onde vêm as regras | [normas/](normas/README.md), começando pela escada de normas |
+| entender de onde vêm as regras | [normas/](normas/README.md), começando pela escada de normas, e a [árvore de normas](normas/ARVORE.md) |
 | ler sobre um assunto | [temas/](temas/), na ordem numérica |
 | achar uma regra | [regras/](regras/), uma pasta por tema |
 | consultar com um agente de IA | [llms.txt](https://oisergiofelix.github.io/regras-ensino-superior/llms.txt), o ponto de entrada para agentes |
 | consumir as regras por sistema | [regras.json](https://oisergiofelix.github.io/regras-ensino-superior/regras.json) |
 | consumir as leis artigo por artigo | [normas.json](https://oisergiofelix.github.io/regras-ensino-superior/normas.json) ou a página de cada artigo, como [LDB, art. 47](https://oisergiofelix.github.io/regras-ensino-superior/normas/LEI-9394-1996/art-47.md) |
+| ver a árvore de normas por sistema | [arvore.json](https://oisergiofelix.github.io/regras-ensino-superior/arvore.json) |
 | ver o que mudou e quando | [historico.json](https://oisergiofelix.github.io/regras-ensino-superior/historico.json) ou o histórico de cada regra |
 | entender um termo | [glossario.md](glossario.md) |
 | ver todas as fontes | [fontes.md](fontes.md) |
