@@ -9,6 +9,7 @@ Este arquivo orienta agentes de IA que consultam a base ou fazem a revisão peri
 - Confira `status`, `vigente_ate` e `conferido_em` antes de afirmar que algo vale hoje. Uma regra `historica` descreve o passado.
 - Se a pergunta cai fora do escopo (instituições públicas, sistemas estaduais, stricto sensu), diga que a base não cobre o assunto.
 - Não preencha lacunas com memória. Se a base não tem a resposta, diga que não tem.
+- Para a base legal de uma regra, use `normas/`: a escada de normas em `normas/README.md`, o trecho da Constituição sobre educação e a LDB vigente, com o histórico de cada artigo desde 1996 em `normas/02-ldb-historico.md`.
 
 ## Validação de produto ou de funcionalidade
 
