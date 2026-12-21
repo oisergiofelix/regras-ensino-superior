@@ -219,7 +219,7 @@ def dados_roadmap(normas: list, regras: list, situacao: dict, agora: datetime) -
         return itens
 
     lista_regras = [{
-        "id": r.id, "titulo": r.cab["titulo"], "enunciado": r.cab["enunciado"], "status": r.cab["status"],
+        "id": r.id, "tema": r.cab["tema"], "titulo": r.cab["titulo"], "enunciado": r.cab["enunciado"], "status": r.cab["status"],
         "confianca": r.cab["confianca"], "vigente_desde": str(r.cab["vigente_desde"] or "") or None,
         "conferido_em": str(r.cab["conferido_em"]), "fontes": r.cab["fontes"], "base_legal": base(r.id),
         "url": f"{SITE}/{r.caminho}",
