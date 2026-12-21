@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árvore de normas · Regras Abertas do Ensino Superior</title>
+<style>
+  * { box-sizing: border-box }
+  body { max-width: 64rem; margin: 2rem auto; padding: 0 1rem 3rem; color: #193732;
+    background: #f6f8f5; font: 1rem/1.5 system-ui, sans-serif }
+  a { color: #12624f; text-underline-offset: .18em }
+  h1 { font-size: clamp(2rem,5vw,3rem); letter-spacing: -.045em; margin: .6rem 0 0 }
+  p { margin: .4rem 0 1rem }
+  small, footer, #aviso { color: #50655f; font-size: .88rem }
+  nav, .linha, footer { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap }
+  button, .estado { border: 0; padding: .45rem .75rem; border-radius: .55rem;
+    font: 600 .875rem system-ui; color: inherit; background: #e4ebe7 }
+  button, summary { cursor: pointer }
+  button[aria-pressed=true] { background: #173f35; color: white }
+  button:hover, .linha:hover { box-shadow: 0 0 0 1px #548674 }
+  .linha { justify-content: space-between; background: white; border: 1px solid #d6e1db;
+    border-radius: .75rem; padding: .8rem 1rem; margin: .6rem 0 }
+  .nome { flex: 1 1 21rem; min-width: 0; overflow-wrap: anywhere }
+  .nome a { font-weight: 600; text-decoration: none; color: inherit }
+  .nome a:hover { text-decoration: underline }
+  small { display: block; margin-top: .2rem }
+  .falta { color: #774800; background: #fff0cc }
+  .revisao { color: #283e91; background: #e5ebff }
+  .pronta { color: #145e44; background: #d8f4e5 }
+  .contexto { background: transparent; border-style: dashed }
+  summary { font-weight: 650; padding: .55rem 0 }
+  summary span { font-weight: 400; font-size: .9rem }
+  ul { --recuo: clamp(.8rem,3vw,2rem); list-style: none; padding-left: var(--recuo);
+    margin: 0; border-left: 1px solid #aac1b6 }
+  li { position: relative }
+  li::before { content: ""; position: absolute; right: 100%; top: 1.55rem;
+    width: var(--recuo); border-top: 1px solid #aac1b6 }
+  footer { margin-top: 2rem; gap: 1rem }
+</style>
+<a href="./">← Regras Abertas do Ensino Superior</a>
+<h1>Árvore de normas</h1>
+<p>Veja de onde vem cada norma e o que falta documentar. Abra o título para consultar o arquivo.</p>
+<nav aria-label="Filtrar por documentação"></nav>
+<p id="aviso" role="status">Carregando a árvore…</p>
+<main></main>
+<footer>
+  <a href="normas/ARVORE.md">Árvore em Markdown</a>
+  <a href="arvore.json">Dados em JSON</a>
+  <a href="{{repositorio}}/pulls">PRs no GitHub</a>
+</footer>
+<noscript>Abra a árvore em Markdown para consultar as normas sem JavaScript.</noscript>
+<script>
+const main = document.querySelector('main');
+const nav = document.querySelector('nav');
+const aviso = document.querySelector('#aviso');
+const filtros = { todas: 'Todas', falta: 'A documentar', revisao: 'Em revisão', pronta: 'Com texto' };
+const normas = new Map();
+let filtro = 'todas';
+
+function criar(tag, texto, classe) {
+  const el = document.createElement(tag);
+  if (texto) el.textContent = texto;
+  if (classe) el.className = classe;
+  return el;
+}
+
+function indexar(norma) {
+  normas.set(norma.id, norma);
+  norma.estado = norma.extracao === 'planejada' ? 'falta' : 'pronta';
+  norma.filhos.forEach(indexar);
+}
+
+function origem(f) {
+  const artigos = f.artigos.map(a => a.replace('art-', 'art. '));
+  return [f.norma, ...artigos].join(', ');
+}
+
+function linha(n) {
+  const el = criar('div', '', 'linha');
+  if (filtro !== 'todas' && filtro !== n.estado) el.classList.add('contexto');
+  const nome = criar('div', '', 'nome');
+  const link = criar('a', n.titulo);
+  link.href = n.url;
+  nome.append(link);
+  if (n.fundamento.length) nome.append(criar('small', 'Vem de ' + n.fundamento.map(origem).join(' · ')));
+  const notas = [];
+  if (n.situacao === 'historica') notas.push('Histórica');
+  if (!n.conferido_em) notas.push('Fonte a conferir');
+  if (n.regras.length) notas.push(n.regras.join(', '));
+  if (notas.length) nome.append(criar('small', notas.join(' · ')));
+  el.append(nome);
+  if (n.pr) {
+    const pr = criar('a', 'PR #' + n.pr + ' ↗', 'estado revisao');
+    pr.href = '{{repositorio}}/pull/' + n.pr;
+    el.append(pr);
+  } else {
+    const rotulos = { planejada: 'A documentar', trecho: 'Trecho', completa: 'Texto completo' };
+    el.append(criar('span', rotulos[n.extracao], 'estado ' + n.estado));
+  }
+  return el;
+}
+
+// Mantém os antecessores dos resultados sem contá-los novamente.
+function listar(itens) {
+  const lista = criar('ul');
+  let total = 0;
+  for (const n of itens) {
+    const filhos = listar(n.filhos);
+    const mostrar = filtro === 'todas' || filtro === n.estado;
+    if (!mostrar && !filhos.total) continue;
+    total += filhos.total + Number(mostrar);
+    const item = criar('li');
+    item.append(linha(n));
+    if (filhos.total) item.append(filhos.lista);
+    lista.append(item);
+  }
+  return { lista, total };
+}
+
+function desenhar(dados, mensagem, comPRs) {
+  const totais = { todas: normas.size, falta: 0, pronta: 0, revisao: 0 };
+  for (const n of normas.values()) totais[n.estado]++;
+  const fechados = new Set([...main.querySelectorAll('details:not([open])')].map(d => d.id));
+  main.replaceChildren();
+  for (const [id, titulo] of Object.entries(filtros)) {
+    if (id === 'revisao' && !comPRs) continue;
+    let btn = nav.querySelector('#' + id);
+    if (!btn) {
+      btn = criar('button');
+      btn.id = id;
+      nav.append(btn);
+    }
+    btn.onclick = () => { filtro = id; desenhar(dados, mensagem, comPRs); };
+    btn.textContent = titulo + ' · ' + totais[id];
+    btn.setAttribute('aria-pressed', id === filtro);
+  }
+  aviso.textContent = mensagem;
+  if (!totais[filtro]) {
+    main.append(criar('p', 'Nenhuma norma neste filtro.'));
+    return;
+  }
+  for (const raiz of dados.raizes) {
+    main.append(linha(raiz));
+    for (const [ramo, nome] of Object.entries(dados.ramos)) {
+      const {lista, total} = listar(raiz.filhos.filter(n => n.ramo === ramo));
+      if (!total) continue;
+      const grupo = criar('details');
+      grupo.id = raiz.id + '-' + ramo;
+      grupo.open = !fechados.has(grupo.id);
+      const titulo = criar('summary', nome);
+      titulo.append(criar('span', ' · ' + total));
+      grupo.append(titulo, lista);
+      main.append(grupo);
+    }
+  }
+}
+
+async function buscar(url) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(12000) });
+  if (!r.ok || r.headers.get('Link')?.includes('rel="next"')) throw new Error('Dados incompletos');
+  return r.json();
+}
+
+async function revisoes(dados) {
+  const api = '{{repositorio}}'.replace('github.com/', 'api.github.com/repos/');
+  const prs = await buscar(api + '/pulls?state=open&per_page=100');
+  if (prs.length > 15) throw new Error('Limite de consultas');
+  const arquivos = await Promise.all(prs.map(p => buscar(api + '/pulls/' + p.number + '/files?per_page=100')));
+  for (const [i, lista] of arquivos.entries()) {
+    for (const f of lista) {
+      const n = normas.get(f.filename.split('/').pop().replace(/\.md$/, ''));
+      if (!n || n.estado !== 'falta' || n.url !== dados.site + '/' + f.filename) continue;
+      if (!f.patch) throw new Error('Alteração indisponível');
+      if (/^\+extracao:\s*(trecho|completa)\s*$/m.test(f.patch)) {
+        n.estado = 'revisao';
+        n.pr = prs[i].number;
+      }
+    }
+  }
+}
+
+async function iniciar() {
+  let dados;
+  try {
+    dados = await buscar('arvore.json');
+    dados.raizes.forEach(indexar);
+    desenhar(dados, 'Consultando os PRs abertos no GitHub…', false);
+  } catch {
+    aviso.textContent = 'Não foi possível carregar os dados. Consulte a árvore em Markdown abaixo.';
+    return;
+  }
+  try {
+    await revisoes(dados);
+    desenhar(dados, 'Os PRs indicam propostas de extração. Linhas tracejadas mostram os antecedentes do filtro.', true);
+  } catch {
+    for (const n of normas.values()) delete n.pr;
+    dados.raizes.forEach(indexar);
+    desenhar(dados, 'PRs indisponíveis. “A documentar” inclui todas as normas planejadas na versão publicada.', false);
+  }
+}
+iniciar();
+</script>
+</html>
