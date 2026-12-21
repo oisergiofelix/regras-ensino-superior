@@ -1,6 +1,6 @@
 # Histórico da Nota Técnica INEP 58/2020 (CPC 2019)
 
-Fonte: [PDF do INEP](https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2019/NOTA_TECNICA_N_58-2020_CGCQES-DAES_Metodologia_de_calculo_do_CPC_2019.pdf), consultado por espelho público da UEMA em 21/12/2026.
+Fonte: [PDF do INEP](https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2019/NOTA_TECNICA_N_58-2020_CGCQES-DAES_Metodologia_de_calculo_do_CPC_2019.pdf), consultado por espelho público da UEMA em 21/12/2026. A data no cabeçalho do arquivo PDF não foi tratada como publicação oficial.
 
 ## De onde vem este histórico
 

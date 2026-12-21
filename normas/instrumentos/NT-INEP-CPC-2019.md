@@ -6,7 +6,7 @@ tipo: nota_tecnica
 emissor: INEP
 ramo: educacao
 data: '2020-07-09'
-publicado_em: '2020-07-09'
+publicado_em: null
 territorio:
   uf: [todas]
 fundamento:
@@ -48,4 +48,4 @@ Fonte primária: [PDF do INEP](https://download.inep.gov.br/educacao_superior/en
 
 ## Limite da extração
 
-Este registro é uma síntese dos componentes e pesos, não a transcrição integral da nota. O validador/publicador exige âncoras de artigos para gerar páginas por dispositivo, estrutura que não se aplica à nota técnica. A nota mais recente localizada para cálculo do CPC é a NT 19/2024, referente a 2023; ela entra em registro próprio planejado.
+Este registro é uma síntese dos componentes e pesos, não a transcrição integral da nota. O validador/publicador exige âncoras de artigos para gerar páginas por dispositivo, estrutura que não se aplica à nota técnica. Na busca feita em 21/12/2026, a nota posterior localizada para cálculo do CPC foi a NT 19/2024, referente a 2023; ela entra em registro próprio planejado.
