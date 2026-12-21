@@ -54,7 +54,10 @@ jobs:
 
       - run: python scripts/regras.py publicar --saida _site
 
-      - run: python scripts/andamento.py --html _site/roadmap.html
+      # A página inicial é o roadmap do projeto; o índice gerado pela base vira indice.html.
+      - run: |
+          mv _site/index.html _site/indice.html
+          python scripts/andamento.py --html _site/index.html
         env:
           GH_TOKEN: ${{ github.token }}
 

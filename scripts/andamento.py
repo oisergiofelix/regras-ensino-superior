@@ -6,11 +6,11 @@
         com o logo do agente ao lado de cada norma: quem extraiu (pull request
         mesclado) e quem está extraindo (pull request aberto).
 
-    python scripts/andamento.py --html PASTA/roadmap.html
-        Grava a mesma informação como página: o roadmap publicado no site.
+    python scripts/andamento.py --html PASTA/index.html
+        Grava a página inicial do site: o projeto, as dores, o escopo e o roadmap.
 
 O workflow Andamento grava a saída na issue com o label `andamento`, e o workflow
-Publicar grava a página no site. Os dois rodam a cada mudança em pull request. O arquivo normas/ARVORE.md não muda: ele
+Publicar grava a página inicial do site. Os dois rodam a cada mudança em pull request. O arquivo normas/ARVORE.md não muda: ele
 continua gerado só pelos cabeçalhos das normas.
 
 O agente de um pull request sai, nesta ordem, da linha `Agente:` do corpo, do
@@ -207,13 +207,13 @@ def dados_roadmap(normas: list, regras: list, situacao: dict, agora: datetime) -
                           "normas": [no(f, {r.id}) for f in filhos.get(r.id, []) if f.cab.get("ramo") == chave]}
                          for chave, nome in RAMOS.items()]
         raizes.append(item)
-    return {"atualizado_em": agora.isoformat(timespec="minutes"), "repositorio": REPOSITORIO,
+    return {"atualizado_em": agora.isoformat(timespec="minutes"), "repositorio": REPOSITORIO, "total_regras": len(regras),
             "agentes": {a: {"nome": nome, "logo": logo} for a, (nome, logo) in AGENTES.items()},
             "raizes": raizes}
 
 
 def roadmap_html(dados: dict) -> str:
-    modelo = (Path(__file__).resolve().parent / "roadmap.html").read_text(encoding="utf-8")
+    modelo = (Path(__file__).resolve().parent / "pagina-inicial.html").read_text(encoding="utf-8")
     texto = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
     return modelo.replace("__DADOS__", texto)
 

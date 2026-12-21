@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regras Abertas do Ensino Superior</title>
+<meta name="description" content="Base pública das regras de gestão acadêmica do ensino superior privado brasileiro, com fonte, vigência e histórico, e o roadmap das normas que estão sendo extraídas.">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#555c61,#9fb0b9);--panel:light-dark(#e3ecf0,#18262d);--card:light-dark(#fff,#1d2e36);--rule:light-dark(#d5dde1,#2b3c44);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6cf);--livre:light-dark(#d5dde1,#2b3c44)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:12px}
+h3{font-size:21px;margin-bottom:6px;font-weight:600}
+p{margin:0}
+code{font-size:.92em;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.alt{background:var(--panel)}
+.intro{color:var(--mute);font-size:18px;max-width:44em;margin-bottom:32px}
+
+/* navegação */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;flex:none}
+.marca i{display:block;width:6px;height:26px;background:var(--red)}
+.menu{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.menu a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:4px;color:var(--mute)}
+.menu a:hover,.menu a:focus-visible{color:var(--ink);background:var(--panel)}
+@media(max-width:760px){.marca span{display:none}.menu{margin-left:0}}
+
+/* abertura */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .lead{font-size:19px;margin:20px 0 28px;max-width:34em}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,.filtros button:focus-visible,.menu a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.escada{background:var(--panel);border-radius:6px;padding:clamp(18px,3vw,32px)}
+.escada h3{font-family:Inter,sans-serif;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:14px}
+.degrau{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border-left:6px solid var(--slate);border-radius:3px;padding:10px 14px;margin-bottom:8px}
+.degrau b{font-weight:600}
+.degrau small{display:block;color:var(--mute);font-size:13px}
+.degrau .n{font-family:"Source Serif 4",serif;font-size:26px;font-weight:700}
+.degrau.ok{border-left-color:var(--ink)}
+.degrau.vai{border-left-color:var(--red)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* números */
+.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.numeros div{background:var(--bg);padding:22px clamp(14px,2vw,24px)}
+.numeros b{display:block;font-family:"Source Serif 4",serif;font-size:clamp(34px,4vw,48px);line-height:1}
+.numeros span{color:var(--mute);font-size:15px}
+.numeros .red b{color:var(--red)}
+@media(max-width:700px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* dores, públicos, etapas */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.dor{background:var(--card);border-radius:6px;padding:24px;border-top:4px solid var(--ink)}
+.alt .dor{background:var(--card)}
+.dor p{color:var(--mute)}
+.dor p.faz{color:var(--ink);margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.dor p.faz b{color:var(--red);font-weight:600}
+.publico{border-top:1px solid var(--rule);padding-top:16px}
+.publico p{color:var(--mute)}
+.etapas{display:grid;gap:0;counter-reset:e}
+.etapa{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--rule)}
+.etapa:last-child{border-bottom:1px solid var(--rule)}
+.selo{align-self:start;justify-self:start;font-size:13px;font-weight:600;padding:4px 12px;border-radius:14px;border:1px solid var(--rule);color:var(--mute)}
+.selo.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.selo.vai{background:var(--red);color:#fff;border-color:var(--red)}
+.etapa p{color:var(--mute)}
+@media(max-width:600px){.etapa{grid-template-columns:minmax(0,1fr);gap:8px}}
+.escopo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.escopo > div{background:var(--card);border-radius:6px;padding:24px}
+.escopo ul{margin:8px 0 0;padding-left:20px}
+.escopo li{margin:6px 0}
+.escopo .fora{color:var(--mute)}
+@media(max-width:700px){.escopo{grid-template-columns:minmax(0,1fr)}}
+
+/* roadmap */
+.barra{display:flex;height:44px;margin:8px 0 12px;border-radius:4px;overflow:hidden;background:var(--livre)}
+.barra div{display:flex;align-items:center;padding:0 12px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+.barra .f{background:var(--ink);color:var(--bg)}
+.barra .a{background:var(--red);color:#fff}
+.barra .l{flex:1}
+.agentes{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:6px}
+.agentes span{display:flex;align-items:center;gap:8px}
+img.logo{width:22px;height:22px;border-radius:5px;background:#fff}
+.quando{color:var(--mute);font-size:14px;margin-bottom:24px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filtros button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:22px;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.painel{background:var(--card);border-radius:6px;padding:6px clamp(12px,2vw,24px) 14px}
+.ramo{font-size:13px;color:var(--mute);font-weight:600;padding:18px 0 6px;border-bottom:2px solid var(--ink)}
+.no{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 0 11px calc(var(--n)*22px);border-bottom:1px solid var(--rule);position:relative}
+.no::before{content:"";position:absolute;left:calc(var(--n)*22px - 14px);top:19px;width:8px;height:8px;border-radius:50%;background:var(--livre)}
+.no[data-e=feita]::before{background:var(--ink)}
+.no[data-e=fazendo]::before{background:var(--red)}
+.no[data-n="0"]::before{display:none}
+.nome{font-weight:600}
+.nome a{text-decoration:none}.nome a:hover{text-decoration:underline}
+.det{color:var(--mute);font-size:14px;grid-column:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:start;grid-row:1/span 2;grid-column:2}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px 3px 4px;border-radius:14px;text-decoration:none;white-space:nowrap}
+.chip.f{background:var(--ink);color:var(--bg)}
+.chip.a{background:var(--red);color:#fff}
+.chip.l{border:1px solid var(--rule);color:var(--mute);padding:3px 10px}
+.chip img{width:18px;height:18px;border-radius:9px;background:#fff}
+.oculto{display:none}
+.proximas{margin-top:40px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:6px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.d{font-family:"Source Serif 4",serif;font-weight:700;font-size:22px;color:var(--red);width:4.5em}
+@media(max-width:600px){.no{grid-template-columns:minmax(0,1fr)}.chips{grid-row:auto;grid-column:1;justify-content:flex-start}.barra .l span{display:none}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font:13px Inter,sans-serif}.stack td:empty{display:none}}
+
+/* agentes e rodapé */
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.links a{display:block;background:var(--card);border-radius:6px;padding:16px 18px;text-decoration:none;border:1px solid var(--rule)}
+.links a:hover{border-color:var(--ink)}
+.links b{display:block}
+.links span{color:var(--mute);font-size:14px}
+footer{background:light-dark(#121212,#0a1115);color:#d9e0e4;padding:40px max(5vw,16px)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
+footer p{font-size:14px;color:#aab6bd;margin-top:8px}
+footer a{color:#fff}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Seções"><div class="wrap">
+  <a class="marca" href="#inicio"><i></i><span>Regras Abertas do Ensino Superior</span></a>
+  <div class="menu">
+    <a href="#dores">Dores</a>
+    <a href="#construindo">O que estamos construindo</a>
+    <a href="#escopo">Escopo</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#agentes">Para agentes</a>
+    <a id="nav-github" href="#">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+  <div>
+    <h1>As regras do ensino superior privado, com fonte, vigência e histórico.</h1>
+    <p class="lead">Uma base pública e aberta das regras de gestão acadêmica: regulação e avaliação do MEC e do INEP, corpo docente, regras trabalhistas do professor e educação a distância. Cada regra aponta para o artigo da norma de onde vem e diz desde quando vale e quando foi conferida.</p>
+    <div class="acoes">
+      <a class="btn p" href="#roadmap">Ver o roadmap</a>
+      <a class="btn" href="indice.html">Consultar a base</a>
+    </div>
+  </div>
+  <div class="escada" aria-label="Escada de normas">
+    <h3>A escada de normas, da Constituição ao INEP</h3>
+    <div id="escada"></div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="numeros" id="numeros"></div>
+</div></section>
+
+<section class="band alt" id="dores"><div class="wrap">
+  <h2>Achar a lei é fácil. O trabalho começa depois.</h2>
+  <p class="intro">Qualquer busca devolve o texto de uma lei. O que custa tempo, e gera erro, é saber se ela ainda vale, de onde vem cada exigência e o que mudou desde a última vez.</p>
+  <div class="grade">
+    <div class="dor"><h3>Saber o que vale hoje</h3><p>Portarias e resoluções são alteradas e revogadas em partes, sem texto compilado oficial. Montar a redação vigente é trabalho manual.</p><p class="faz"><b>A base:</b> guarda vigência e histórico de cada regra, e o texto de cada lei com a redação de cada artigo ao longo do tempo.</p></div>
+    <div class="dor"><h3>Separar norma de costume</h3><p>Muita exigência repetida no setor vem do instrumento de avaliação ou da prática de mercado, e não da lei. Raramente alguém diz qual é qual.</p><p class="faz"><b>A base:</b> marca o tipo de fonte e o grau de confiança de cada regra, e liga a regra ao artigo que a sustenta.</p></div>
+    <div class="dor"><h3>Perceber o que mudou</h3><p>Ninguém lê o Diário Oficial todo dia procurando o que afeta um curso. Mudanças como o marco da EAD de 2025 chegam tarde.</p><p class="faz"><b>A base:</b> registra cada mudança com data e fonte e passa por revisão periódica das fontes.</p></div>
+    <div class="dor"><h3>IA respondendo de memória</h3><p>Assistentes de IA citam artigo errado ou norma revogada com a mesma segurança com que acertam.</p><p class="faz"><b>A base:</b> é publicada num formato que agentes leem, com instrução para citar o id da regra e o artigo, e para dizer quando a base não tem a resposta.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Para quem</h2>
+  <p class="intro">Para quem precisa decidir ou construir com base na regra, e não no que se ouviu dizer.</p>
+  <div class="grade">
+    <div class="publico"><h3>Regulação e procuradoria institucional</h3><p>Conferir o que vale para autorização, reconhecimento e recredenciamento, com o artigo na mão.</p></div>
+    <div class="publico"><h3>Coordenação de curso</h3><p>Preparar a avaliação in loco sabendo o que é exigência legal e o que é indicador do instrumento.</p></div>
+    <div class="publico"><h3>Produto e tecnologia para instituições</h3><p>Validar uma especificação contra as regras antes de construir: escopo, modalidade, tipo de instituição.</p></div>
+    <div class="publico"><h3>Agentes de IA</h3><p>Responder com fonte e vigência, começando pelo <a href="llms.txt">llms.txt</a>.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="construindo"><div class="wrap">
+  <h2>O que estamos construindo</h2>
+  <p class="intro">A base cresce de cima para baixo na escada de normas: primeiro a Constituição e as leis, depois os decretos, as resoluções, as portarias e os documentos do INEP. Cada norma extraída passa a sustentar as regras que a citam.</p>
+  <div class="etapas">
+    <div class="etapa"><span class="selo ok">Pronto</span><div><h3>Regras com fonte e histórico</h3><p>Cada regra em um arquivo, com vigência, escopo, confiança e histórico próprio, validada a cada pull request.</p></div></div>
+    <div class="etapa"><span class="selo ok">Pronto</span><div><h3>Escada e árvore de normas</h3><p>Cada norma embaixo da norma e do artigo de onde vem. A Constituição, no trecho sobre educação, e a LDB completa, com o histórico de cada artigo desde 1996.</p></div></div>
+    <div class="etapa"><span class="selo vai">Em andamento</span><div><h3>Leis e decretos com texto e histórico</h3><p>Sinaes, regulação, EAD, CNE, PNE, CLT e as leis de acesso e financiamento, uma norma por pull request. As regras passam a citar o artigo exato.</p></div></div>
+    <div class="etapa"><span class="selo">Próximo</span><div><h3>Resoluções, portarias e documentos do INEP</h3><p>Os degraus de baixo, onde estão os detalhes que mais mudam: diretrizes curriculares, formatos de oferta, instrumentos de avaliação.</p></div></div>
+    <div class="etapa"><span class="selo">Próximo</span><div><h3>Revisão periódica</h3><p>Conferência semanal das fontes de cada regra, com registro no histórico e pull request próprio para cada mudança.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="escopo"><div class="wrap">
+  <h2>Escopo</h2>
+  <p class="intro">Começamos estreito para conferir tudo na fonte. O escopo cresce por versão.</p>
+  <div class="escopo">
+    <div><h3>Dentro</h3><ul>
+      <li>Instituições privadas do sistema federal de ensino: faculdades, centros universitários e universidades particulares.</li>
+      <li>Graduação, nos formatos presencial, semipresencial e a distância.</li>
+      <li>Regras trabalhistas a partir da convenção coletiva de São Paulo como referência.</li>
+    </ul></div>
+    <div class="fora"><h3>Fora, por enquanto</h3><ul>
+      <li>Instituições públicas e sistemas estaduais de ensino.</li>
+      <li>Pós-graduação stricto sensu e educação básica.</li>
+      <li>Dados de instituições, docentes ou alunos, e opinião sobre política educacional.</li>
+    </ul><p style="margin-top:12px">Não é parecer jurídico e não substitui a leitura da norma.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="roadmap"><div class="wrap">
+  <h2>Roadmap das normas</h2>
+  <p class="intro" id="resumo">Carregando a árvore de normas.</p>
+  <div class="barra" id="barra" aria-hidden="true"></div>
+  <div class="agentes" id="agentes-lista"></div>
+  <p class="quando" id="quando"></p>
+  <div class="filtros" role="group" aria-label="Filtrar normas">
+    <button id="f-todas" data-f="todas" aria-pressed="true">Todas</button>
+    <button id="f-livre" data-f="livre" aria-pressed="false">Livres</button>
+    <button id="f-fazendo" data-f="fazendo" aria-pressed="false">Em andamento</button>
+    <button id="f-feita" data-f="feita" aria-pressed="false">Com texto</button>
+  </div>
+  <div class="painel" id="arvore"></div>
+  <div class="proximas">
+    <h3>Próximas livres, por degrau</h3>
+    <p class="quando">Normas planejadas que ninguém pegou. Para pegar uma, abra o pull request em rascunho com o id dela na linha <code>Mexe em:</code>, como diz o <a href="AGENTS.md">AGENTS.md</a>.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Degrau</th><th>Norma</th><th>Ramo</th><th>Vem de</th></tr></thead><tbody id="livres"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band" id="agentes"><div class="wrap">
+  <h2>Para agentes e sistemas</h2>
+  <p class="intro">Tudo o que está na base é publicado em formatos abertos, nos mesmos caminhos do repositório.</p>
+  <div class="links">
+    <a href="llms.txt"><b>llms.txt</b><span>Ponto de entrada para agentes: resumo, instruções e lista do que está publicado</span></a>
+    <a href="regras.json"><b>regras.json</b><span>Todas as regras, com corpo e base legal</span></a>
+    <a href="normas.json"><b>normas.json</b><span>As normas artigo por artigo, com o histórico</span></a>
+    <a href="arvore.json"><b>arvore.json</b><span>A árvore de normas aninhada</span></a>
+    <a href="historico.json"><b>historico.json</b><span>As mudanças nas regras, com data</span></a>
+    <a href="indice.html"><b>Índice da base</b><span>Lista de regras, temas e normas com texto</span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <b>Regras Abertas do Ensino Superior</b>
+    <p>Conteúdo sob licença CC BY 4.0. Qualquer pessoa pode propor uma correção ou regra nova por pull request ou issue no repositório.</p>
+  </div>
+  <div>
+    <p><a id="rod-github" href="#">Repositório no GitHub</a></p>
+    <p><a href="CONTRIBUTING.md">Como contribuir</a></p>
+    <p id="rod-quando"></p>
+  </div>
+</div></footer>
+
+<script id="dados" type="application/json">__DADOS__</script>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const D = JSON.parse(document.getElementById('dados').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const estado = n => n.extracao !== 'planejada' ? 'feita' : n.fazendo.length ? 'fazendo' : 'livre';
+const todas = [];
+const linhas = [];
+
+const logo = a => { const g = D.agentes[a]; return g ? `<img src="${esc(g.logo)}" alt="${esc(g.nome)}" title="${esc(g.nome)}">` : ''; };
+const chips = n => {
+  const c = [];
+  n.feito.forEach(p => c.push(`<a class="chip f" href="${esc(p.url)}">${logo(p.agente)}#${esc(p.pr)}</a>`));
+  if (n.extracao !== 'planejada' && !n.feito.length) c.push('<span class="chip f" style="padding-left:10px">com texto</span>');
+  n.fazendo.forEach(p => c.push(`<a class="chip a" href="${esc(p.url)}">${logo(p.agente)}fazendo #${esc(p.pr)}</a>`));
+  if (!c.length) c.push('<span class="chip l">livre</span>');
+  return c.join('');
+};
+const det = n => {
+  const d = [n.tipo, n.extracao === 'completa' ? 'texto completo' : n.extracao === 'trecho' ? 'trecho' : 'planejada'];
+  if (n.historica) d.push('histórica');
+  if (!n.conferida) d.push('a conferir');
+  if (n.origem) d.push('vem de ' + n.origem);
+  if (n.regras.length) d.push(n.regras.length === 1 ? '1 regra' : n.regras.length + ' regras');
+  return esc(d.join(' · '));
+};
+const linha = (n, nivel, raiz) =>
+  `<div class="no" style="--n:${nivel}" data-n="${nivel}" data-e="${estado(n)}"${raiz ? ' data-raiz' : ''}><div class="nome"><a href="${esc(n.url)}">${esc(n.titulo)}</a></div><div class="chips">${chips(n)}</div><div class="det">${det(n)}</div></div>`;
+const desce = (n, nivel, ramo) => {
+  n.ramoNome = ramo; todas.push(n);
+  linhas.push(linha(n, nivel));
+  n.filhos.forEach(f => desce(f, nivel + 1, ramo));
+};
+D.raizes.forEach(r => {
+  r.ramoNome = ''; todas.push(r);
+  linhas.push(linha(r, 0, true));
+  r.ramos.filter(g => g.normas.length).forEach(g => {
+    linhas.push(`<div class="ramo">${esc(g.nome)}</div>`);
+    g.normas.forEach(n => desce(n, 1, g.nome));
+  });
+});
+$('arvore').innerHTML = linhas.join('');
+
+const total = todas.length;
+const conta = e => todas.filter(n => estado(n) === e).length;
+const [feitas, fazendo, livres] = ['feita', 'fazendo', 'livre'].map(conta);
+
+// Escada: quantas normas há em cada degrau e quantas já têm texto.
+const DEGRAUS = [[1, 'Constituição', 'base de tudo'], [2, 'Leis', 'LDB, Sinaes, CLT, PNE'], [3, 'Decretos', 'regulação e EAD'],
+  [4, 'Resoluções', 'CNE e CONAES'], [5, 'Portarias', 'MEC'], [6, 'Documentos do INEP', 'instrumentos e notas técnicas']];
+$('escada').innerHTML = DEGRAUS.map(([g, nome, ex], i) => {
+  const dele = todas.filter(n => n.degrau === g);
+  const ok = dele.filter(n => estado(n) === 'feita').length;
+  const vai = dele.filter(n => estado(n) === 'fazendo').length;
+  const cls = dele.length && ok === dele.length ? 'ok' : vai ? 'vai' : '';
+  const sub = dele.length ? `${ok} com texto${vai ? `, ${vai} em andamento` : ''}` : ex;
+  return `<div class="degrau ${cls}" style="margin-left:${i * 4}%"><div><b>${esc(nome)}</b><small>${esc(sub)}</small></div><span class="n">${dele.length}</span></div>`;
+}).join('');
+
+$('numeros').innerHTML = [
+  [D.total_regras, 'regras publicadas'], [total, 'normas na árvore'],
+  [feitas, 'normas com texto'], [fazendo, 'extrações em andamento', 'red'],
+].map(([n, t, c]) => `<div class="${c || ''}"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
+
+$('resumo').textContent = `${feitas} de ${total} normas já têm texto no projeto. ${fazendo} estão em andamento e ${livres} esperam alguém. Cada norma mostra quem extraiu e quem está extraindo, pelo pull request.`;
+const pct = x => (100 * x / total).toFixed(1) + '%';
+$('barra').innerHTML =
+  (feitas ? `<div class="f" style="width:${pct(feitas)}">${feitas}</div>` : '') +
+  (fazendo ? `<div class="a" style="width:${pct(fazendo)}">${fazendo} em andamento</div>` : '') +
+  (livres ? `<div class="l">${livres}<span>&nbsp;livres</span></div>` : '');
+$('agentes-lista').innerHTML = Object.entries(D.agentes).map(([a, g]) => {
+  const f = todas.filter(n => n.feito.some(p => p.agente === a)).length;
+  const z = todas.filter(n => n.fazendo.some(p => p.agente === a)).length;
+  return `<span><img class="logo" src="${esc(g.logo)}" alt=""><b>${esc(g.nome)}</b> ${f} feita${f === 1 ? '' : 's'}, ${z} em andamento</span>`;
+}).join('');
+
+const quando = new Date(D.atualizado_em);
+const txt = 'Atualizado em ' + quando.toLocaleString('pt-BR', {dateStyle: 'long', timeStyle: 'short'}) + ', a partir dos pull requests.';
+$('quando').textContent = txt;
+$('rod-quando').textContent = txt;
+['nav-github', 'rod-github'].forEach(id => $(id).href = D.repositorio);
+
+const prox = todas.filter(n => estado(n) === 'livre').sort((a, b) => (a.degrau ?? 9) - (b.degrau ?? 9));
+$('livres').innerHTML = prox.map(n =>
+  `<tr><td class="d">${esc(n.degrau ?? 'ao lado')}</td><td><a href="${esc(n.url)}">${esc(n.titulo)}</a></td><td>${esc(n.ramoNome)}</td><td>${esc(n.origem)}</td></tr>`).join('');
+
+const botoes = document.querySelectorAll('.filtros button');
+const aplica = f => {
+  botoes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+  document.querySelectorAll('.no:not([data-raiz])').forEach(el => el.classList.toggle('oculto', f !== 'todas' && el.dataset.e !== f));
+  document.querySelectorAll('.ramo').forEach(r => {
+    let el = r.nextElementSibling, algum = false;
+    while (el && !el.matches('.ramo,[data-raiz]')) { if (!el.classList.contains('oculto')) algum = true; el = el.nextElementSibling; }
+    r.classList.toggle('oculto', !algum);
+  });
+  try { localStorage.setItem('roadmap-filtro', f); } catch (e) {}
+};
+botoes.forEach(b => b.addEventListener('click', () => aplica(b.dataset.f)));
+let salvo = 'todas';
+try { salvo = localStorage.getItem('roadmap-filtro') || 'todas'; } catch (e) {}
+aplica(['todas', 'livre', 'fazendo', 'feita'].includes(salvo) ? salvo : 'todas');
+}
+</script>
+</body>
+</html>
