@@ -441,7 +441,13 @@ document.querySelectorAll('[data-copia]').forEach(b => b.addEventListener('click
   setTimeout(() => { b.textContent = antes; b.classList.remove('ok'); }, 1500);
 }));
 
-if (location.hash.startsWith('#RA-')) document.querySelector('.todas').open = true;
+const irParaRegra = () => {
+  const alvo = location.hash.startsWith('#RA-') && $(location.hash.slice(1));
+  if (!alvo) return;
+  document.querySelector('.todas').open = true;
+  requestAnimationFrame(() => alvo.scrollIntoView());
+};
+addEventListener('hashchange', irParaRegra); addEventListener('load', irParaRegra);
 
 // Roadmap: a árvore vem pronta; aqui só o filtro.
 const ramos = document.querySelectorAll('.ramo');
