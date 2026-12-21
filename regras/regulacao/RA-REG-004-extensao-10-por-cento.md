@@ -9,7 +9,7 @@ fontes:
   - titulo: Resolução CNE/CES 7/2018, arts. 4º e 6º
     url: https://www.icex.ufmg.br/icex_novo/wp-content/uploads/2022/08/DOU_-_Principios_e_Diretrizes_da_Extensao.pdf
     tipo: norma
-  - titulo: Lei 13.005/2014, art. 1º e Anexo, estratégia 12.7 (referência histórica)
+  - titulo: Lei 13.005/2014, art. 1º (Anexo, estratégia 12.7, referência histórica)
     url: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13005.htm
     tipo: norma
   - titulo: Parecer CNE/CES 487/2025, consulta sobre a Resolução 7/2018
@@ -29,6 +29,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Inclui o PNE 2014 como contexto histórico, sem alterar a fonte vigente da exigência.
   - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
