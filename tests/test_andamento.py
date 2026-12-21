@@ -74,3 +74,14 @@ def test_roadmap_html_leva_os_dados_e_escapa_o_fechamento_de_script(tmp_path):
     dados["raizes"][0]["titulo"] = "</script><b>"
     pagina = roadmap_html(dados)
     assert "__DADOS__" not in pagina and "</script><b>" not in pagina
+
+
+def test_pagina_inicial_sai_com_a_arvore_pronta(tmp_path):
+    from andamento import dados_roadmap, mapa_do_site, roadmap_html
+    normas = carregar_normas(_raiz_exemplo(tmp_path))
+    situacao = {"DEC-1-2001": {"feito": [], "fazendo": [("codex", 9)]}}
+    pagina = roadmap_html(dados_roadmap(normas, [], situacao, datetime(2026, 12, 21, 18, 0, tzinfo=timezone.utc)))
+    antes_do_script = pagina.split('<script id="dados"')[0]
+    assert "Decreto de exemplo" in antes_do_script and "extraindo #9" in antes_do_script
+    assert "21 de dezembro de 2026" in antes_do_script
+    assert "<loc>https://oisergiofelix.github.io/regras-ensino-superior/</loc>" in mapa_do_site()

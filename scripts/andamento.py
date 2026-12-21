@@ -20,6 +20,7 @@ rodapé que cada ferramenta põe na descrição ou do prefixo do branch.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import subprocess
@@ -230,10 +231,92 @@ def dados_roadmap(normas: list, regras: list, situacao: dict, agora: datetime) -
             "raizes": raizes}
 
 
+MESES = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro",
+         "outubro", "novembro", "dezembro")
+
+
+def _estado(n: dict) -> str:
+    if n["extracao"] != "planejada":
+        return "feita"
+    return "fazendo" if n["fazendo"] else "livre"
+
+
+def _no_html(n: dict, nivel: int, agentes: dict) -> str:
+    e = html.escape
+
+    def chip(p: dict, classe: str, texto: str) -> str:
+        g = agentes[p["agente"]]
+        return (f'<a class="chip{classe}" href="{e(p["url"])}"><img src="{e(g["logo"])}" alt="{e(g["nome"])}" '
+                f'title="{e(g["nome"])}" width="18" height="18" loading="lazy">{texto}{p["pr"]}</a>')
+
+    chips = [chip(p, "", "#") for p in n["feito"]] + [chip(p, " a", "extraindo #") for p in n["fazendo"]]
+    if not chips:
+        chips = [f'<span class="chip l">{"com texto" if n["extracao"] != "planejada" else "livre"}</span>']
+    detalhes = [n["tipo"]]
+    if n["historica"]:
+        detalhes.append("histórica")
+    if n["regras"]:
+        detalhes.append("1 regra" if len(n["regras"]) == 1 else f'{len(n["regras"])} regras')
+    return (f'<div class="no" style="--n:{nivel}" data-e="{_estado(n)}"><div class="nome"><a href="{e(n["url"])}">'
+            f'{e(n["titulo"])}</a><span>{e(" · ".join(detalhes))}</span></div><div class="chips">{"".join(chips)}</div></div>')
+
+
+def partes_da_pagina(dados: dict) -> dict:
+    """Os trechos prontos em HTML: a árvore, os números e a barra aparecem sem depender de script."""
+    e = html.escape
+    todas: list[dict] = []
+    blocos = []
+
+    def desce(n: dict, nivel: int, linhas: list) -> None:
+        todas.append(n)
+        linhas.append(_no_html(n, nivel, dados["agentes"]))
+        for f in n["filhos"]:
+            desce(f, nivel + 1, linhas)
+
+    for r in dados["raizes"]:
+        todas.append(r)
+        blocos.append(_no_html(r, 0, dados["agentes"]))
+        for g in r["ramos"]:
+            if not g["normas"]:
+                continue
+            linhas: list[str] = []
+            antes = len(todas)
+            for n in g["normas"]:
+                desce(n, 1, linhas)
+            blocos.append(f'<details class="ramo" open><summary>{e(g["nome"])}<span>{len(todas) - antes}</span></summary>'
+                          f'{"".join(linhas)}</details>')
+
+    total = len(todas) or 1
+    conta = {k: sum(1 for n in todas if _estado(n) == k) for k in ("feita", "fazendo", "livre")}
+    numeros = [(dados["total_regras"], "regras publicadas"), (len(todas), "normas mapeadas"),
+               (conta["feita"], "com texto no projeto"), (conta["fazendo"], "sendo extraídas agora")]
+    quando = datetime.fromisoformat(dados["atualizado_em"])
+    agentes = "".join(
+        f'<span><img src="{e(g["logo"])}" alt="" width="18" height="18" loading="lazy">{e(g["nome"])}</span>'
+        for g in dados["agentes"].values())
+    return {
+        "__ARVORE__": "".join(blocos),
+        "__NUMEROS__": "".join(f"<div><b data-n>{n}</b><span>{t}</span></div>" for n, t in numeros),
+        "__FEITAS__": f"{100 * conta['feita'] / total:.1f}%",
+        "__FAZENDO__": f"{100 * conta['fazendo'] / total:.1f}%",
+        "__LEGENDA__": f'<span><i class="f"></i>com texto</span><span><i class="a"></i>sendo extraída</span>'
+                       f'<span><i></i>livre</span>{agentes}',
+        "__QUANDO__": f"{quando.day} de {MESES[quando.month - 1]} de {quando.year}",
+    }
+
+
 def roadmap_html(dados: dict) -> str:
     modelo = (Path(__file__).resolve().parent / "pagina-inicial.html").read_text(encoding="utf-8")
-    texto = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
-    return modelo.replace("__DADOS__", texto)
+    partes = partes_da_pagina(dados)
+    # Ao script vai só o que a busca usa; a árvore já sai pronta em HTML.
+    leves = {c: dados[c] for c in ("repositorio", "site", "regras")}
+    partes["__DADOS__"] = json.dumps(leves, ensure_ascii=False).replace("</", "<\\/")
+    return re.sub("|".join(partes), lambda m: partes[m.group(0)], modelo)
+
+
+def mapa_do_site() -> str:
+    urls = "".join(f"<url><loc>{SITE}/{c}</loc></url>" for c in ("", "indice.html", "llms.txt"))
+    return f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -246,6 +329,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
         args.html.write_text(roadmap_html(dados_roadmap(normas, regras, situacao, agora)), encoding="utf-8")
+        (args.html.parent / "sitemap.xml").write_text(mapa_do_site(), encoding="utf-8")
         print(f"{args.html} gravada")
     else:
         print(arvore_com_agentes(normas, regras, situacao, agora))
