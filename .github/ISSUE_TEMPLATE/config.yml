@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Como contribuir
+    url: https://github.com/oisergiofelix/regras-ensino-superior/blob/main/CONTRIBUTING.md
+    about: Passo a passo para propor uma mudança direto por pull request.

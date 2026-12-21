@@ -1,20 +1,43 @@
-name: Validar regras
+name: Validar
 
 on:
   pull_request:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validar:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
-      - name: Conferir campos das regras
-        run: python scripts/validar.py
-      - name: Conferir se o regras.json está em dia
-        run: python scripts/gerar_indice.py --checar
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - run: pip install -r requirements-dev.txt
+
+      - name: Testes da ferramenta
+        run: python -m pytest -q
+
+      - name: Regras e mudanças
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: |
+          if [ -n "$BASE" ]; then
+            python scripts/regras.py verificar --base "$BASE" --resumo "$GITHUB_STEP_SUMMARY"
+          else
+            python scripts/regras.py verificar --resumo "$GITHUB_STEP_SUMMARY"
+          fi

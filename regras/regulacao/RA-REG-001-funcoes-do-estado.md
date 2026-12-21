@@ -19,8 +19,14 @@ escopo:
   nivel: [graduacao, pos_lato_sensu]
 status: vigente
 confianca: alta
-conferido_em: '2026-12-21'
 relacionadas: [RA-AVA-001, RA-AVA-003]
+criado_em: '2026-12-21'
+atualizado_em: '2026-12-21'
+conferido_em: '2026-12-21'
+historico:
+  - data: '2026-12-21'
+    tipo: criacao
+    descricao: Regra criada na V1 a partir das fontes listadas.
 ---
 
 ## O que diz
