@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 26 normas: 2 já com texto no projeto e 24 planejadas. 8 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 26 normas: 3 já com texto no projeto e 23 planejadas. 7 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -17,7 +17,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
     - [Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional](leis/LEI-9394-1996.md) (lei; texto completo). Vem de: Constituição, art. 22, art. 205. Regras: RA-REG-002
       - [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) (lei; planejada). Vem de: LDB, art. 9º
         - [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) (lei; planejada). Vem de: Lei do Sinaes
-        - [Resolução CONAES 1/2010, Núcleo Docente Estruturante](resolucoes/RES-CONAES-1-2010.md) (resolução; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-004
+        - [Resolução CONAES 1/2010, Núcleo Docente Estruturante](resolucoes/RES-CONAES-1-2010.md) (resolução; texto completo). Vem de: Lei do Sinaes. Regras: RA-AVA-004
         - [Portaria MEC 1.383/2017, indicadores do instrumento de avaliação de cursos](portarias/PORT-MEC-1383-2017.md) (portaria; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001
         - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) (instrumento; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
         - [Nota técnica do INEP sobre o cálculo do CPC (2019)](instrumentos/NT-INEP-CPC-2019.md) (nota técnica; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-003
@@ -64,7 +64,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Lei 13.709/2018, Lei Geral de Proteção de Dados Pessoais](leis/LEI-13709-2018.md) | lei | Leis gerais que também valem para a instituição | Constituição |
 | 3 | [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) | decreto | Educação | LDB, art. 9º, art. 46; Lei do Sinaes |
 | 3 | [Decreto 12.456/2025, educação a distância na graduação](decretos/DEC-12456-2025.md) | decreto | Educação | LDB, art. 80; Lei do Sinaes; PNE 2014 |
-| 4 | [Resolução CONAES 1/2010, Núcleo Docente Estruturante](resolucoes/RES-CONAES-1-2010.md) | resolução | Educação | Lei do Sinaes |
 | 4 | [Resolução CNE/CES 7/2018, diretrizes da extensão na educação superior](resolucoes/RES-CNE-CES-7-2018.md) | resolução | Educação | Lei do CNE |
 | 5 | [Portaria MEC 1.383/2017, indicadores do instrumento de avaliação de cursos](portarias/PORT-MEC-1383-2017.md) | portaria | Educação | Lei do Sinaes |
 | 5 | [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](portarias/PORT-MEC-378-2025.md) | portaria | Educação | Decreto da EAD |
