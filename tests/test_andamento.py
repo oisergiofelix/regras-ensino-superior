@@ -1,0 +1,61 @@
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+from andamento import agente_do_pr, andamento, arvore_com_agentes, normas_do_pr  # noqa: E402
+from regras import carregar_normas  # noqa: E402
+from test_regras import _raiz_exemplo  # noqa: E402
+
+IDS = {"CF-1988", "LEI-1-2000", "DEC-1-2001"}
+
+
+def pr(numero, estado="open", merged=False, body="", branch="", files=()):
+    return {"number": numero, "state": estado, "merged": merged, "body": body, "branch": branch, "files": list(files)}
+
+
+def test_agente_vem_da_linha_do_rodape_ou_do_branch():
+    assert agente_do_pr(pr(1, body="Agente: claude-pessoal\nMexe em: LEI-1-2000")) == "claude"
+    assert agente_do_pr(pr(1, body="...\nPreparado com [Codex](https://openai.com/codex/)")) == "codex"
+    assert agente_do_pr(pr(1, body="🤖 Generated with [Claude Code](https://claude.com/claude-code)")) == "claude"
+    assert agente_do_pr(pr(1, branch="codex/fies")) == "codex"
+    assert agente_do_pr(pr(1, branch="sem-prefixo")) is None
+    # A linha Agente vale mais que o branch.
+    assert agente_do_pr(pr(1, body="Agente: codex", branch="claude/x")) == "codex"
+
+
+def test_so_conta_a_norma_que_ganha_texto_ou_esta_reservada():
+    ids = IDS
+    extrai = {"filename": "normas/leis/LEI-1-2000.md", "patch": "-extracao: planejada\n+extracao: completa"}
+    grande = {"filename": "normas/leis/LEI-1-2000.md", "patch": None}
+    historico = {"filename": "normas/leis/LEI-1-2000-historico.md", "patch": "+x"}
+    planejada = {"filename": "normas/decretos/DEC-1-2001.md", "patch": "+extracao: planejada"}
+    arvore = {"filename": "normas/ARVORE.md", "patch": None}
+    assert normas_do_pr(pr(1, files=[extrai]), ids) == {"LEI-1-2000"}
+    assert normas_do_pr(pr(1, files=[grande]), ids) == {"LEI-1-2000"}
+    assert normas_do_pr(pr(1, files=[historico]), ids) == {"LEI-1-2000"}
+    assert normas_do_pr(pr(1, files=[planejada, arvore]), ids) == set()
+    assert normas_do_pr(pr(1, body="Agente: claude\nMexe em: DEC-1-2001, RA-REG-002, scripts/x.py"), ids) == {"DEC-1-2001"}
+
+
+def test_andamento_separa_feito_de_fazendo_e_ignora_fechado():
+    extrai = [{"filename": "normas/leis/LEI-1-2000.md", "patch": None}]
+    prs = [
+        pr(3, body="Agente: codex", files=extrai),
+        pr(1, estado="closed", merged=True, branch="claude/lei", files=extrai),
+        pr(2, estado="closed", merged=False, branch="codex/lei", files=extrai),
+    ]
+    assert andamento(prs, IDS) == {"LEI-1-2000": {"feito": [("claude", 1)], "fazendo": [("codex", 3)]}}
+
+
+def test_arvore_com_agentes_poe_o_logo_ao_lado_da_norma(tmp_path):
+    normas = carregar_normas(_raiz_exemplo(tmp_path))
+    situacao = {"DEC-1-2001": {"feito": [], "fazendo": [("codex", 7)]}}
+    md = arvore_com_agentes(normas, [], situacao, datetime(2026, 12, 21, 18, 0, tzinfo=timezone.utc))
+    linha = next(l for l in md.split("\n") if "Decreto de exemplo" in l and l.lstrip().startswith("- "))
+    assert 'alt="Codex"' in linha
+    assert "**fazendo** [#7](https://github.com/oisergiofelix/regras-ensino-superior/pull/7)" in linha
+    assert "(https://github.com/oisergiofelix/regras-ensino-superior/blob/main/normas/decretos/DEC-1-2001.md)" in linha
+    assert md.startswith("# Quem está fazendo o quê")
+    assert "21/12/2026 às 18:00" in md

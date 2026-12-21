@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Quem está fazendo o quê: a árvore de normas com o agente de cada extração.
+
+    python scripts/andamento.py
+        Lê os pull requests do repositório com o `gh` e imprime a árvore de normas
+        com o logo do agente ao lado de cada norma: quem extraiu (pull request
+        mesclado) e quem está extraindo (pull request aberto).
+
+O workflow Andamento roda este comando a cada mudança em pull request e grava a
+saída na issue com o label `andamento`. O arquivo normas/ARVORE.md não muda: ele
+continua gerado só pelos cabeçalhos das normas.
+
+O agente de um pull request sai, nesta ordem, da linha `Agente:` do corpo, do
+rodapé que cada ferramenta põe na descrição ou do prefixo do branch.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from regras import REPOSITORIO, arvore_md, carregar_normas, carregar_todas  # noqa: E402
+
+REPO = REPOSITORIO.removeprefix("https://github.com/")
+
+AGENTES = {
+    "claude": ("Claude", "https://avatars.githubusercontent.com/u/76263028?s=40&v=4"),
+    "codex": ("Codex", "https://avatars.githubusercontent.com/u/14957082?s=40&v=4"),
+}
+RODAPES = {
+    "claude": ("claude.com/claude-code", "Generated with [Claude Code]"),
+    "codex": ("openai.com/codex", "Preparado com [Codex]"),
+}
+LINHA_AGENTE = re.compile(r"^\s*Agente:\s*`?([A-Za-z][\w-]*)", re.MULTILINE | re.IGNORECASE)
+LINHA_MEXE_EM = re.compile(r"^\s*Mexe em:\s*(.+)$", re.MULTILINE | re.IGNORECASE)
+EXTRAI = re.compile(r"^\+extracao:\s*(completa|trecho)\s*$", re.MULTILINE)
+
+
+def agente_do_pr(pr: dict) -> str | None:
+    corpo = pr.get("body") or ""
+    m = LINHA_AGENTE.search(corpo)
+    if m:
+        nome = m.group(1).lower()
+        for chave in AGENTES:
+            if nome.startswith(chave):
+                return chave
+    for chave, marcas in RODAPES.items():
+        if any(marca in corpo for marca in marcas):
+            return chave
+    branch = pr.get("branch") or ""
+    for chave in AGENTES:
+        if branch.startswith(chave):
+            return chave
+    return None
+
+
+def normas_do_pr(pr: dict, ids: set[str]) -> set[str]:
+    """As normas que o pull request extrai ou reserva.
+
+    Conta a norma listada em `Mexe em:` e a norma cujo arquivo o pull request
+    passa a ter texto: o histórico muda, o diff é grande demais para o GitHub
+    mostrar, ou o cabeçalho ganha `extracao: completa` ou `trecho`. Um pull
+    request que só cria a norma como planejada ou ajusta o cabeçalho não conta.
+    """
+    achadas = set()
+    m = LINHA_MEXE_EM.search(pr.get("body") or "")
+    if m:
+        achadas |= {i for i in re.findall(r"[A-Z][A-Z0-9-]+", m.group(1)) if i in ids}
+    for arq in pr.get("files") or []:
+        caminho = PurePosixPath(arq["filename"])
+        if caminho.parts[:1] != ("normas",) or caminho.suffix != ".md":
+            continue
+        historico = caminho.stem.endswith("-historico")
+        nid = caminho.stem.removesuffix("-historico")
+        if nid not in ids:
+            continue
+        patch = arq.get("patch")
+        if historico or patch is None or EXTRAI.search(patch):
+            achadas.add(nid)
+    return achadas
+
+
+def andamento(prs: list[dict], ids: set[str]) -> dict[str, dict[str, list]]:
+    """Para cada norma, os pull requests mesclados (`feito`) e abertos (`fazendo`)."""
+    resultado: dict[str, dict[str, list]] = {}
+    for pr in sorted(prs, key=lambda p: p["number"]):
+        if pr["state"] == "open":
+            estado = "fazendo"
+        elif pr.get("merged"):
+            estado = "feito"
+        else:
+            continue
+        agente = agente_do_pr(pr)
+        if not agente:
+            continue
+        for nid in normas_do_pr(pr, ids):
+            resultado.setdefault(nid, {"feito": [], "fazendo": []})[estado].append((agente, pr["number"]))
+    return resultado
+
+
+def _logo(agente: str) -> str:
+    nome, url = AGENTES[agente]
+    return f'<img src="{url}" width="16" height="16" alt="{nome}" title="{nome}">'
+
+
+def _marcas(item: dict) -> str:
+    partes = [f"{_logo(a)} [#{n}]({REPOSITORIO}/pull/{n})" for a, n in item["feito"]]
+    partes += [f"{_logo(a)} **fazendo** [#{n}]({REPOSITORIO}/pull/{n})" for a, n in item["fazendo"]]
+    return " ".join(partes)
+
+
+def arvore_com_agentes(normas: list, regras: list, situacao: dict, agora: datetime) -> str:
+    base = arvore_md(normas, regras)
+    links = {n.id: f"]({Path(n.caminho).relative_to('normas').as_posix()})" for n in normas}
+    # Os links da árvore são relativos a normas/; na issue precisam apontar para o repositório.
+    linhas = []
+    for linha in base.split("\n"):
+        for nid, link in links.items():
+            if link in linha and nid in situacao:
+                linha = linha.replace(link, f"{link} {_marcas(situacao[nid])}", 1)
+        linhas.append(linha)
+    corpo = "\n".join(linhas)
+    corpo = re.sub(r"\]\((?!https?://)([^)]+\.md)\)", rf"]({REPOSITORIO}/blob/main/normas/\1)", corpo)
+    inicio = corpo.index("## Árvore")
+
+    fazendo = sum(len(v["fazendo"]) for v in situacao.values())
+    legenda = " · ".join(f"{_logo(a)} {nome}" for a, (nome, _) in AGENTES.items())
+    return "\n".join([
+        "# Quem está fazendo o quê",
+        "",
+        f"Atualizado em {agora:%d/%m/%Y às %H:%M} (UTC), a partir dos pull requests. "
+        f"Não edite: o workflow Andamento reescreve esta issue a cada mudança em pull request.",
+        "",
+        f"{legenda}. O logo com o número diz quem extraiu a norma, pelo pull request mesclado. "
+        f"Com **fazendo**, o pull request está aberto: outro agente não deve pegar a mesma norma. "
+        f"Hoje há {fazendo} extração(ões) em andamento.",
+        "",
+        f"Para reservar uma norma, siga [Trabalho em paralelo entre agentes]({REPOSITORIO}/blob/main/AGENTS.md) "
+        f"e ponha o id dela na linha `Mexe em:` do pull request.",
+        "",
+        corpo[inicio:],
+    ])
+
+
+def _gh_linhas(caminho: str) -> list[dict]:
+    saida = subprocess.run(["gh", "api", "--paginate", caminho, "--jq", ".[]"],
+                           check=True, capture_output=True, text=True).stdout
+    return [json.loads(l) for l in saida.splitlines() if l.strip()]
+
+
+def buscar_prs(repo: str = REPO) -> list[dict]:
+    prs = []
+    for p in _gh_linhas(f"repos/{repo}/pulls?state=all&per_page=100"):
+        aberto, mesclado = p["state"] == "open", bool(p.get("merged_at"))
+        if not (aberto or mesclado):
+            continue
+        arquivos = _gh_linhas(f"repos/{repo}/pulls/{p['number']}/files?per_page=100")
+        prs.append({
+            "number": p["number"], "state": p["state"], "merged": mesclado, "body": p.get("body") or "",
+            "branch": p["head"]["ref"],
+            "files": [{"filename": a["filename"], "patch": a.get("patch")} for a in arquivos],
+        })
+    return prs
+
+
+def main() -> int:
+    normas = carregar_normas()
+    situacao = andamento(buscar_prs(), {n.id for n in normas})
+    print(arvore_com_agentes(normas, carregar_todas(), situacao, datetime.now(timezone.utc)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
