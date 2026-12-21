@@ -1,6 +1,6 @@
 # Instruções para agentes
 
-Este arquivo orienta agentes de IA que consultam a base ou fazem a revisão periódica.
+Este arquivo orienta agentes de IA que consultam a base, fazem a revisão periódica ou trabalham nela em paralelo.
 
 ## Consulta
 
@@ -31,6 +31,32 @@ A revisão roda uma vez por semana e termina sempre em pull request num branch p
 4. Rode `python scripts/regras.py verificar --base origin/main` e só abra o pull request sem erros.
 5. Descreva no pull request, em português, o que mudou, por quê e com qual fonte. Liste à parte o que não conseguiu conferir.
 6. Mudanças em pesos de avaliação, regras trabalhistas e prazos legais só sobem com `confianca: alta` se o texto da norma foi aberto e citado.
+
+## Trabalho em paralelo entre agentes
+
+Mais de um agente trabalha na base ao mesmo tempo: hoje, o Codex e duas contas do Claude Code. O pull request aberto é o único registro do que cada um está fazendo. Não existe outro quadro, planilha ou arquivo de controle.
+
+1. **Cada agente tem um prefixo de branch**: `codex/`, `claude/` e `claude-pessoal/`. Um agente novo escolhe o seu e o acrescenta aqui no primeiro pull request.
+2. **Antes de começar, veja o que está em andamento.** Liste os pull requests abertos com os arquivos de cada um:
+
+   ```
+   gh pr list --state open --json number,headRefName,files --jq '.[] | "#\(.number) \(.headRefName): \([.files[].path] | join(", "))"'
+   ```
+
+   Procure também pelo id da norma ou da regra: `gh pr list --state open --search "LEI-11096-2005"`. Se outro pull request aberto já mexe no mesmo id ou no mesmo arquivo, escolha outra tarefa ou pergunte ao mantenedor. Não faça a mesma coisa em paralelo para comparar depois.
+3. **Reserve antes de trabalhar.** Crie o branch a partir do `origin/main` atualizado e abra o pull request em rascunho logo no começo, mesmo sem conteúdo (`git commit --allow-empty -m "Reserva: <tarefa>"`). O corpo começa assim:
+
+   ```
+   Agente: codex | claude | claude-pessoal
+   Mexe em: LEI-11096-2005, RA-REG-002, scripts/planalto.py
+   ```
+
+   Em `Mexe em`, liste os ids das normas e regras e os arquivos fora de `normas/` e `regras/` que pretende alterar. Se o escopo crescer, atualize a linha antes de mexer no que é novo.
+4. **Uma tarefa por pull request**: uma norma, uma regra ou uma mudança de ferramenta.
+5. **Arquivos compartilhados têm um dono por vez.** Em `scripts/`, `tests/`, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `fontes.md`, `regras/_modelo.md` e `.github/`, só um pull request aberto mexe em cada arquivo. Se precisar de um que já está em outro pull request, espere o merge ou combine no pull request dele.
+6. **`normas/ARVORE.md` é gerado.** Em conflito, não resolva à mão: atualize o branch com o `main` e rode `python scripts/regras.py arvore`.
+7. **Cada agente na própria pasta.** Trabalhe num worktree ou clone seu. Nunca troque o branch nem grave numa pasta que outro agente pode estar usando.
+8. **Ao terminar**, atualize o branch com o `main`, rode a verificação de novo e tire o rascunho (`gh pr ready`). **Ao desistir**, feche o pull request com um comentário dizendo o que ficou pronto. Um rascunho sem commit novo há 7 dias pode ser assumido por outro agente, depois de um comentário no pull request.
 
 ## O que nunca entra
 
