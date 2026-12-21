@@ -17,7 +17,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
     - [Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional](leis/LEI-9394-1996.md) (lei; texto completo). Vem de: Constituição, art. 22, art. 205. Regras: RA-REG-002
       - [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) (lei; planejada). Vem de: LDB, art. 9º
         - [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) (lei; planejada). Vem de: Lei do Sinaes
-        - [Resolução CONAES 1/2010, Núcleo Docente Estruturante](resolucoes/RES-CONAES-1-2010.md) (resolução; texto completo). Vem de: Lei do Sinaes. Regras: RA-AVA-004
+        - [Resolução CONAES 1/2010, Núcleo Docente Estruturante](resolucoes/RES-CONAES-1-2010.md) (resolução; texto completo). Vem de: Lei do Sinaes, art. 6º. Regras: RA-AVA-004
         - [Portaria MEC 1.383/2017, indicadores do instrumento de avaliação de cursos](portarias/PORT-MEC-1383-2017.md) (portaria; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001
         - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) (instrumento; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
         - [Nota técnica do INEP sobre o cálculo do CPC (2019)](instrumentos/NT-INEP-CPC-2019.md) (nota técnica; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-003

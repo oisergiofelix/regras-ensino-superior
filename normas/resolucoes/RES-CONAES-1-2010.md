@@ -12,7 +12,7 @@ territorio:
   uf: [todas]
 fundamento:
   - norma: LEI-10861-2004
-    artigos: []
+    artigos: [art-6]
 situacao: vigente
 vigente_ate: null
 substituida_por: null
