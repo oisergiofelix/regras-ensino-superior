@@ -1,3 +1,14 @@
+---
+id: LEI-9394-1996
+titulo: Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional (LDB)
+tipo: lei
+degrau: 2
+abrangencia: completa
+url_oficial: https://www.planalto.gov.br/ccivil_03/leis/l9394.htm
+conferido_em: '2026-12-21'
+historico: normas/02-ldb-historico.md
+---
+
 # LDB: Lei de Diretrizes e Bases da Educação Nacional
 
 Segundo degrau da [escada de normas](README.md). A Lei 9.394, de 20 de dezembro de 1996, é a lei geral da educação brasileira. Ela existe porque a [Constituição](01-constituicao.md), no art. 22, XXIV, diz que só a União pode legislar sobre diretrizes e bases da educação. Tudo o que vem abaixo, como o Decreto 9.235/2017, as resoluções do CNE e as portarias do MEC, regulamenta o que a LDB estabelece.
@@ -10,27 +21,27 @@ Fonte: [Lei 9.394/1996](https://www.planalto.gov.br/ccivil_03/leis/l9394.htm), t
 
 | artigo | o que diz | na base |
 | --- | --- | --- |
-| 3º, V | um dos princípios do ensino é a coexistência de instituições públicas e privadas | |
-| 7º | o ensino é livre à iniciativa privada, desde que cumpra as normas gerais, tenha autorização e avaliação do Poder Público e se sustente financeiramente | |
-| 9º, VII a IX | cabe à União baixar normas gerais sobre graduação e pós, avaliar as instituições de educação superior e autorizar, reconhecer, credenciar, supervisionar e avaliar cursos e instituições do seu sistema | [RA-REG-001](../regras/regulacao/RA-REG-001-funcoes-do-estado.md) |
-| 9º, § 1º | existe um Conselho Nacional de Educação, com funções normativas e de supervisão | |
-| 16, II | as instituições de educação superior privadas fazem parte do sistema federal de ensino | |
-| 19 | as instituições são públicas, privadas ou comunitárias; privadas e comunitárias podem ser confessionais e filantrópicas | |
-| 43 | finalidades da educação superior, entre elas formar diplomados, incentivar a pesquisa e promover a extensão | [RA-REG-004](../regras/regulacao/RA-REG-004-extensao-10-por-cento.md) |
-| 44 | a educação superior tem cursos sequenciais, de graduação, de pós-graduação e de extensão; a graduação exige ensino médio e processo seletivo, com resultado público | |
-| 45 | a educação superior é dada em instituições públicas ou privadas, com graus variados de abrangência | |
-| 46 | credenciamento de instituições e autorização e reconhecimento de cursos têm prazo e são renovados depois de avaliação; deficiências podem levar a desativação de cursos, intervenção, redução de vagas e suspensão de ingressos | [RA-AVA-001](../regras/avaliacao/RA-AVA-001-instrumento-cursos-pesos.md) |
-| 47 | o ano letivo tem ao menos 200 dias de trabalho acadêmico; a frequência de alunos e professores é obrigatória, salvo na educação a distância | |
-| 47, § 1º | antes de cada período, a instituição publica na internet, numa página chamada "Grade e Corpo Docente", os cursos, as disciplinas e os docentes de cada uma, com titulação, qualificação profissional e tempo de casa | |
-| 48 | o diploma de curso reconhecido, quando registrado, vale em todo o país; universidades registram os próprios diplomas, e os das instituições não universitárias são registrados em universidades indicadas pelo CNE | |
-| 49 e 50 | regras de transferência de alunos e de matrícula de alunos não regulares em disciplinas com vaga | |
-| 52 | universidade precisa de produção intelectual institucionalizada, um terço de docentes mestres ou doutores e um terço em tempo integral | [RA-REG-002](../regras/regulacao/RA-REG-002-universidade-corpo-docente.md) |
-| 53 | autonomia da universidade para criar cursos na sede, fixar currículos e vagas e conferir diplomas; os colegiados decidem sobre cursos, vagas, contratação e dispensa de professores | |
-| 54, § 2º | atribuições de autonomia podem ser estendidas a instituições que comprovem alta qualificação em avaliação do Poder Público | |
-| 66 | o professor da educação superior se prepara na pós-graduação, prioritariamente mestrado e doutorado; o notório saber reconhecido por universidade com doutorado na área pode suprir o título | |
-| 80 | a educação a distância é oferecida por instituições credenciadas pela União, que regulamenta exames e registro de diplomas | [RA-EAD-001](../regras/ead/RA-EAD-001-formatos-de-oferta.md) |
-| 81-A | os sistemas de ensino criam regime escolar especial para estudantes em tratamento de saúde e mães lactantes, também na educação superior | |
-| 82 | os sistemas de ensino definem as normas de estágio, seguindo a lei federal | |
+| [3º](#art-3), V | um dos princípios do ensino é a coexistência de instituições públicas e privadas | |
+| [7º](#art-7) | o ensino é livre à iniciativa privada, desde que cumpra as normas gerais, tenha autorização e avaliação do Poder Público e se sustente financeiramente | |
+| [9º](#art-9), VII a IX | cabe à União baixar normas gerais sobre graduação e pós, avaliar as instituições de educação superior e autorizar, reconhecer, credenciar, supervisionar e avaliar cursos e instituições do seu sistema | [RA-REG-001](../regras/regulacao/RA-REG-001-funcoes-do-estado.md) |
+| [9º](#art-9), § 1º | existe um Conselho Nacional de Educação, com funções normativas e de supervisão | |
+| [16](#art-16), II | as instituições de educação superior privadas fazem parte do sistema federal de ensino | |
+| [19](#art-19) | as instituições são públicas, privadas ou comunitárias; privadas e comunitárias podem ser confessionais e filantrópicas | |
+| [43](#art-43) | finalidades da educação superior, entre elas formar diplomados, incentivar a pesquisa e promover a extensão | [RA-REG-004](../regras/regulacao/RA-REG-004-extensao-10-por-cento.md) |
+| [44](#art-44) | a educação superior tem cursos sequenciais, de graduação, de pós-graduação e de extensão; a graduação exige ensino médio e processo seletivo, com resultado público | |
+| [45](#art-45) | a educação superior é dada em instituições públicas ou privadas, com graus variados de abrangência | |
+| [46](#art-46) | credenciamento de instituições e autorização e reconhecimento de cursos têm prazo e são renovados depois de avaliação; deficiências podem levar a desativação de cursos, intervenção, redução de vagas e suspensão de ingressos | [RA-AVA-001](../regras/avaliacao/RA-AVA-001-instrumento-cursos-pesos.md) |
+| [47](#art-47) | o ano letivo tem ao menos 200 dias de trabalho acadêmico; a frequência de alunos e professores é obrigatória, salvo na educação a distância | |
+| [47](#art-47), § 1º | antes de cada período, a instituição publica na internet, numa página chamada "Grade e Corpo Docente", os cursos, as disciplinas e os docentes de cada uma, com titulação, qualificação profissional e tempo de casa | |
+| [48](#art-48) | o diploma de curso reconhecido, quando registrado, vale em todo o país; universidades registram os próprios diplomas, e os das instituições não universitárias são registrados em universidades indicadas pelo CNE | |
+| [49](#art-49) e 50 | regras de transferência de alunos e de matrícula de alunos não regulares em disciplinas com vaga | |
+| [52](#art-52) | universidade precisa de produção intelectual institucionalizada, um terço de docentes mestres ou doutores e um terço em tempo integral | [RA-REG-002](../regras/regulacao/RA-REG-002-universidade-corpo-docente.md) |
+| [53](#art-53) | autonomia da universidade para criar cursos na sede, fixar currículos e vagas e conferir diplomas; os colegiados decidem sobre cursos, vagas, contratação e dispensa de professores | |
+| [54](#art-54), § 2º | atribuições de autonomia podem ser estendidas a instituições que comprovem alta qualificação em avaliação do Poder Público | |
+| [66](#art-66) | o professor da educação superior se prepara na pós-graduação, prioritariamente mestrado e doutorado; o notório saber reconhecido por universidade com doutorado na área pode suprir o título | |
+| [80](#art-80) | a educação a distância é oferecida por instituições credenciadas pela União, que regulamenta exames e registro de diplomas | [RA-EAD-001](../regras/ead/RA-EAD-001-formatos-de-oferta.md) |
+| [81-A](#art-81-a) | os sistemas de ensino criam regime escolar especial para estudantes em tratamento de saúde e mães lactantes, também na educação superior | |
+| [82](#art-82) | os sistemas de ensino definem as normas de estágio, seguindo a lei federal | |
 
 A coluna "na base" aponta a regra que desdobra o artigo, quando existe. As linhas em branco ainda não viraram regra própria.
 
@@ -81,6 +92,8 @@ O texto segue a versão compilada do Planalto, sem os trechos revogados. Disposi
 
 ## Título I. Da Educação
 
+<a id="art-1"></a>
+
 **Art. 1º** A educação abrange os processos formativos que se desenvolvem na vida familiar, na convivência humana, no trabalho, nas instituições de ensino e pesquisa, nos movimentos sociais e organizações da sociedade civil e nas manifestações culturais.
 
 § 1º Esta Lei disciplina a educação escolar, que se desenvolve, predominantemente, por meio do ensino, em instituições próprias.
@@ -89,7 +102,11 @@ O texto segue a versão compilada do Planalto, sem os trechos revogados. Disposi
 
 ## Título II. Dos Princípios e Fins da Educação Nacional
 
+<a id="art-2"></a>
+
 **Art. 2º** A educação, dever da família e do Estado, inspirada nos princípios de liberdade e nos ideais de solidariedade humana, tem por finalidade o pleno desenvolvimento do educando, seu preparo para o exercício da cidadania e sua qualificação para o trabalho.
+
+<a id="art-3"></a>
 
 **Art. 3º** O ensino será ministrado com base nos seguintes princípios:
 
@@ -124,6 +141,8 @@ XIV - respeito à diversidade humana, linguística, cultural e identitária das 
 XV – garantia do direito de acesso a informações públicas sobre a gestão da educação. (Incluído pela Lei nº 15.001, de 2024)
 
 ## Título III. Do Direito à Educação e do Dever de Educar
+
+<a id="art-4"></a>
 
 **Art. 4º** O dever do Estado com educação escolar pública será efetivado mediante a garantia de:
 
@@ -161,7 +180,11 @@ XIII - água potável e infraestrutura física e sanitária adequadas no ambient
 
 Parágrafo único. Para efeitos do disposto no inciso XII do caput deste artigo, as relações entre o ensino e a aprendizagem digital deverão prever técnicas, ferramentas e recursos digitais que fortaleçam os papéis de docência e aprendizagem do professor e do aluno e que criem espaços coletivos de mútuo desenvolvimento. (Incluído pela Lei nº 14.533, de 2023)
 
+<a id="art-4-a"></a>
+
 **Art. 4º-A.** É assegurado atendimento educacional, durante o período de internação, ao aluno da educação básica internado para tratamento de saúde em regime hospitalar ou domiciliar por tempo prolongado, conforme dispuser o Poder Público em regulamento, na esfera de sua competência federativa. (Incluído pela Lei nº 13.716, de 2018).
+
+<a id="art-5"></a>
 
 **Art. 5º** O acesso à educação básica obrigatória é direito público subjetivo, podendo qualquer cidadão, grupo de cidadãos, associação comunitária, organização sindical, entidade de classe ou outra legalmente constituída e, ainda, o Ministério Público, acionar o poder público para exigi-lo. (Redação dada pela Lei nº 12.796, de 2013)
 
@@ -191,9 +214,15 @@ V – garantir aos pais, aos responsáveis e aos estudantes acesso aos resultado
 
 § 8º Dados e microdados, agregados e desagregados, coletados na execução de políticas educacionais de caráter censitário, avaliativo ou regulatório, serão tratados, divulgados e compartilhados, sempre que possível, de forma anonimizada, observados os parâmetros para anonimização previstos em regulamento. (Incluído pela Lei nº 15.017, de 2024)
 
+<a id="art-5-a"></a>
+
 **Art. 5º-A** Aplica-se o disposto nos §§ 6º, 7º e 8º do art. 5º desta Lei às informações educacionais do censo, dos exames e do sistema de avaliação da educação superior. (Incluído pela Lei nº 15.017, de 2024)
 
+<a id="art-6"></a>
+
 **Art. 6º** É dever dos pais ou responsáveis efetuar a matrícula das crianças na educação básica a partir dos 4 (quatro) anos de idade. (Redação dada pela Lei nº 12.796, de 2013)
+
+<a id="art-7"></a>
 
 **Art. 7º** O ensino é livre à iniciativa privada, atendidas as seguintes condições:
 
@@ -202,6 +231,8 @@ I - cumprimento das normas gerais da educação nacional e do respectivo sistema
 II - autorização de funcionamento e avaliação de qualidade pelo Poder Público;
 
 III - capacidade de autofinanciamento, ressalvado o previsto no art. 213 da Constituição Federal.
+
+<a id="art-7-a"></a>
 
 **Art. 7º-A** Ao aluno regularmente matriculado em instituição de ensino pública ou privada, de qualquer nível, é assegurado, no exercício da liberdade de consciência e de crença, o direito de, mediante prévio e motivado requerimento, ausentar-se de prova ou de aula marcada para dia em que, segundo os preceitos de sua religião, seja vedado o exercício de tais atividades, devendo-se-lhe atribuir, a critério da instituição e sem custos para o aluno, uma das seguintes prestações alternativas, nos termos do inciso VIII do caput do art. 5º da Constituição Federal: (Incluído pela Lei nº 13.796, de 2019)
 
@@ -219,11 +250,15 @@ II - trabalho escrito ou outra modalidade de atividade de pesquisa, com tema, ob
 
 ## Título IV. Da Organização da Educação Nacional
 
+<a id="art-8"></a>
+
 **Art. 8º** A União, os Estados, o Distrito Federal e os Municípios organizarão, em regime de colaboração, os respectivos sistemas de ensino.
 
 § 1º Caberá à União a coordenação da política nacional de educação, articulando os diferentes níveis e sistemas e exercendo função normativa, redistributiva e supletiva em relação às demais instâncias educacionais.
 
 § 2º Os sistemas de ensino terão liberdade de organização nos termos desta Lei.
+
+<a id="art-9"></a>
 
 **Art. 9º** A União incumbir-se-á de:
 
@@ -255,6 +290,8 @@ IX - autorizar, reconhecer, credenciar, supervisionar e avaliar, respectivamente
 
 § 3º As atribuições constantes do inciso IX poderão ser delegadas aos Estados e ao Distrito Federal, desde que mantenham instituições de educação superior.
 
+<a id="art-10"></a>
+
 **Art. 10.** Os Estados incumbir-se-ão de:
 
 I - organizar, manter e desenvolver os órgãos e instituições oficiais dos seus sistemas de ensino;
@@ -277,6 +314,8 @@ IX - articular-se com os respectivos Municípios para que o disposto no inciso V
 
 Parágrafo único. Ao Distrito Federal aplicar-se-ão as competências referentes aos Estados e aos Municípios.
 
+<a id="art-11"></a>
+
 **Art. 11.** Os Municípios incumbir-se-ão de:
 
 I - organizar, manter e desenvolver os órgãos e instituições oficiais dos seus sistemas de ensino, integrando-os às políticas e planos educacionais da União e dos Estados;
@@ -294,6 +333,8 @@ VI - assumir o transporte escolar dos alunos da rede municipal, permitindo aos r
 VII – instituir, na forma da lei de que trata o art. 14, Conselhos Escolares e Fóruns dos Conselhos Escolares. (Incluído pela Lei nº 14.644, de 2023)
 
 Parágrafo único. Os Municípios poderão optar, ainda, por se integrar ao sistema estadual de ensino ou compor com ele um sistema único de educação básica.
+
+<a id="art-12"></a>
 
 **Art. 12.** Os estabelecimentos de ensino, respeitadas as normas comuns e as do seu sistema de ensino, terão a incumbência de:
 
@@ -325,6 +366,8 @@ XI - promover ambiente escolar seguro, adotando estratégias de prevenção e en
 
 XII – instituir, na forma da lei de que trata o art. 14, os Conselhos Escolares. (Incluído pela Lei nº 14.644, de 2023)
 
+<a id="art-13"></a>
+
 **Art. 13.** Os docentes incumbir-se-ão de:
 
 I - participar da elaboração da proposta pedagógica do estabelecimento de ensino;
@@ -338,6 +381,8 @@ IV - estabelecer estratégias de recuperação para os alunos de menor rendiment
 V - ministrar os dias letivos e horas-aula estabelecidos, além de participar integralmente dos períodos dedicados ao planejamento, à avaliação e ao desenvolvimento profissional;
 
 VI - colaborar com as atividades de articulação da escola com as famílias e a comunidade.
+
+<a id="art-14"></a>
 
 **Art. 14.** Lei dos respectivos Estados e Municípios e do Distrito Federal definirá as normas da gestão democrática do ensino público na educação básica, de acordo com as suas peculiaridades e conforme os seguintes princípios: (Redação dada pela Lei nº 14.644, de 2023)
 
@@ -371,6 +416,8 @@ I – 2 (dois) representantes do órgão responsável pelo sistema de ensino; (I
 
 II – 2 (dois) representantes de cada Conselho Escolar da circunscrição de atuação do Fórum dos Conselhos Escolares. (Incluído pela Lei nº 14.644, de 2023)
 
+<a id="art-14-a"></a>
+
 **Art. 14-A.** A União, os Estados, o Distrito Federal e os Municípios adotarão, como princípios de gestão de suas redes de ensino, a transparência e o acesso à informação, devendo disponibilizar ao público, em meio eletrônico, informações acessíveis referentes a: (Incluído pela Lei nº 15.001, de 2024)
 
 I – número de vagas disponíveis e preenchidas por instituição de ensino, lista de espera, quando houver, por ordem de colocação, e, no caso de instituições federais, especificação da reserva de vagas, nos termos da Lei nº 12.711, de 29 de agosto de 2012; (Incluído pela Lei nº 15.001, de 2024)
@@ -387,7 +434,11 @@ VI – currículo profissional e acadêmico dos ocupantes de cargo de direção 
 
 VII – pautas e atas das reuniões do Conselho Nacional de Educação e dos conselhos de educação dos Estados e do Distrito Federal. (Incluído pela Lei nº 15.001, de 2024)
 
+<a id="art-15"></a>
+
 **Art. 15.** Os sistemas de ensino assegurarão às unidades escolares públicas de educação básica que os integram progressivos graus de autonomia pedagógica e administrativa e de gestão financeira, observadas as normas gerais de direito financeiro público.
+
+<a id="art-16"></a>
 
 **Art. 16.** O sistema federal de ensino compreende:
 
@@ -396,6 +447,8 @@ I - as instituições de ensino mantidas pela União;
 II - as instituições de educação superior mantidas pela iniciativa privada; (Redação dada pela Lei nº 13.868, de 2019)
 
 III - os órgãos federais de educação.
+
+<a id="art-17"></a>
 
 **Art. 17.** Os sistemas de ensino dos Estados e do Distrito Federal compreendem:
 
@@ -409,6 +462,8 @@ IV - os órgãos de educação estaduais e do Distrito Federal, respectivamente.
 
 Parágrafo único. No Distrito Federal, as instituições de educação infantil, criadas e mantidas pela iniciativa privada, integram seu sistema de ensino.
 
+<a id="art-18"></a>
+
 **Art. 18.** Os sistemas municipais de ensino compreendem:
 
 I - as instituições do ensino fundamental, médio e de educação infantil mantidas pelo Poder Público municipal;
@@ -416,6 +471,8 @@ I - as instituições do ensino fundamental, médio e de educação infantil man
 II - as instituições de educação infantil criadas e mantidas pela iniciativa privada;
 
 III – os órgãos municipais de educação.
+
+<a id="art-19"></a>
 
 **Art. 19.** As instituições de ensino dos diferentes níveis classificam-se nas seguintes categorias administrativas:
 
@@ -429,11 +486,15 @@ III - comunitárias, na forma da lei. (Incluído pela Lei nº 13.868, de 2019)
 
 § 2º As instituições de ensino a que se referem os incisos II e III do caput deste artigo podem ser certificadas como filantrópicas, na forma da lei. (Incluído pela Lei nº 13.868, de 2019)
 
+<a id="art-20"></a>
+
 **Art. 20.** (Revogado pela Lei nº 13.868, de 2019.)
 
 ## Título V. Dos Níveis e das Modalidades de Educação e Ensino
 
 ### Capítulo I. Da Composição dos Níveis Escolares
+
+<a id="art-21"></a>
 
 **Art. 21.** A educação escolar compõe-se de:
 
@@ -445,15 +506,21 @@ II - educação superior.
 
 #### Seção I. Das Disposições Gerais
 
+<a id="art-22"></a>
+
 **Art. 22.** A educação básica tem por finalidades desenvolver o educando, assegurar-lhe a formação comum indispensável para o exercício da cidadania e fornecer-lhe meios para progredir no trabalho e em estudos posteriores.
 
 Parágrafo único. São objetivos precípuos da educação básica a alfabetização plena e a formação de leitores, como requisitos essenciais para o cumprimento das finalidades constantes do caput deste artigo. (Incluído pela Lei nº 14.407, de 2022)
+
+<a id="art-23"></a>
 
 **Art. 23.** A educação básica poderá organizar-se em séries anuais, períodos semestrais, ciclos, alternância regular de períodos de estudos, grupos não-seriados, com base na idade, na competência e em outros critérios, ou por forma diversa de organização, sempre que o interesse do processo de aprendizagem assim o recomendar.
 
 § 1º A escola poderá reclassificar os alunos, inclusive quando se tratar de transferências entre estabelecimentos situados no País e no exterior, tendo como base as normas curriculares gerais.
 
 § 2º O calendário escolar deverá adequar-se às peculiaridades locais, inclusive climáticas e econômicas, a critério do respectivo sistema de ensino, sem com isso reduzir o número de horas letivas previsto nesta Lei.
+
+<a id="art-24"></a>
 
 **Art. 24.** A educação básica, nos níveis fundamental e médio, será organizada de acordo com as seguintes regras comuns:
 
@@ -491,11 +558,17 @@ VII - cabe a cada instituição de ensino expedir históricos escolares, declara
 
 § 2o Os sistemas de ensino disporão sobre a oferta de educação de jovens e adultos e de ensino noturno regular, adequado às condições do educando, conforme o inciso VI do art. 4o. (Incluído pela Lei nº 13.415, de 2017)
 
+<a id="art-25"></a>
+
 **Art. 25.** Será objetivo permanente das autoridades responsáveis alcançar relação adequada entre o número de alunos e o professor, a carga horária e as condições materiais do estabelecimento.
 
 Parágrafo único. Cabe ao respectivo sistema de ensino, à vista das condições disponíveis e das características regionais e locais, estabelecer parâmetro para atendimento do disposto neste artigo.
 
+<a id="art-25-a"></a>
+
 **Art. 25-A.** É dever do poder público assegurar que todas as escolas públicas de educação básica, respeitadas as especificidades de cada etapa e modalidade, contenham número adequado de educandos por turma, bem como biblioteca, laboratórios de ciências e de informática devidamente equipados, acesso à internet, quadra poliesportiva coberta, cozinha, refeitório, banheiros, instalações com adequadas condições de acessibilidade, acesso a energia elétrica, abastecimento de água tratada, esgotamento sanitário e manejo de resíduos sólidos. (Incluído pela Lei nº 15.360, de 2026)
+
+<a id="art-26"></a>
 
 **Art. 26.** Os currículos da educação infantil, do ensino fundamental e do ensino médio devem ter base nacional comum, a ser complementada, em cada sistema de ensino e em cada estabelecimento escolar, por uma parte diversificada, exigida pelas características regionais e locais da sociedade, da cultura, da economia e dos educandos. (Redação dada pela Lei nº 12.796, de 2013)
 
@@ -537,15 +610,21 @@ VI – que tenha prole. (Incluído pela Lei nº 10.793, de 1º.12.2003)
 
 § 11. A educação digital, com foco no letramento digital e no ensino de computação, programação, robótica e outras competências digitais, será componente curricular do ensino fundamental e do ensino médio. (Incluído pela Lei nº 14.533, de 2023)
 
+<a id="art-26-a"></a>
+
 **Art. 26-A.** Nos estabelecimentos de ensino fundamental e de ensino médio, públicos e privados, torna-se obrigatório o estudo da história e cultura afro-brasileira e indígena. (Redação dada pela Lei nº 11.645, de 2008).
 
 § 1º O conteúdo programático a que se refere este artigo incluirá diversos aspectos da história e da cultura que caracterizam a formação da população brasileira, a partir desses dois grupos étnicos, tais como o estudo da história da África e dos africanos, a luta dos negros e dos povos indígenas no Brasil, a cultura negra e indígena brasileira e o negro e o índio na formação da sociedade nacional, resgatando as suas contribuições nas áreas social, econômica e política, pertinentes à história do Brasil. (Redação dada pela Lei nº 11.645, de 2008).
 
 § 2º Os conteúdos referentes à história e cultura afro-brasileira e dos povos indígenas brasileiros serão ministrados no âmbito de todo o currículo escolar, em especial nas áreas de educação artística e de literatura e história brasileiras. (Redação dada pela Lei nº 11.645, de 2008).
 
+<a id="art-26-b"></a>
+
 **Art. 26-B.** Nos estabelecimentos de ensino fundamental e médio, públicos e privados, é obrigatória a inclusão de abordagens fundamentadas nas experiências e nas perspectivas femininas nos conteúdos curriculares. (Incluído pela Lei nº 14.986, de 2024) Vigência
 
 Parágrafo único. As abordagens a que se refere este artigo devem incluir diversos aspectos da história, da ciência, das artes e da cultura do Brasil e do mundo, a partir das experiências e das perspectivas femininas, de forma a resgatar as contribuições, as vivências e as conquistas femininas nas áreas científica, social, artística, cultural, econômica e política. (Incluído pela Lei nº 14.986, de 2024) Vigência
+
+<a id="art-27"></a>
 
 **Art. 27.** Os conteúdos curriculares da educação básica observarão, ainda, as seguintes diretrizes:
 
@@ -556,6 +635,8 @@ II - consideração das condições de escolaridade dos alunos em cada estabelec
 III - orientação para o trabalho;
 
 IV - promoção do desporto educacional e apoio às práticas desportivas não-formais.
+
+<a id="art-28"></a>
 
 **Art. 28.** Na oferta de educação básica para a população rural, os sistemas de ensino promoverão as adaptações necessárias à sua adequação às peculiaridades da vida rural e de cada região, especialmente:
 
@@ -569,13 +650,19 @@ Parágrafo único. O fechamento de escolas do campo, indígenas e quilombolas se
 
 #### Seção II. Da Educação Infantil
 
+<a id="art-29"></a>
+
 **Art. 29.** A educação infantil, primeira etapa da educação básica, tem como finalidade o desenvolvimento integral da criança de até 5 (cinco) anos, em seus aspectos físico, psicológico, intelectual e social, complementando a ação da família e da comunidade. (Redação dada pela Lei nº 12.796, de 2013)
+
+<a id="art-30"></a>
 
 **Art. 30.** A educação infantil será oferecida em:
 
 I - creches, ou entidades equivalentes, para crianças de até três anos de idade;
 
 II - pré-escolas, para as crianças de 4 (quatro) a 5 (cinco) anos de idade. (Redação dada pela Lei nº 12.796, de 2013)
+
+<a id="art-31"></a>
 
 **Art. 31.** A educação infantil será organizada de acordo com as seguintes regras comuns: (Redação dada pela Lei nº 12.796, de 2013)
 
@@ -590,6 +677,8 @@ IV - controle de frequência pela instituição de educação pré-escolar, exig
 V - expedição de documentação que permita atestar os processos de desenvolvimento e aprendizagem da criança. (Incluído pela Lei nº 12.796, de 2013)
 
 #### Seção III. Do Ensino Fundamental
+
+<a id="art-32"></a>
 
 **Art. 32.** O ensino fundamental obrigatório, com duração de 9 (nove) anos, gratuito na escola pública, iniciando-se aos 6 (seis) anos de idade, terá por objetivo a formação básica do cidadão, mediante: (Redação dada pela Lei nº 11.274, de 2006)
 
@@ -613,11 +702,15 @@ IV - o fortalecimento dos vínculos de família, dos laços de solidariedade hum
 
 § 6º O estudo sobre os símbolos nacionais será incluído como tema transversal nos currículos do ensino fundamental. (Incluído pela Lei nº 12.472, de 2011).
 
+<a id="art-33"></a>
+
 **Art. 33.** O ensino religioso, de matrícula facultativa, é parte integrante da formação básica do cidadão e constitui disciplina dos horários normais das escolas públicas de ensino fundamental, assegurado o respeito à diversidade cultural religiosa do Brasil, vedadas quaisquer formas de proselitismo. (Redação dada pela Lei nº 9.475, de 22.7.1997)
 
 § 1º Os sistemas de ensino regulamentarão os procedimentos para a definição dos conteúdos do ensino religioso e estabelecerão as normas para a habilitação e admissão dos professores. (Incluído pela Lei nº 9.475, de 22.7.1997)
 
 § 2º Os sistemas de ensino ouvirão entidade civil, constituída pelas diferentes denominações religiosas, para a definição dos conteúdos do ensino religioso. (Incluído pela Lei nº 9.475, de 22.7.1997)
+
+<a id="art-34"></a>
 
 **Art. 34.** A jornada escolar no ensino fundamental incluirá pelo menos quatro horas de trabalho efetivo em sala de aula, sendo progressivamente ampliado o período de permanência na escola.
 
@@ -626,6 +719,8 @@ IV - o fortalecimento dos vínculos de família, dos laços de solidariedade hum
 § 2º O ensino fundamental será ministrado progressivamente em tempo integral, a critério dos sistemas de ensino.
 
 #### Seção IV. Do Ensino Médio
+
+<a id="art-35"></a>
 
 **Art. 35.** O ensino médio, etapa final da educação básica, com duração mínima de três anos, terá como finalidades:
 
@@ -636,6 +731,8 @@ II - a preparação básica para o trabalho e a cidadania do educando, para cont
 III - o aprimoramento do educando como pessoa humana, incluindo a formação ética e o desenvolvimento da autonomia intelectual e do pensamento crítico;
 
 IV - a compreensão dos fundamentos científico-tecnológicos dos processos produtivos, relacionando a teoria com a prática, no ensino de cada disciplina.
+
+<a id="art-35-b"></a>
 
 **Art. 35-B.** O currículo do ensino médio será composto de formação geral básica e de itinerários formativos. (Incluído pela Lei nº 14.945, de 2024)
 
@@ -661,9 +758,13 @@ II - a conclusão de cursos de qualificação profissional, desde que comprovada
 
 III - a participação comprovada em projetos de extensão universitária ou de iniciação científica ou em atividades de direção em grêmios estudantis. (Incluído pela Lei nº 14.945, de 2024)
 
+<a id="art-35-c"></a>
+
 **Art. 35-C.** A formação geral básica, com carga horária mínima total de 2.400 (duas mil e quatrocentas) horas, ocorrerá mediante articulação da Base Nacional Comum Curricular e da parte diversificada de que trata o caput do art. 26 desta Lei. (Incluído pela Lei nº 14.945, de 2024)
 
 Parágrafo único. No caso da formação técnica e profissional prevista no inciso V do caput do art. 36 desta Lei, a carga horária mínima da formação geral básica será de 2.100 (duas mil e cem) horas, admitindo-se que até 300 (trezentas) horas da carga horária da formação geral básica sejam destinadas ao aprofundamento de estudos de conteúdos da Base Nacional Comum Curricular diretamente relacionados à formação técnica profissional oferecida. (Incluído pela Lei nº 14.945, de 2024)
+
+<a id="art-35-d"></a>
 
 **Art. 35-D.** A Base Nacional Comum Curricular do ensino médio estabelecerá direitos e objetivos de aprendizagem, conforme diretrizes do Conselho Nacional de Educação, nas seguintes áreas do conhecimento: (Incluído pela Lei nº 14.945, de 2024)
 
@@ -680,6 +781,8 @@ IV – ciências humanas e sociais aplicadas, integrada por filosofia, geografia
 § 2º O ensino médio será ministrado em língua portuguesa, assegurada às comunidades indígenas a utilização das línguas maternas. (Incluído pela Lei nº 14.945, de 2024)
 
 § 3º Os currículos do ensino médio poderão ofertar outras línguas estrangeiras, preferencialmente o espanhol, de acordo com a disponibilidade de oferta, locais e horários definidos pelos sistemas de ensino. (Incluído pela Lei nº 14.945, de 2024)
+
+<a id="art-36"></a>
 
 **Art. 36.** Os itinerários formativos, articulados com a parte diversificada de que trata o caput do art. 26 desta Lei, terão carga horária mínima de 600 (seiscentas) horas, ressalvadas as especificidades da formação técnica e profissional, e serão compostos de aprofundamento das áreas do conhecimento ou de formação técnica e profissional, conforme a relevância para o contexto local e a possibilidade dos sistemas de ensino, consideradas as seguintes ênfases: (Redação dada pela Lei nº 14.945, de 2024)
 
@@ -731,9 +834,13 @@ II – (revogado). (Redação dada pela Lei nº 14.945, de 2024)
 
 #### Seção IV-A. Da Educação Profissional Técnica de Nível Médio
 
+<a id="art-36-a"></a>
+
 **Art. 36-A.** Sem prejuízo do disposto na Seção IV deste Capítulo, o ensino médio, atendida a formação geral do educando, poderá prepará-lo para o exercício de profissões técnicas. (Incluído pela Lei nº 11.741, de 2008)
 
 Parágrafo único. A preparação geral para o trabalho e, facultativamente, a habilitação profissional poderão ser desenvolvidas nos próprios estabelecimentos de ensino médio ou em cooperação com instituições especializadas em educação profissional. (Incluído pela Lei nº 11.741, de 2008)
+
+<a id="art-36-b"></a>
 
 **Art. 36-B.** A educação profissional técnica de nível médio será desenvolvida nas seguintes formas: (Incluído pela Lei nº 11.741, de 2008)
 
@@ -757,6 +864,8 @@ I - das atividades pedagógicas de educação profissional técnica de nível m�
 
 II - das horas de trabalho em aprendizagem profissional para efeito de integralização da carga horária do ensino médio, no itinerário da formação técnica e profissional ou na educação profissional técnica de nível médio, nos termos de regulamento. (Incluído pela Lei nº 14.645, de 2023)
 
+<a id="art-36-c"></a>
+
 **Art. 36-C.** A educação profissional técnica de nível médio articulada, prevista no inciso I do caput do art. 36-B desta Lei, será desenvolvida de forma: (Incluído pela Lei nº 11.741, de 2008)
 
 I - integrada, oferecida somente a quem já tenha concluído o ensino fundamental, sendo o curso planejado de modo a conduzir o aluno à habilitação profissional técnica de nível médio, na mesma instituição de ensino, efetuando-se matrícula única para cada aluno; (Incluído pela Lei nº 11.741, de 2008)
@@ -769,11 +878,15 @@ b) em instituições de ensino distintas, aproveitando-se as oportunidades educa
 
 c) em instituições de ensino distintas, mediante convênios de intercomplementaridade, visando ao planejamento e ao desenvolvimento de projeto pedagógico unificado. (Incluído pela Lei nº 11.741, de 2008)
 
+<a id="art-36-d"></a>
+
 **Art. 36-D.** Os diplomas de cursos de educação profissional técnica de nível médio, quando registrados, terão validade nacional e habilitarão ao prosseguimento de estudos na educação superior. (Incluído pela Lei nº 11.741, de 2008)
 
 Parágrafo único. Os cursos de educação profissional técnica de nível médio, nas formas articulada concomitante e subseqüente, quando estruturados e organizados em etapas com terminalidade, possibilitarão a obtenção de certificados de qualificação para o trabalho após a conclusão, com aproveitamento, de cada etapa que caracterize uma qualificação para o trabalho. (Incluído pela Lei nº 11.741, de 2008)
 
 #### Seção V. Da Educação de Jovens e Adultos
+
+<a id="art-37"></a>
 
 **Art. 37.** A educação de jovens e adultos será destinada àqueles que não tiveram acesso ou continuidade de estudos nos ensinos fundamental e médio na idade própria e constituirá instrumento para a educação e a aprendizagem ao longo da vida. (Redação dada pela Lei nº 13.632, de 2018)
 
@@ -782,6 +895,8 @@ Parágrafo único. Os cursos de educação profissional técnica de nível médi
 § 2º O Poder Público viabilizará e estimulará o acesso e a permanência do trabalhador na escola, mediante ações integradas e complementares entre si.
 
 § 3º A educação de jovens e adultos deverá articular-se, preferencialmente, com a educação profissional, na forma do regulamento. (Incluído pela Lei nº 11.741, de 2008)
+
+<a id="art-38"></a>
 
 **Art. 38.** Os sistemas de ensino manterão cursos e exames supletivos, que compreenderão a base nacional comum do currículo, habilitando ao prosseguimento de estudos em caráter regular.
 
@@ -794,6 +909,8 @@ II - no nível de conclusão do ensino médio, para os maiores de dezoito anos.
 § 2º Os conhecimentos e habilidades adquiridos pelos educandos por meios informais serão aferidos e reconhecidos mediante exames.
 
 ### Capítulo III. Da Educação Profissional e Tecnológica
+
+<a id="art-39"></a>
 
 **Art. 39.** A educação profissional e tecnológica, no cumprimento dos objetivos da educação nacional, integra-se aos diferentes níveis e modalidades de educação e às dimensões do trabalho, da ciência e da tecnologia. (Redação dada pela Lei nº 11.741, de 2008)
 
@@ -811,13 +928,21 @@ III – de educação profissional tecnológica de graduação e pós-graduaçã
 
 § 4º As instituições de educação superior deverão dar transparência e estabelecer critérios e procedimentos objetivos para o aproveitamento das experiências e dos conhecimentos desenvolvidos na educação profissional técnica de nível médio, sempre que o curso desse nível e o de nível superior sejam de áreas afins, nos termos de regulamento. (Incluído pela Lei nº 14.645, de 2023)
 
+<a id="art-40"></a>
+
 **Art. 40.** A educação profissional será desenvolvida em articulação com o ensino regular ou por diferentes estratégias de educação continuada, em instituições especializadas ou no ambiente de trabalho.
+
+<a id="art-41"></a>
 
 **Art. 41.** O conhecimento adquirido na educação profissional e tecnológica, inclusive no trabalho, poderá ser objeto de avaliação, reconhecimento e certificação para prosseguimento ou conclusão de estudos. (Redação dada pela Lei nº 11.741, de 2008)
 
 Parágrafo único. (Revogado). (Redação dada pela Lei nº 11.741, de 2008)
 
+<a id="art-42"></a>
+
 **Art. 42.** As instituições de educação profissional e tecnológica, além dos seus cursos regulares, oferecerão cursos especiais, abertos à comunidade, condicionada a matrícula à capacidade de aproveitamento e não necessariamente ao nível de escolaridade. (Redação dada pela Lei nº 11.741, de 2008)
+
+<a id="art-42-a"></a>
 
 **Art. 42-A.** A educação profissional e tecnológica organizada em eixos tecnológicos observará o princípio da integração curricular entre cursos e programas, de modo a viabilizar itinerários formativos contínuos e trajetórias progressivas de formação entre todos os níveis educacionais. (Incluído pela Lei nº 14.645, de 2023)
 
@@ -829,9 +954,13 @@ Parágrafo único. (Revogado). (Redação dada pela Lei nº 11.741, de 2008)
 
 § 4º O Ministério da Educação, em colaboração com os sistemas de ensino, as instituições e as redes de educação profissional e tecnológica e as entidades representativas de empregadores e trabalhadores, observadas a Classificação Brasileira de Ocupações (CBO) e a dinâmica do mundo do trabalho, manterá e periodicamente atualizará os catálogos referidos no § 3º deste artigo. (Incluído pela Lei nº 14.645, de 2023)
 
+<a id="art-42-b"></a>
+
 **Art. 42-B.** A oferta de educação profissional técnica e tecnológica será orientada pela avaliação da qualidade das instituições e dos cursos referida no inciso VII-A do caput do art. 9º desta Lei, que deverá considerar as estatísticas de oferta, fluxo e rendimento, a aprendizagem dos saberes do trabalho, a aderência da oferta ao contexto social, econômico e produtivo local e nacional, a inserção dos egressos no mundo do trabalho e as condições institucionais de oferta. (Incluído pela Lei nº 14.645, de 2023)
 
 ### Capítulo IV. Da Educação Superior
+
+<a id="art-43"></a>
 
 **Art. 43.** A educação superior tem por finalidade:
 
@@ -851,6 +980,8 @@ VII - promover a extensão, aberta à participação da população, visando à 
 
 VIII - atuar em favor da universalização e do aprimoramento da educação básica, mediante a formação e a capacitação de profissionais, a realização de pesquisas pedagógicas e o desenvolvimento de atividades de extensão que aproximem os dois níveis escolares. (Incluído pela Lei nº 13.174, de 2015)
 
+<a id="art-44"></a>
+
 **Art. 44.** A educação superior abrangerá os seguintes cursos e programas:
 
 I - cursos seqüenciais por campo de saber, de diferentes níveis de abrangência, abertos a candidatos que atendam aos requisitos estabelecidos pelas instituições de ensino, desde que tenham concluído o ensino médio ou equivalente; (Redação dada pela Lei nº 11.632, de 2007).
@@ -867,7 +998,11 @@ IV - de extensão, abertos a candidatos que atendam aos requisitos estabelecidos
 
 § 3º O processo seletivo referido no inciso II considerará as competências e as habilidades definidas na Base Nacional Comum Curricular. (Incluído pela lei nº 13.415, de 2017)
 
+<a id="art-45"></a>
+
 **Art. 45.** A educação superior será ministrada em instituições de ensino superior, públicas ou privadas, com variados graus de abrangência ou especialização.
+
+<a id="art-46"></a>
 
 **Art. 46.** A autorização e o reconhecimento de cursos, bem como o credenciamento de instituições de educação superior, terão prazos limitados, sendo renovados, periodicamente, após processo regular de avaliação.
 
@@ -880,6 +1015,8 @@ IV - de extensão, abertos a candidatos que atendam aos requisitos estabelecidos
 § 4º É facultado ao Ministério da Educação, mediante procedimento específico e com aquiescência da instituição de ensino, com vistas a resguardar os interesses dos estudantes, comutar as penalidades previstas nos §§ 1º e 3º deste artigo por outras medidas, desde que adequadas para superação das deficiências e irregularidades constatadas. (Incluído pela Lei nº 13.530, de 2017)
 
 § 5º Para fins de regulação, os Estados e o Distrito Federal deverão adotar os critérios definidos pela União para autorização de funcionamento de curso de graduação em Medicina. (Incluído pela Lei nº 13.530, de 2017)
+
+<a id="art-47"></a>
 
 **Art. 47.** Na educação superior, o ano letivo regular, independente do ano civil, tem, no mínimo, duzentos dias de trabalho acadêmico efetivo, excluído o tempo reservado aos exames finais, quando houver.
 
@@ -921,6 +1058,8 @@ c) a identificação dos docentes que ministrarão as aulas em cada curso, as di
 
 § 4º As instituições de educação superior oferecerão, no período noturno, cursos de graduação nos mesmos padrões de qualidade mantidos no período diurno, sendo obrigatória a oferta noturna nas instituições públicas, garantida a necessária previsão orçamentária.
 
+<a id="art-48"></a>
+
 **Art. 48.** Os diplomas de cursos superiores reconhecidos, quando registrados, terão validade nacional como prova da formação recebida por seu titular.
 
 § 1º Os diplomas expedidos pelas universidades serão por elas próprias registrados, e aqueles conferidos por instituições não-universitárias serão registrados em universidades indicadas pelo Conselho Nacional de Educação.
@@ -929,13 +1068,21 @@ c) a identificação dos docentes que ministrarão as aulas em cada curso, as di
 
 § 3º Os diplomas de Mestrado e de Doutorado expedidos por universidades estrangeiras só poderão ser reconhecidos por universidades que possuam cursos de pós-graduação reconhecidos e avaliados, na mesma área de conhecimento e em nível equivalente ou superior.
 
+<a id="art-49"></a>
+
 **Art. 49.** As instituições de educação superior aceitarão a transferência de alunos regulares, para cursos afins, na hipótese de existência de vagas, e mediante processo seletivo.
 
 Parágrafo único. As transferências ex officio dar-se-ão na forma da lei.
 
+<a id="art-50"></a>
+
 **Art. 50.** As instituições de educação superior, quando da ocorrência de vagas, abrirão matrícula nas disciplinas de seus cursos a alunos não regulares que demonstrarem capacidade de cursá-las com proveito, mediante processo seletivo prévio.
 
+<a id="art-51"></a>
+
 **Art. 51.** As instituições de educação superior credenciadas como universidades, ao deliberar sobre critérios e normas de seleção e admissão de estudantes, levarão em conta os efeitos desses critérios sobre a orientação do ensino médio, articulando-se com os órgãos normativos dos sistemas de ensino.
+
+<a id="art-52"></a>
 
 **Art. 52.** As universidades são instituições pluridisciplinares de formação dos quadros profissionais de nível superior, de pesquisa, de extensão e de domínio e cultivo do saber humano, que se caracterizam por:
 
@@ -946,6 +1093,8 @@ II - um terço do corpo docente, pelo menos, com titulação acadêmica de mestr
 III - um terço do corpo docente em regime de tempo integral.
 
 Parágrafo único. É facultada a criação de universidades especializadas por campo do saber.
+
+<a id="art-53"></a>
 
 **Art. 53.** No exercício de sua autonomia, são asseguradas às universidades, sem prejuízo de outras, as seguintes atribuições:
 
@@ -987,6 +1136,8 @@ VI - planos de carreira docente. (Redação dada pela Lei nº 13.490, de 2017)
 
 § 3º No caso das universidades públicas, os recursos das doações devem ser dirigidos ao caixa único da instituição, com destinação garantida às unidades a serem beneficiadas. (Incluído pela Lei nº 13.490, de 2017)
 
+<a id="art-54"></a>
+
 **Art. 54.** As universidades mantidas pelo Poder Público gozarão, na forma da lei, de estatuto jurídico especial para atender às peculiaridades de sua estrutura, organização e financiamento pelo Poder Público, assim como dos seus planos de carreira e do regime jurídico do seu pessoal.
 
 § 1º No exercício da sua autonomia, além das atribuições asseguradas pelo artigo anterior, as universidades públicas poderão:
@@ -1007,15 +1158,23 @@ VII - efetuar transferências, quitações e tomar outras providências de ordem
 
 § 2º Atribuições de autonomia universitária poderão ser estendidas a instituições que comprovem alta qualificação para o ensino ou para a pesquisa, com base em avaliação realizada pelo Poder Público.
 
+<a id="art-55"></a>
+
 **Art. 55.** Caberá à União assegurar, anualmente, em seu Orçamento Geral, recursos suficientes para manutenção e desenvolvimento das instituições de educação superior por ela mantidas.
+
+<a id="art-56"></a>
 
 **Art. 56.** As instituições públicas de educação superior obedecerão ao princípio da gestão transparente e democrática, assegurada a existência de órgãos colegiados deliberativos, dos quais participarão os segmentos da comunidade institucional, local e regional. (Redação dada pela Lei nº 15.001, de 2024)
 
 Parágrafo único. Em qualquer caso, os docentes ocuparão setenta por cento dos assentos em cada órgão colegiado e comissão, inclusive nos que tratarem da elaboração e modificações estatutárias e regimentais, bem como da escolha de dirigentes.
 
+<a id="art-57"></a>
+
 **Art. 57.** Nas instituições públicas de educação superior, o professor ficará obrigado ao mínimo de oito horas semanais de aulas.
 
 ### Capítulo V. Da Educação Especial
+
+<a id="art-58"></a>
 
 **Art. 58.** Entende-se por educação especial, para os efeitos desta Lei, a modalidade de educação escolar oferecida preferencialmente na rede regular de ensino, para educandos com deficiência, transtornos globais do desenvolvimento e altas habilidades ou superdotação. (Redação dada pela Lei nº 12.796, de 2013)
 
@@ -1024,6 +1183,8 @@ Parágrafo único. Em qualquer caso, os docentes ocuparão setenta por cento dos
 § 2º O atendimento educacional será feito em classes, escolas ou serviços especializados, sempre que, em função das condições específicas dos alunos, não for possível a sua integração nas classes comuns de ensino regular.
 
 § 3º A oferta de educação especial, nos termos do caput deste artigo, tem início na educação infantil e estende-se ao longo da vida, observados o inciso III do art. 4º e o parágrafo único do art. 60 desta Lei. (Redação dada pela Lei nº 13.632, de 2018)
+
+<a id="art-59"></a>
 
 **Art. 59.** Os sistemas de ensino assegurarão aos educandos com deficiência, transtornos globais do desenvolvimento e altas habilidades ou superdotação: (Redação dada pela Lei nº 12.796, de 2013)
 
@@ -1037,15 +1198,21 @@ IV - educação especial para o trabalho, visando a sua efetiva integração na 
 
 V - acesso igualitário aos benefícios dos programas sociais suplementares disponíveis para o respectivo nível do ensino regular.
 
+<a id="art-59-a"></a>
+
 **Art. 59-A.** O poder público deverá instituir cadastro nacional de alunos com altas habilidades ou superdotação matriculados na educação básica e na educação superior, a fim de fomentar a execução de políticas públicas destinadas ao desenvolvimento pleno das potencialidades desse alunado. (Incluído pela Lei nº 13.234, de 2015)
 
 Parágrafo único. A identificação precoce de alunos com altas habilidades ou superdotação, os critérios e procedimentos para inclusão no cadastro referido no caput deste artigo, as entidades responsáveis pelo cadastramento, os mecanismos de acesso aos dados do cadastro e as políticas de desenvolvimento das potencialidades do alunado de que trata o caput serão definidos em regulamento. (Incluído pela Lei nº 13.234, de 2015)
+
+<a id="art-60"></a>
 
 **Art. 60.** Os órgãos normativos dos sistemas de ensino estabelecerão critérios de caracterização das instituições privadas sem fins lucrativos, especializadas e com atuação exclusiva em educação especial, para fins de apoio técnico e financeiro pelo Poder Público.
 
 Parágrafo único. O poder público adotará, como alternativa preferencial, a ampliação do atendimento aos educandos com deficiência, transtornos globais do desenvolvimento e altas habilidades ou superdotação na própria rede pública regular de ensino, independentemente do apoio às instituições previstas neste artigo. (Redação dada pela Lei nº 12.796, de 2013)
 
 ### Capítulo V-A. Da Educação Bilíngue de Surdos
+
+<a id="art-60-a"></a>
 
 **Art. 60-A.** Entende-se por educação bilíngue de surdos, para os efeitos desta Lei, a modalidade de educação escolar oferecida em Língua Brasileira de Sinais (Libras), como primeira língua, e em português escrito, como segunda língua, em escolas bilíngues de surdos, classes bilíngues de surdos, escolas comuns ou em polos de educação bilíngue de surdos, para educandos surdos, surdo-cegos, com deficiência auditiva sinalizantes, surdos com altas habilidades ou superdotação ou com outras deficiências associadas, optantes pela modalidade de educação bilíngue de surdos. (Incluído pela Lei nº 14.191, de 2021)
 
@@ -1055,11 +1222,15 @@ Parágrafo único. O poder público adotará, como alternativa preferencial, a a
 
 § 3º O disposto no caput deste artigo será efetivado sem prejuízo das prerrogativas de matrícula em escolas e classes regulares, de acordo com o que decidir o estudante ou, no que couber, seus pais ou responsáveis, e das garantias previstas na Lei nº 13.146, de 6 de julho de 2015 (Estatuto da Pessoa com Deficiência), que incluem, para os surdos oralizados, o acesso a tecnologias assistivas. (Incluído pela Lei nº 14.191, de 2021)
 
+<a id="art-60-b"></a>
+
 **Art. 60-B.** Além do disposto no art. 59 desta Lei, os sistemas de ensino assegurarão aos educandos surdos, surdo-cegos, com deficiência auditiva sinalizantes, surdos com altas habilidades ou superdotação ou com outras deficiências associadas materiais didáticos e professores bilíngues com formação e especialização adequadas, em nível superior. (Incluído pela Lei nº 14.191, de 2021)
 
 Parágrafo único. Nos processos de contratação e de avaliação periódica dos professores a que se refere o caput deste artigo serão ouvidas as entidades representativas das pessoas surdas. (Incluído pela Lei nº 14.191, de 2021)
 
 ## Título VI. Dos Profissionais da Educação
+
+<a id="art-61"></a>
 
 **Art. 61.** Consideram-se profissionais da educação escolar básica os que, nela estando em efetivo exercício e tendo sido formados em cursos reconhecidos, são: (Redação dada pela Lei nº 12.014, de 2009)
 
@@ -1085,6 +1256,8 @@ IV – a proteção integral dos direitos de crianças e adolescentes e o apoio 
 
 § 2º São considerados professores da educação infantil, devendo ser enquadrados na carreira do magistério, independentemente da designação do cargo que ocupam, os que exercem função docente e atuam diretamente com as crianças educandas, com formação no magistério ou em curso de nível superior e aprovados em concurso público. (Incluído pela Lei nº 15.326, de 2026)
 
+<a id="art-62"></a>
+
 **Art. 62.** A formação de docentes para atuar na educação básica far-se-á em nível superior, em curso de licenciatura plena, admitida, como formação mínima para o exercício do magistério na educação infantil e nos cinco primeiros anos do ensino fundamental, a oferecida em nível médio, na modalidade normal. (Redação dada pela lei nº 13.415, de 2017)
 
 § 1º A União, o Distrito Federal, os Estados e os Municípios, em regime de colaboração, deverão promover a formação inicial, a continuada e a capacitação dos profissionais de magistério. (Incluído pela Lei nº 12.056, de 2009).
@@ -1103,9 +1276,13 @@ IV – a proteção integral dos direitos de crianças e adolescentes e o apoio 
 
 § 8º Os currículos dos cursos de formação de docentes terão por referência a Base Nacional Comum Curricular. (Incluído pela lei nº 13.415, de 2017)
 
+<a id="art-62-a"></a>
+
 **Art. 62-A.** A formação dos profissionais a que se refere o inciso III do art. 61 far-se-á por meio de cursos de conteúdo técnico-pedagógico, em nível médio ou superior, incluindo habilitações tecnológicas. (Incluído pela Lei nº 12.796, de 2013)
 
 Parágrafo único. Garantir-se-á formação continuada para os profissionais a que se refere o caput, no local de trabalho ou em instituições de educação básica e superior, incluindo cursos de educação profissional, cursos superiores de graduação plena ou tecnológicos e de pós-graduação. (Incluído pela Lei nº 12.796, de 2013)
+
+<a id="art-62-b"></a>
 
 **Art. 62-B.** O acesso de professores das redes públicas de educação básica a cursos superiores de pedagogia e licenciatura será efetivado por meio de processo seletivo diferenciado. (Incluído pela Lei nº 13.478, de 2017)
 
@@ -1115,6 +1292,8 @@ Parágrafo único. Garantir-se-á formação continuada para os profissionais a 
 
 § 3º Sem prejuízo dos concursos seletivos a serem definidos em regulamento pelas universidades, terão prioridade de ingresso os professores que optarem por cursos de licenciatura em matemática, física, química, biologia e língua portuguesa. (Incluído pela Lei nº 13.478, de 2017)
 
+<a id="art-63"></a>
+
 **Art. 63.** Os institutos superiores de educação manterão:
 
 I - cursos formadores de profissionais para a educação básica, inclusive o curso normal superior, destinado à formação de docentes para a educação infantil e para as primeiras séries do ensino fundamental;
@@ -1123,13 +1302,21 @@ II - programas de formação pedagógica para portadores de diplomas de educaç�
 
 III - programas de educação continuada para os profissionais de educação dos diversos níveis.
 
+<a id="art-64"></a>
+
 **Art. 64.** A formação de profissionais de educação para administração, planejamento, inspeção, supervisão e orientação educacional para a educação básica, será feita em cursos de graduação em pedagogia ou em nível de pós-graduação, a critério da instituição de ensino, garantida, nesta formação, a base comum nacional.
 
+<a id="art-65"></a>
+
 **Art. 65.** A formação docente, exceto para a educação superior, incluirá prática de ensino de, no mínimo, trezentas horas.
+
+<a id="art-66"></a>
 
 **Art. 66.** A preparação para o exercício do magistério superior far-se-á em nível de pós-graduação, prioritariamente em programas de mestrado e doutorado.
 
 Parágrafo único. O notório saber, reconhecido por universidade com curso de doutorado em área afim, poderá suprir a exigência de título acadêmico.
+
+<a id="art-67"></a>
 
 **Art. 67.** Os sistemas de ensino promoverão a valorização dos profissionais da educação, assegurando-lhes, inclusive nos termos dos estatutos e dos planos de carreira do magistério público:
 
@@ -1153,6 +1340,8 @@ VI - condições adequadas de trabalho.
 
 ## Título VII. Dos Recursos financeiros
 
+<a id="art-68"></a>
+
 **Art. 68.** Serão recursos públicos destinados à educação os originários de:
 
 I - receita de impostos próprios da União, dos Estados, do Distrito Federal e dos Municípios;
@@ -1164,6 +1353,8 @@ III - receita do salário-educação e de outras contribuições sociais;
 IV - receita de incentivos fiscais;
 
 V - outros recursos previstos em lei.
+
+<a id="art-69"></a>
 
 **Art. 69.** A União aplicará, anualmente, nunca menos de dezoito, e os Estados, o Distrito Federal e os Municípios, vinte e cinco por cento, ou o que consta nas respectivas Constituições ou Leis Orgânicas, da receita resultante de impostos, compreendidas as transferências constitucionais, na manutenção e desenvolvimento do ensino público. (Vigência encerrada)
 
@@ -1184,6 +1375,8 @@ II - recursos arrecadados do décimo primeiro ao vigésimo dia de cada mês, at�
 III - recursos arrecadados do vigésimo primeiro dia ao final de cada mês, até o décimo dia do mês subseqüente.
 
 § 6º O atraso da liberação sujeitará os recursos a correção monetária e à responsabilização civil e criminal das autoridades competentes.
+
+<a id="art-70"></a>
 
 **Art. 70.** Considerar-se-ão como de manutenção e desenvolvimento do ensino as despesas realizadas com vistas à consecução dos objetivos básicos das instituições educacionais de todos os níveis, compreendendo as que se destinam a:
 
@@ -1207,6 +1400,8 @@ VIII - aquisição de material didático-escolar e manutenção de programas de 
 
 IX – realização de atividades curriculares complementares voltadas ao aprendizado dos alunos ou à formação continuada dos profissionais da educação, tais como exposições, feiras ou mostras de ciências da natureza ou humanas, matemática, língua portuguesa ou língua estrangeira, literatura e cultura. (Incluído pela Lei nº 14.560, de 2023)
 
+<a id="art-71"></a>
+
 **Art. 71.** Não constituirão despesas de manutenção e desenvolvimento do ensino aquelas realizadas com:
 
 I - pesquisa, quando não vinculada às instituições de ensino, ou, quando efetivada fora dos sistemas de ensino, que não vise, precipuamente, ao aprimoramento de sua qualidade ou à sua expansão;
@@ -1220,6 +1415,8 @@ IV - programas suplementares de alimentação, assistência médico-odontológic
 V - obras de infra-estrutura, ainda que realizadas para beneficiar direta ou indiretamente a rede escolar;
 
 VI - pessoal docente e demais trabalhadores da educação, quando em desvio de função ou em atividade alheia à manutenção e desenvolvimento do ensino.
+
+<a id="art-72"></a>
 
 **Art. 72.** As receitas e as despesas com manutenção e desenvolvimento do ensino serão apuradas e publicadas: (Redação dada pela Lei nº 15.001, de 2024)
 
@@ -1235,11 +1432,17 @@ II – gestão e execução dos recursos do Fundo de Manutenção e Desenvolvime
 
 III – repasses de recursos públicos a instituições de ensino conveniadas para oferta da educação escolar. (Incluído pela Lei nº 15.001, de 2024)
 
+<a id="art-73"></a>
+
 **Art. 73.** Os órgãos fiscalizadores examinarão, prioritariamente, na prestação de contas de recursos públicos, o cumprimento do disposto no art. 212 da Constituição Federal, no art. 60 do Ato das Disposições Constitucionais Transitórias e na legislação concernente.
+
+<a id="art-74"></a>
 
 **Art. 74.** A União, em colaboração com os Estados, o Distrito Federal e os Municípios, estabelecerá padrão mínimo de oportunidades educacionais para o ensino fundamental, baseado no cálculo do custo mínimo por aluno, capaz de assegurar ensino de qualidade.
 
 Parágrafo único. O custo mínimo de que trata este artigo será calculado pela União ao final de cada ano, com validade para o ano subseqüente, considerando variações regionais no custo dos insumos e as diversas modalidades de ensino.
+
+<a id="art-75"></a>
 
 **Art. 75.** A ação supletiva e redistributiva da União e dos Estados será exercida de modo a corrigir, progressivamente, as disparidades de acesso e garantir o padrão mínimo de qualidade de ensino.
 
@@ -1251,7 +1454,11 @@ Parágrafo único. O custo mínimo de que trata este artigo será calculado pela
 
 § 4º A ação supletiva e redistributiva não poderá ser exercida em favor do Distrito Federal, dos Estados e dos Municípios se estes oferecerem vagas, na área de ensino de sua responsabilidade, conforme o inciso VI do art. 10 e o inciso V do art. 11 desta Lei, em número inferior à sua capacidade de atendimento.
 
+<a id="art-76"></a>
+
 **Art. 76.** A ação supletiva e redistributiva prevista no artigo anterior ficará condicionada ao efetivo cumprimento pelos Estados, Distrito Federal e Municípios do disposto nesta Lei, sem prejuízo de outras prescrições legais.
+
+<a id="art-77"></a>
 
 **Art. 77.** Os recursos públicos serão destinados às escolas públicas, podendo ser dirigidos a escolas comunitárias, confessionais ou filantrópicas que:
 
@@ -1281,17 +1488,23 @@ b) número de bolsas integrais e parciais concedidas de acordo com o disposto na
 
 ## Título VIII. Das Disposições Gerais
 
+<a id="art-78"></a>
+
 **Art. 78.** O Sistema de Ensino da União, com a colaboração das agências federais de fomento à cultura e de assistência aos índios, desenvolverá programas integrados de ensino e pesquisa, para oferta de educação escolar bilingüe e intercultural aos povos indígenas, com os seguintes objetivos:
 
 I - proporcionar aos índios, suas comunidades e povos, a recuperação de suas memórias históricas; a reafirmação de suas identidades étnicas; a valorização de suas línguas e ciências;
 
 II - garantir aos índios, suas comunidades e povos, o acesso às informações, conhecimentos técnicos e científicos da sociedade nacional e demais sociedades indígenas e não-índias.
 
+<a id="art-78-a"></a>
+
 **Art. 78-A.** Os sistemas de ensino, em regime de colaboração, desenvolverão programas integrados de ensino e pesquisa, para oferta de educação escolar bilíngue e intercultural aos estudantes surdos, surdo-cegos, com deficiência auditiva sinalizantes, surdos com altas habilidades ou superdotação ou com outras deficiências associadas, com os seguintes objetivos: (Incluído pela Lei nº 14.191, de 2021)
 
 I - proporcionar aos surdos a recuperação de suas memórias históricas, a reafirmação de suas identidades e especificidades e a valorização de sua língua e cultura; (Incluído pela Lei nº 14.191, de 2021)
 
 II - garantir aos surdos o acesso às informações e conhecimentos técnicos e científicos da sociedade nacional e demais sociedades surdas e não surdas. (Incluído pela Lei nº 14.191, de 2021)
+
+<a id="art-79"></a>
 
 **Art. 79.** A União apoiará técnica e financeiramente os sistemas de ensino no provimento da educação intercultural às comunidades indígenas, desenvolvendo programas integrados de ensino e pesquisa.
 
@@ -1309,9 +1522,15 @@ IV - elaborar e publicar sistematicamente material didático específico e difer
 
 § 3º No que se refere à educação superior, sem prejuízo de outras ações, o atendimento aos povos indígenas efetivar-se-á, nas universidades públicas e privadas, mediante a oferta de ensino e de assistência estudantil, assim como de estímulo à pesquisa e desenvolvimento de programas especiais. (Incluído pela Lei nº 12.416, de 2011)
 
+<a id="art-79-a"></a>
+
 **Art. 79-A.** (VETADO) (Incluído pela Lei nº 10.639, de 9.1.2003)
 
+<a id="art-79-b"></a>
+
 **Art. 79-B.** O calendário escolar incluirá o dia 20 de novembro como ‘Dia Nacional da Consciência Negra’. (Incluído pela Lei nº 10.639, de 9.1.2003)
+
+<a id="art-79-c"></a>
 
 **Art. 79-C.** A União apoiará técnica e financeiramente os sistemas de ensino no provimento da educação bilíngue e intercultural às comunidades surdas, com desenvolvimento de programas integrados de ensino e pesquisa. (Incluído pela Lei nº 14.191, de 2021)
 
@@ -1329,6 +1548,8 @@ IV - elaborar e publicar sistematicamente material didático bilíngue, específ
 
 § 3º Na educação superior, sem prejuízo de outras ações, o atendimento aos estudantes surdos, surdo-cegos, com deficiência auditiva sinalizantes, surdos com altas habilidades ou superdotação ou com outras deficiências associadas efetivar-se-á mediante a oferta de ensino bilíngue e de assistência estudantil, assim como de estímulo à pesquisa e desenvolvimento de programas especiais. (Incluído pela Lei nº 14.191, de 2021)
 
+<a id="art-80"></a>
+
 **Art. 80.** O Poder Público incentivará o desenvolvimento e a veiculação de programas de ensino a distância, em todos os níveis e modalidades de ensino, e de educação continuada.
 
 § 1º A educação a distância, organizada com abertura e regime especiais, será oferecida por instituições especificamente credenciadas pela União.
@@ -1345,7 +1566,11 @@ II - concessão de canais com finalidades exclusivamente educativas;
 
 III - reserva de tempo mínimo, sem ônus para o Poder Público, pelos concessionários de canais comerciais.
 
+<a id="art-81"></a>
+
 **Art. 81.** É permitida a organização de cursos ou instituições de ensino experimentais, desde que obedecidas as disposições desta Lei.
+
+<a id="art-81-a"></a>
 
 **Art. 81-A.** Os sistemas de ensino estabelecerão, para a educação básica e superior, regime escolar especial para o atendimento a: (Incluído pela Lei nº 14.952, de 2024)
 
@@ -1359,19 +1584,31 @@ III - (VETADO). (Incluído pela Lei nº 14.952, de 2024)
 
 § 2º O acesso ao regime escolar especial será condicionado à comprovação de que o educando se encontra em uma das situações previstas nos incisos I, II e III do caput deste artigo e de que a inclusão no regime especial é condição necessária para garantir a continuidade e a permanência de suas atividades escolares, nos termos de regulamento. (Incluído pela Lei nº 14.952, de 2024)
 
+<a id="art-82"></a>
+
 **Art. 82.** Os sistemas de ensino estabelecerão as normas de realização de estágio em sua jurisdição, observada a lei federal sobre a matéria. (Redação dada pela Lei nº 11.788, de 2008)
 
 Parágrafo único. (Revogado). (Redação dada pela Lei nº 11.788, de 2008)
 
+<a id="art-83"></a>
+
 **Art. 83.** O ensino militar é regulado em lei específica, admitida a equivalência de estudos, de acordo com as normas fixadas pelos sistemas de ensino.
+
+<a id="art-84"></a>
 
 **Art. 84.** Os discentes da educação superior poderão ser aproveitados em tarefas de ensino e pesquisa pelas respectivas instituições, exercendo funções de monitoria, de acordo com seu rendimento e seu plano de estudos.
 
+<a id="art-85"></a>
+
 **Art. 85.** Qualquer cidadão habilitado com a titulação própria poderá exigir a abertura de concurso público de provas e títulos para cargo de docente de instituição pública de ensino que estiver sendo ocupado por professor não concursado, por mais de seis anos, ressalvados os direitos assegurados pelos arts. 41 da Constituição Federal e 19 do Ato das Disposições Constitucionais Transitórias.
+
+<a id="art-86"></a>
 
 **Art. 86.** As instituições de educação superior constituídas como universidades integrar-se-ão, também, na sua condição de instituições de pesquisa, ao Sistema Nacional de Ciência e Tecnologia, nos termos da legislação específica.
 
 ## Título IX. Das Disposições Transitórias
+
+<a id="art-87"></a>
 
 **Art. 87.** É instituída a Década da Educação, a iniciar-se um ano a partir da publicação desta Lei.
 
@@ -1395,7 +1632,11 @@ IV - integrar todos os estabelecimentos de ensino fundamental do seu território
 
 § 6º A assistência financeira da União aos Estados, ao Distrito Federal e aos Municípios, bem como a dos Estados aos seus Municípios, ficam condicionadas ao cumprimento do art. 212 da Constituição Federal e dispositivos legais pertinentes pelos governos beneficiados.
 
+<a id="art-87-a"></a>
+
 **Art. 87-A.** (VETADO). (Incluído pela lei nº 12.796, de 2013)
+
+<a id="art-88"></a>
 
 **Art. 88.** A União, os Estados, o Distrito Federal e os Municípios adaptarão sua legislação educacional e de ensino às disposições desta Lei no prazo máximo de um ano, a partir da data de sua publicação.
 
@@ -1403,13 +1644,23 @@ IV - integrar todos os estabelecimentos de ensino fundamental do seu território
 
 § 2º O prazo para que as universidades cumpram o disposto nos incisos II e III do art. 52 é de oito anos.
 
+<a id="art-89"></a>
+
 **Art. 89.** As creches e pré-escolas existentes ou que venham a ser criadas deverão, no prazo de três anos, a contar da publicação desta Lei, integrar-se ao respectivo sistema de ensino.
+
+<a id="art-90"></a>
 
 **Art. 90.** As questões suscitadas na transição entre o regime anterior e o que se institui nesta Lei serão resolvidas pelo Conselho Nacional de Educação ou, mediante delegação deste, pelos órgãos normativos dos sistemas de ensino, preservada a autonomia universitária.
 
+<a id="art-90-a"></a>
+
 **Art. 90-A.** Até a entrada em vigor da lei de que trata o art. 14, os Conselhos Escolares e os Fóruns dos Conselhos Escolares já instituídos continuarão a observar as normas expedidas pelos respectivos sistemas de ensino. (Incluído pela Lei nº 14.644, de 2023)
 
+<a id="art-91"></a>
+
 **Art. 91.** Esta Lei entra em vigor na data de sua publicação.
+
+<a id="art-92"></a>
 
 **Art. 92.** Revogam-se as disposições das Leis nºs 4.024, de 20 de dezembro de 1961, e 5.540, de 28 de novembro de 1968, não alteradas pelas Leis nºs 9.131, de 24 de novembro de 1995 e 9.192, de 21 de dezembro de 1995 e, ainda, as Leis nºs 5.692, de 11 de agosto de 1971 e 7.044, de 18 de outubro de 1982, e as demais leis e decretos-lei que as modificaram e quaisquer outras disposições em contrário.
 

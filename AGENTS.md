@@ -4,12 +4,13 @@ Este arquivo orienta agentes de IA que consultam a base ou fazem a revisão peri
 
 ## Consulta
 
-- O índice com todas as regras está em https://oisergiofelix.github.io/regras-ensino-superior/regras.json e o histórico de mudanças em https://oisergiofelix.github.io/regras-ensino-superior/historico.json. Abra o arquivo da regra (campo `arquivo`) para o texto completo.
-- Responda citando o `id` da regra e a fonte original. Se a regra tem `confianca: media` ou `baixa`, diga isso na resposta.
+- Quem chega pelo site começa por https://oisergiofelix.github.io/regras-ensino-superior/llms.txt, que resume a base e lista tudo o que está publicado.
+- O índice das regras está em https://oisergiofelix.github.io/regras-ensino-superior/regras.json. Cada regra traz o cabeçalho, o `corpo` em markdown, a `url` do arquivo completo e a `base_legal`, com os artigos de lei que ela cita. As mudanças nas regras estão em https://oisergiofelix.github.io/regras-ensino-superior/historico.json.
+- A base legal está em https://oisergiofelix.github.io/regras-ensino-superior/normas.json, artigo por artigo, com o texto vigente, o histórico e as regras que citam cada artigo. Para ler um artigo só, abra a página dele, como https://oisergiofelix.github.io/regras-ensino-superior/normas/LEI-9394-1996/art-47.md. A escada em `normas/README.md` mostra de onde vem cada regra.
+- Responda citando o `id` da regra e a fonte original. Ao citar lei, cite o artigo. Se a regra tem `confianca: media` ou `baixa`, diga isso na resposta.
 - Confira `status`, `vigente_ate` e `conferido_em` antes de afirmar que algo vale hoje. Uma regra `historica` descreve o passado.
 - Se a pergunta cai fora do escopo (instituições públicas, sistemas estaduais, stricto sensu), diga que a base não cobre o assunto.
 - Não preencha lacunas com memória. Se a base não tem a resposta, diga que não tem.
-- Para a base legal de uma regra, use `normas/`: a escada de normas em `normas/README.md`, o trecho da Constituição sobre educação e a LDB vigente, com o histórico de cada artigo desde 1996 em `normas/02-ldb-historico.md`.
 
 ## Validação de produto ou de funcionalidade
 

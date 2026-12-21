@@ -25,12 +25,14 @@ Fora do escopo por enquanto: instituições públicas, sistemas estaduais de ens
 | entender de onde vêm as regras | [normas/](normas/README.md), começando pela escada de normas |
 | ler sobre um assunto | [temas/](temas/), na ordem numérica |
 | achar uma regra | [regras/](regras/), uma pasta por tema |
-| consumir por sistema ou agente | [regras.json](https://oisergiofelix.github.io/regras-ensino-superior/regras.json) |
+| consultar com um agente de IA | [llms.txt](https://oisergiofelix.github.io/regras-ensino-superior/llms.txt), o ponto de entrada para agentes |
+| consumir as regras por sistema | [regras.json](https://oisergiofelix.github.io/regras-ensino-superior/regras.json) |
+| consumir as leis artigo por artigo | [normas.json](https://oisergiofelix.github.io/regras-ensino-superior/normas.json) ou a página de cada artigo, como [LDB, art. 47](https://oisergiofelix.github.io/regras-ensino-superior/normas/LEI-9394-1996/art-47.md) |
 | ver o que mudou e quando | [historico.json](https://oisergiofelix.github.io/regras-ensino-superior/historico.json) ou o histórico de cada regra |
 | entender um termo | [glossario.md](glossario.md) |
 | ver todas as fontes | [fontes.md](fontes.md) |
 
-Os dois arquivos JSON são gerados a partir das regras a cada mudança aprovada e publicados no GitHub Pages. O repositório guarda só o markdown, que é a fonte de verdade.
+O site do projeto, em https://oisergiofelix.github.io/regras-ensino-superior, é gerado a cada mudança aprovada. Ele publica os índices em JSON, o llms.txt, uma página por artigo de lei e todos os textos em markdown, nos mesmos caminhos do repositório. O repositório guarda só o markdown, que é a fonte de verdade.
 
 ## Uma regra por dentro
 
