@@ -9,8 +9,8 @@ fontes:
   - titulo: Resumo do marco regulatório do EAD (PEBSP)
     url: https://www.pebsp.com/1-ano-do-novo-marco-regulatorio-da-ead-tudo-o-que-estudantes-professores-e-instituicoes-precisam-saber/
     tipo: secundaria
-  - titulo: Decreto 12.456/2025
-    url: https://legis.senado.leg.br/norma/40844510/publicacao/40845168
+  - titulo: Decreto 12.456/2025, art. 8º
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12456.htm
     tipo: norma
 vigente_desde: '2025-05-19'
 vigente_ate: null
@@ -19,13 +19,16 @@ escopo:
   uf: [todas]
   modalidade: [a_distancia]
   nivel: [graduacao]
-status: a_confirmar
-confianca: media
+status: vigente
+confianca: alta
 relacionadas: [RA-EAD-001]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: conferencia
+    descricao: Conferido no texto oficial o art. 8º, que exige formato presencial para os cinco cursos listados.
   - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.

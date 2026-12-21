@@ -7,8 +7,8 @@ enunciado: >-
   separada da do tutor, que fica com atribuições administrativas. As duas funções são
   informadas no Censo da Educação Superior.
 fontes:
-  - titulo: Decreto 12.456/2025
-    url: https://legis.senado.leg.br/norma/40844510/publicacao/40845168
+  - titulo: Decreto 12.456/2025, arts. 18 a 22
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12456.htm
     tipo: norma
   - titulo: Apresentação da SERES sobre o marco do EAD (ABMES)
     url: https://abmes.org.br/public/arquivos/documentos/PPT_Giovana_SERES.pptx.pdf
@@ -24,12 +24,15 @@ escopo:
   modalidade: [semipresencial, a_distancia]
   nivel: [graduacao]
 status: vigente
-confianca: media
+confianca: alta
 relacionadas: [RA-EAD-002, RA-AVA-005]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: conferencia
+    descricao: Conferidos no texto oficial os arts. 18 a 22; tutor tem atribuições administrativas distintas da mediação pedagógica.
   - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.

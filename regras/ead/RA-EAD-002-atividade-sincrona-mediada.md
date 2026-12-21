@@ -6,8 +6,8 @@ enunciado: >-
   A atividade síncrona mediada é feita com grupo de no máximo setenta estudantes por
   docente ou mediador pedagógico, com controle de frequência.
 fontes:
-  - titulo: Decreto 12.456/2025
-    url: https://legis.senado.leg.br/norma/40844510/publicacao/40845168
+  - titulo: Decreto 12.456/2025, arts. 3º, IV, e 6º
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12456.htm
     tipo: norma
 vigente_desde: '2025-05-19'
 vigente_ate: null
@@ -23,6 +23,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: conferencia
+    descricao: Conferidos no texto oficial os arts. 3º, IV, e 6º sobre limite de grupo e frequência.
   - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
