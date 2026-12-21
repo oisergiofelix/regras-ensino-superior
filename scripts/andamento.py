@@ -6,8 +6,11 @@
         com o logo do agente ao lado de cada norma: quem extraiu (pull request
         mesclado) e quem está extraindo (pull request aberto).
 
-O workflow Andamento roda este comando a cada mudança em pull request e grava a
-saída na issue com o label `andamento`. O arquivo normas/ARVORE.md não muda: ele
+    python scripts/andamento.py --html PASTA/roadmap.html
+        Grava a mesma informação como página: o roadmap publicado no site.
+
+O workflow Andamento grava a saída na issue com o label `andamento`, e o workflow
+Publicar grava a página no site. Os dois rodam a cada mudança em pull request. O arquivo normas/ARVORE.md não muda: ele
 continua gerado só pelos cabeçalhos das normas.
 
 O agente de um pull request sai, nesta ordem, da linha `Agente:` do corpo, do
@@ -16,6 +19,7 @@ rodapé que cada ferramenta põe na descrição ou do prefixo do branch.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import subprocess
@@ -25,7 +29,9 @@ from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from regras import REPOSITORIO, arvore_md, carregar_normas, carregar_todas  # noqa: E402
+from regras import (  # noqa: E402
+    RAMOS, REPOSITORIO, TIPOS_NORMA, _origem, arvore_md, base_legal, carregar_normas, carregar_todas, filhos_por_norma,
+)
 
 REPO = REPOSITORIO.removeprefix("https://github.com/")
 
@@ -169,10 +175,62 @@ def buscar_prs(repo: str = REPO) -> list[dict]:
     return prs
 
 
-def main() -> int:
-    normas = carregar_normas()
+def dados_roadmap(normas: list, regras: list, situacao: dict, agora: datetime) -> dict:
+    """A árvore com o estado de cada norma, no formato que a página lê."""
+    por_id = {n.id: n for n in normas}
+    filhos = filhos_por_norma(normas)
+    regras_da_norma: dict[str, set] = {}
+    for rid, ligs in base_legal(regras, normas).items():
+        for nid, _ in ligs:
+            regras_da_norma.setdefault(nid, set()).add(rid)
+
+    def prs(item: list) -> list:
+        return [{"agente": a, "pr": n, "url": f"{REPOSITORIO}/pull/{n}"} for a, n in item]
+
+    def no(n, vistos: set) -> dict:
+        vistos = vistos | {n.id}
+        s = situacao.get(n.id, {"feito": [], "fazendo": []})
+        return {
+            "id": n.id, "titulo": n.cab["titulo"], "tipo": TIPOS_NORMA[n.cab["tipo"]][2], "degrau": n.degrau,
+            "ramo": n.cab["ramo"], "extracao": n.cab["extracao"], "conferida": bool(n.cab.get("conferido_em")),
+            "historica": n.cab["situacao"] == "historica", "origem": _origem(n, por_id),
+            "url": f"{REPOSITORIO}/blob/main/{n.caminho}", "regras": sorted(regras_da_norma.get(n.id, [])),
+            "feito": prs(s["feito"]), "fazendo": prs(s["fazendo"]),
+            "filhos": [no(f, vistos) for f in filhos.get(n.id, []) if f.id not in vistos],
+        }
+
+    raizes = []
+    for r in (n for n in normas if not n.cab.get("fundamento")):
+        item = no(r, set())
+        item["filhos"] = []
+        item["ramos"] = [{"ramo": chave, "nome": nome,
+                          "normas": [no(f, {r.id}) for f in filhos.get(r.id, []) if f.cab.get("ramo") == chave]}
+                         for chave, nome in RAMOS.items()]
+        raizes.append(item)
+    return {"atualizado_em": agora.isoformat(timespec="minutes"), "repositorio": REPOSITORIO,
+            "agentes": {a: {"nome": nome, "logo": logo} for a, (nome, logo) in AGENTES.items()},
+            "raizes": raizes}
+
+
+def roadmap_html(dados: dict) -> str:
+    modelo = (Path(__file__).resolve().parent / "roadmap.html").read_text(encoding="utf-8")
+    texto = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
+    return modelo.replace("__DADOS__", texto)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--html", type=Path, help="grava a página do roadmap neste caminho")
+    args = parser.parse_args(argv)
+    normas, regras = carregar_normas(), carregar_todas()
     situacao = andamento(buscar_prs(), {n.id for n in normas})
-    print(arvore_com_agentes(normas, carregar_todas(), situacao, datetime.now(timezone.utc)))
+    agora = datetime.now(timezone.utc)
+    if args.html:
+        args.html.parent.mkdir(parents=True, exist_ok=True)
+        args.html.write_text(roadmap_html(dados_roadmap(normas, regras, situacao, agora)), encoding="utf-8")
+        print(f"{args.html} gravada")
+    else:
+        print(arvore_com_agentes(normas, regras, situacao, agora))
     return 0
 
 

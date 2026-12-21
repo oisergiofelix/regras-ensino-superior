@@ -59,3 +59,18 @@ def test_arvore_com_agentes_poe_o_logo_ao_lado_da_norma(tmp_path):
     assert "(https://github.com/oisergiofelix/regras-ensino-superior/blob/main/normas/decretos/DEC-1-2001.md)" in linha
     assert md.startswith("# Quem está fazendo o quê")
     assert "21/12/2026 às 18:00" in md
+
+
+def test_roadmap_html_leva_os_dados_e_escapa_o_fechamento_de_script(tmp_path):
+    from andamento import dados_roadmap, roadmap_html
+    normas = carregar_normas(_raiz_exemplo(tmp_path))
+    situacao = {"DEC-1-2001": {"feito": [], "fazendo": [("claude", 9)]}}
+    dados = dados_roadmap(normas, [], situacao, datetime(2026, 12, 21, 18, 0, tzinfo=timezone.utc))
+    raiz = dados["raizes"][0]
+    assert raiz["id"] == "CF-1988"
+    educacao = next(r for r in raiz["ramos"] if r["ramo"] == "educacao")
+    decreto = educacao["normas"][0]["filhos"][0]
+    assert decreto["id"] == "DEC-1-2001" and decreto["fazendo"][0]["pr"] == 9
+    dados["raizes"][0]["titulo"] = "</script><b>"
+    pagina = roadmap_html(dados)
+    assert "__DADOS__" not in pagina and "</script><b>" not in pagina
