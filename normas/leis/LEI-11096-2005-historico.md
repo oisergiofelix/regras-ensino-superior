@@ -18,9 +18,11 @@ As colunas incluiu, alterou e revogou contam dispositivos (caput, parágrafo, in
 
 ## Artigos que nunca mudaram
 
-Arts. 4, 5-A, 6, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23.
+Arts. 4, 6, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23. O art. 5-A foi vetado pela Lei nº 12.837/2013; não integrou texto vigente.
 
 ## Artigo por artigo
+
+O texto original de 2005 foi confrontado com a redação consolidada. A MP nº 1.075/2021 alterou o programa e foi convertida, com alterações, na Lei nº 14.350/2022; por isso as redações atribuídas à MP são históricas, e o texto vigente é o da consolidação após a conversão.
 
 ### Art. 1
 
