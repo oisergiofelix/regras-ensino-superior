@@ -1,0 +1,53 @@
+---
+id: RA-AVA-002
+titulo: A avaliação in loco olha titulação, regime e experiência de cada docente do curso
+tema: avaliacao
+enunciado: >-
+  Na dimensão de corpo docente do instrumento de reconhecimento de 2017, os indicadores
+  incluem o NDE, a atuação e o regime de trabalho do coordenador, a titulação e o regime
+  de trabalho do corpo docente, a experiência profissional fora da docência, a
+  experiência na docência superior e na educação a distância, e a atuação do colegiado.
+fontes:
+  - titulo: Evidências possíveis para as três dimensões da avaliação (MEC/INEP, compilado pela UFMG)
+    url: https://www.ufmg.br/dai/wp-content/uploads/2021/08/MEC-INEP-Evid%C3%AAncias-poss%C3%ADveis-para-as-3-dimens%C3%B5es-da-avalia%C3%A7%C3%A3o.pdf
+    tipo: oficial
+  - titulo: Instrumento de Avaliação de Cursos de Graduação, reconhecimento e renovação (INEP, 2017)
+    url: https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf
+    tipo: oficial
+vigente_desde: '2017-10-31'
+vigente_ate: null
+escopo:
+  organizacao: [todas]
+  uf: [todas]
+  modalidade: [todas]
+  nivel: [graduacao]
+status: em_revisao
+confianca: alta
+conferido_em: '2026-12-21'
+relacionadas: [RA-AVA-001, RA-AVA-004, RA-DOC-001]
+---
+
+## O que diz
+
+Cada indicador recebe conceito de 1 a 5. Os que tocam a escolha do docente para o curso são estes, na numeração do instrumento de reconhecimento:
+
+- 2.1 Núcleo Docente Estruturante
+- 2.4 Regime de trabalho do coordenador de curso
+- 2.5 Corpo docente: titulação
+- 2.6 Regime de trabalho do corpo docente do curso
+- 2.7 Experiência profissional do docente, excluída a docência superior
+- 2.9 Experiência no exercício da docência superior
+- 2.10 Experiência no exercício da docência na educação a distância
+- atuação do colegiado de curso
+
+## Detalhes
+
+Para os indicadores de corpo docente, a comissão analisa a vinculação de cada docente ao curso e a carga horária atribuída a ele para desenvolver o projeto pedagógico.
+
+## Na prática
+
+Escolher um docente para uma unidade curricular afeta mais de um indicador ao mesmo tempo. Um professor com mestrado, em tempo parcial, com experiência de mercado na área, melhora três indicadores. Um horista sem pós-graduação stricto sensu pode piorar dois.
+
+## Em aberto
+
+A numeração exata pode variar entre versões do instrumento. Conferir no texto oficial antes de citar o número do indicador.

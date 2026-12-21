@@ -1,0 +1,20 @@
+name: Validar regras
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Conferir campos das regras
+        run: python scripts/validar.py
+      - name: Conferir se o regras.json está em dia
+        run: python scripts/gerar_indice.py --checar

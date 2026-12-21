@@ -1,0 +1,46 @@
+---
+id: RA-EAD-003
+titulo: O mediador pedagógico tem atribuição acadêmica e é distinto do tutor
+tema: ead
+enunciado: >-
+  O novo marco do EAD cria a função de mediador pedagógico, com atribuições acadêmicas,
+  separada da do tutor, que fica com atribuições administrativas. As duas funções são
+  informadas no Censo da Educação Superior.
+fontes:
+  - titulo: Decreto 12.456/2025
+    url: https://legis.senado.leg.br/norma/40844510/publicacao/40845168
+    tipo: norma
+  - titulo: Apresentação da SERES sobre o marco do EAD (ABMES)
+    url: https://abmes.org.br/public/arquivos/documentos/PPT_Giovana_SERES.pptx.pdf
+    tipo: oficial
+  - titulo: Aspectos trabalhistas do marco regulatório do EAD (Mattos Filho)
+    url: https://www.mattosfilho.com.br/unico/aspectos-trabalhistas-marco-ead/
+    tipo: secundaria
+vigente_desde: '2025-05-19'
+vigente_ate: null
+escopo:
+  organizacao: [todas]
+  uf: [todas]
+  modalidade: [semipresencial, a_distancia]
+  nivel: [graduacao]
+status: vigente
+confianca: media
+conferido_em: '2026-12-21'
+relacionadas: [RA-EAD-002, RA-AVA-005]
+---
+
+## O que diz
+
+O marco separa duas funções que antes se confundiam na figura do tutor. O mediador pedagógico atua na parte acadêmica, conduzindo atividades com os estudantes. O tutor cuida de assessoramento administrativo. Os cursos também passam a ter um responsável pelo polo.
+
+## Detalhes
+
+O escritório Mattos Filho observa que, mesmo com a regulação separando mediador e docente, isso não impede que o mediador seja considerado docente para fins trabalhistas, o que pode gerar disputa sobre a convenção coletiva aplicável.
+
+## Na prática
+
+Instituições precisam decidir como contratam mediadores e em qual categoria os informam. Para recrutamento, uma vaga de mediador e uma vaga de docente têm requisitos e custos diferentes.
+
+## Em aberto
+
+Os requisitos de formação do mediador e o enquadramento trabalhista devem ser conferidos nas portarias e na jurisprudência.

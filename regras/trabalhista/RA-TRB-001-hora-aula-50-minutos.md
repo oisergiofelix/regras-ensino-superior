@@ -1,0 +1,36 @@
+---
+id: RA-TRB-001
+titulo: Em São Paulo, a hora-aula no ensino superior privado tem no máximo 50 minutos
+tema: trabalhista
+enunciado: >-
+  A convenção coletiva de São Paulo de 2024 limita a hora-aula a 50 minutos. Cursos
+  superiores de tecnologia podem usar 60 minutos quando o ato de autorização ou de
+  reconhecimento prevê isso expressamente.
+fontes:
+  - titulo: Convenção Coletiva SinproSP, Fepesp e Semesp 2024, cláusula 32
+    url: https://sinprosp.org.br/pdf/137
+    tipo: norma
+vigente_desde: '2024-03-01'
+vigente_ate: '2025-02-28'
+escopo:
+  organizacao: [todas]
+  uf: [SP]
+  modalidade: [presencial, semipresencial]
+  nivel: [graduacao]
+status: historica
+confianca: media
+conferido_em: '2026-12-21'
+relacionadas: [RA-TRB-002]
+---
+
+## O que diz
+
+A duração da hora-aula é definida em convenção coletiva, e não em lei federal. Na convenção paulista de 2024, o limite é de 50 minutos, com exceção para cursos tecnológicos cujo ato regulatório preveja 60 minutos.
+
+## Na prática
+
+A carga do docente é contada em horas-aula de até 50 minutos, enquanto a carga do curso é contada em horas-relógio. A conversão entre as duas entra no planejamento da oferta e no custo da folha.
+
+## Em aberto
+
+A convenção de 2024 teve vigência até fevereiro de 2025. Conferir a convenção vigente e as convenções de outros estados.

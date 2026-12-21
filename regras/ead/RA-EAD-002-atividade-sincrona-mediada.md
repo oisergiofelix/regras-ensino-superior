@@ -1,0 +1,31 @@
+---
+id: RA-EAD-002
+titulo: Atividade síncrona mediada tem no máximo 70 estudantes por docente ou mediador
+tema: ead
+enunciado: >-
+  A atividade síncrona mediada é feita com grupo de no máximo setenta estudantes por
+  docente ou mediador pedagógico, com controle de frequência.
+fontes:
+  - titulo: Decreto 12.456/2025
+    url: https://legis.senado.leg.br/norma/40844510/publicacao/40845168
+    tipo: norma
+vigente_desde: '2025-05-19'
+vigente_ate: null
+escopo:
+  organizacao: [todas]
+  uf: [todas]
+  modalidade: [semipresencial, a_distancia]
+  nivel: [graduacao]
+status: vigente
+confianca: alta
+conferido_em: '2026-12-21'
+relacionadas: [RA-EAD-001, RA-EAD-003]
+---
+
+## O que diz
+
+O decreto define a atividade síncrona mediada como a que acontece ao vivo, com a participação de um grupo limitado a 70 estudantes por docente ou mediador pedagógico, e com registro de presença.
+
+## Na prática
+
+A quantidade de docentes e mediadores de um curso a distância ou semipresencial passa a depender do número de alunos. Turmas com milhares de alunos e um único professor deixam de ser possíveis nas atividades síncronas.

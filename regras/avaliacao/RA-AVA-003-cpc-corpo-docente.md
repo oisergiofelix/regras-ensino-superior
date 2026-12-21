@@ -1,0 +1,49 @@
+---
+id: RA-AVA-003
+titulo: Titulação e regime dos docentes informados no Censo entram na nota do CPC
+tema: avaliacao
+enunciado: >-
+  O Conceito Preliminar de Curso usa a proporção de mestres, a proporção de doutores e a
+  proporção de docentes em regime parcial ou integral, tiradas do Censo da Educação
+  Superior. Juntos, esses componentes respondem por 30% da nota.
+fontes:
+  - titulo: Nota técnica do INEP sobre o cálculo do CPC (2019)
+    url: https://Abmes.Org.Br/arquivos/documentos/nota-tecnica-cpc-2019.pdf
+    tipo: oficial
+  - titulo: Pesos dos componentes do CPC (ABMES)
+    url: https://abmes.org.br/blog/detalhe/13205
+    tipo: secundaria
+vigente_desde: null
+vigente_ate: null
+escopo:
+  organizacao: [todas]
+  uf: [todas]
+  modalidade: [todas]
+  nivel: [graduacao]
+status: vigente
+confianca: media
+conferido_em: '2026-12-21'
+relacionadas: [RA-AVA-001, RA-DOC-001, RA-DOC-002]
+---
+
+## O que diz
+
+O CPC é um indicador de qualidade do curso, de 1 a 5, calculado pelo INEP. Combina o desempenho dos estudantes no Enade, o indicador de valor agregado (IDD), a percepção dos estudantes e o corpo docente. Os dados docentes vêm do Censo da Educação Superior.
+
+| componente docente | peso na nota |
+| --- | --- |
+| proporção de doutores | 15% |
+| proporção de mestres | 7,5% |
+| proporção em regime parcial ou integral | 7,5% |
+
+## Detalhes
+
+O CPC foi criado para orientar as visitas de renovação de reconhecimento. O Índice Geral de Cursos (IGC) da instituição agrega os CPCs dos seus cursos.
+
+## Na prática
+
+O docente que a instituição informa no Censo como vinculado ao curso entra no cálculo da nota daquele curso. A distribuição dos professores entre cursos, e não só a contratação, mexe no CPC.
+
+## Em aberto
+
+Os componentes estão na nota técnica oficial. Os pesos foram tirados de publicação da ABMES sobre o ciclo de 2016 e precisam ser conferidos na nota técnica mais recente do INEP.

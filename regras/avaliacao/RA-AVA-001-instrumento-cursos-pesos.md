@@ -1,0 +1,45 @@
+---
+id: RA-AVA-001
+titulo: Na avaliação in loco de reconhecimento, o corpo docente é a dimensão de maior peso
+tema: avaliacao
+enunciado: >-
+  O instrumento de avaliação de cursos de graduação de 2017 tem três dimensões. Nos atos
+  de reconhecimento e renovação de reconhecimento, os pesos são 30 para organização
+  didático-pedagógica, 40 para corpo docente e tutorial e 30 para infraestrutura. Na
+  autorização, são 40, 20 e 40.
+fontes:
+  - titulo: Instrumento de Avaliação de Cursos de Graduação, reconhecimento e renovação (INEP, 2017)
+    url: https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf
+    tipo: oficial
+  - titulo: Portaria MEC 1.383/2017, instrumento de autorização
+    url: https://abmes.org.br/public/arquivos/legislacoes/Port-MEC-1383-2017-10-31.pdf
+    tipo: norma
+vigente_desde: '2017-10-31'
+vigente_ate: null
+escopo:
+  organizacao: [todas]
+  uf: [todas]
+  modalidade: [todas]
+  nivel: [graduacao]
+status: em_revisao
+confianca: alta
+conferido_em: '2026-12-21'
+relacionadas: [RA-AVA-002, RA-AVA-005]
+---
+
+## O que diz
+
+A avaliação in loco de um curso gera o Conceito de Curso (CC), de 1 a 5, a partir de três dimensões: organização didático-pedagógica, corpo docente e tutorial, e infraestrutura. O peso de cada dimensão muda conforme o ato.
+
+| ato | didático-pedagógica | corpo docente e tutorial | infraestrutura |
+| --- | --- | --- | --- |
+| autorização | 40 | 20 | 40 |
+| reconhecimento e renovação | 30 | 40 | 30 |
+
+## Na prática
+
+Na autorização, o curso ainda não tem docentes atuando, e o peso do corpo docente é menor. A partir do reconhecimento, o corpo docente passa a ser a dimensão mais pesada da nota. A composição do quadro de professores de um curso já em funcionamento é, portanto, a variável que mais pesa na visita.
+
+## Em aberto
+
+O INEP está revisando os instrumentos (ver RA-AVA-005). Os pesos podem mudar quando os novos instrumentos forem publicados.
