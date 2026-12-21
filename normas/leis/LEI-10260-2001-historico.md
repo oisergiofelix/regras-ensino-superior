@@ -529,6 +529,8 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 
 ### Art. 5-A
 
+- 2026, Medida Provisória nº 1.355: alterações ao art. 5º-A perderam eficácia em 31/08/2026; a Câmara classifica a MP como sem eficácia e o Congresso registrou o encerramento do prazo sem decreto legislativo. [Ato declaratório](https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/congresso/adc-89-mpv1.355.htm).
+
 **caput**
 
 - 2010, incluído pela Medida Provisória nº 501: Art. 5º-A. Serão mantidas as condições de amortização fixadas para os contratos de financiamento celebrados no âmbito do Fies até o segundo semestre de 2017
@@ -1607,6 +1609,3 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 - 2021, incluído pela Medida Provisória nº 1.090: § 4º As empresas ou instituições contratadas para realização de serviços de cobrança administrativa de que trata o inciso IV do § 1º do art. 2º desta Lei poderão promover a cobrança judicial dos débitos referentes aos financiamentos e aos encargos concedidos até o segundo semestre de 2017, nos termos de ato do CGFies
 
 
-## Perda de eficácia em 2026
-
-A Medida Provisória nº 1.355/2026 alterou o art. 5º-A, mas perdeu eficácia em 31 de agosto de 2026. A Câmara a classifica como sem eficácia; o Congresso Nacional registrou o encerramento do prazo sem decreto legislativo. A alteração não foi incorporada ao texto vigente. [Ato declaratório do Congresso](https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/congresso/adc-89-mpv1.355.htm).
