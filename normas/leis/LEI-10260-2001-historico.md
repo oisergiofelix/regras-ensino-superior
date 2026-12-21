@@ -87,6 +87,17 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 
 - 2017, incluído pela Medida Provisória nº 785: § 9º O Ministério da Educação poderá definir outros critérios de qualidade e, nos termos do que for aprovado pelo CG-Fies, requisitos para adesão e participação das instituições de ensino no Fies
 
+
+**Texto original (2001)**
+
+<a id="art-1"></a>
+
+**Art. 1º** Fica instituído, nos termos desta Lei, o Fundo de Financiamento ao Estudante do Ensino Superior (FIES), de natureza contábil, destinado à concessão de financiamento a estudantes regularmente matriculados em cursos superiores não gratuitos e com avaliação positiva, de acordo com regulamentação própria, nos processos conduzidos pelo Ministério da Educação (MEC).
+
+Parágrafo único. A participação da União no financiamento ao estudante de ensino superior não gratuito dar-se-á, exclusivamente, mediante contribuições ao Fundo instituído por esta Lei, ressalvado o disposto no art. 16.
+
+Seção I Das receitas do FIES
+
 ### Art. 1-A
 
 **inciso VII**
@@ -164,6 +175,55 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 **§ 8º**
 
 - 2017, incluído pela Medida Provisória nº 785: § 8º É a União dispensada do processo licitatório nos casos de contratação de empresas públicas e de instituições financeiras oficiais federais para os fins previstos nos incisos III e IV do § 1º deste artigo e no § 3º do art. 3º desta Lei
+
+
+**Texto original (2001)**
+
+<a id="art-2"></a>
+
+**Art. 2º** Constituem receitas do FIES:
+
+I - dotações orçamentárias consignadas ao MEC, ressalvado o disposto no art. 16;
+
+II - trinta por cento da renda líquida dos concursos de prognósticos administrados pela Caixa Econômica Federal, bem como a totalidade dos recursos de premiação não procurados pelos contemplados dentro do prazo de prescrição, ressalvado o disposto no art. 16;
+
+III - encargos e sanções contratualmente cobrados nos financiamentos concedidos ao amparo desta Lei;
+
+IV - taxas e emolumentos cobrados dos participantes dos processos de seleção para o financiamento;
+
+V - encargos e sanções contratualmente cobrados nos financiamentos concedidos no âmbito do Programa de Crédito Educativo, de que trata a Lei nº 8.436, de 25 de junho de 1992, ressalvado o disposto no art. 16;
+
+VI - rendimento de aplicações financeiras sobre suas disponibilidades; e
+
+VII - receitas patrimoniais.
+
+§ 1º Fica autorizada:
+
+I - a contratação, pelo agente operador do FIES, de operações de crédito interno e externo na forma disciplinada pelo Conselho Monetário Nacional (CMN);
+
+II - a transferência ao FIES dos saldos devedores dos financiamentos concedidos no âmbito do Programa de Crédito Educativo de que trata a Lei nº 8.436, de 1992;
+
+III - a alienação, total ou parcial, a instituições financeiras credenciadas para esse fim pelo CMN, dos ativos de que trata o inciso anterior e dos ativos representados por financiamentos concedidos ao amparo desta Lei.
+
+§ 2º As disponibilidades de caixa do FIES deverão ser mantidas em depósito na conta única do Tesouro Nacional.
+
+§ 3º As despesas administrativas do FIES, conforme regulamentação do CMN, corresponderão a:
+
+I - até zero vírgula dois por cento ao ano ao agente operador, pela gestão do Fundo, calculado sobre suas disponibilidades;
+
+II - até zero vírgula três por cento ao ano ao agente operador, pela gestão do Fundo, calculado sobre o saldo devedor dos repasses às instituições financeiras;
+
+III - até um vírgula cinco por cento ao ano aos agentes financeiros, calculado sobre o saldo devedor, pela administração dos créditos concedidos e absorção do risco de crédito efetivamente caracterizado, no percentual estabelecido no inciso V do art. 5º.
+
+§ 4º O pagamento das obrigações decorrentes das operações de que trata o inciso I do § 1º terá precedência sobre todas as demais despesas.
+
+§ 5º Os saldos devedores alienados ao amparo do inciso III do § 1º deste artigo poderão ser renegociados entre a instituição financeira adquirente e o devedor, segundo condições que estabelecerem, relativas à atualização de débitos constituídos, saldos devedores, prazos, taxas de juros, garantias, valores de prestações e eventuais descontos, observado o seguinte:
+
+I - eventuais condições de renegociação e quitação estabelecidas pela instituição financeira adquirente deverão contemplar, no mínimo, a recuperação dos valores nominais desembolsados;
+
+II - as instituições adquirentes deverão apresentar ao MEC, até o dia 10 de cada mês, relatório referente aos contratos renegociados e liquidados no mês anterior, contendo o número do contrato, nome do devedor, saldo devedor, valor renegociado ou liquidado, quantidade e valor de prestações, taxa de juros, além de outras informações julgadas necessárias pelo MEC.
+
+Seção II Da gestão do FIES
 
 ### Art. 3
 
@@ -274,6 +334,31 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 **§ 10**
 
 - 2017, incluído pela Lei nº 13.530: § 10. O CG-Fies poderá convidar representantes das instituições de educação superior, dos estudantes e dos demais segmentos envolvidos para participar de reuniões, sem direito a voto
+
+
+**Texto original (2001)**
+
+<a id="art-3"></a>
+
+**Art. 3º** A gestão do FIES caberá:
+
+I - ao MEC, na qualidade de formulador da política de oferta de financiamento e de supervisor da execução das operações do Fundo; e
+
+II - à Caixa Econômica Federal, na qualidade de agente operador e de administradora dos ativos e passivos, conforme regulamento e normas baixadas pelo CMN.
+
+§ 1º O MEC editará regulamento que disporá, inclusive, sobre:
+
+I - as regras de seleção de estudantes a serem financiados pelo FIES;
+
+II - os casos de suspensão temporária e encerramento dos contratos de financiamento;
+
+III - as exigências de desempenho acadêmico para a manutenção do financiamento.
+
+§ 2º O Ministério da Educação poderá contar com o assessoramento de conselho, de natureza consultiva, cujos integrantes serão designados pelo Ministro de Estado.
+
+§ 3º De acordo com os limites de crédito estabelecidos pelo agente operador, as instituições financeiras poderão, na qualidade de agente financeiro, conceder financiamentos com recursos do FIES.
+
+## Capítulo II. Das Operações
 
 ### Art. 4
 
@@ -400,6 +485,19 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 **§ 19**
 
 - 2017, incluído pela Lei nº 13.530: § 19. O valor dos encargos educacionais que superar o das bolsas parciais concedidas no âmbito do Programa Universidade para Todos (Prouni) poderá ser objeto do financiamento de que trata o caput deste artigo
+
+
+**Texto original (2001)**
+
+<a id="art-4"></a>
+
+**Art. 4º** São passíveis de financiamento pelo FIES até setenta por cento dos encargos educacionais cobrados dos estudantes por parte das instituições de ensino superior devidamente cadastradas para esse fim pelo MEC, em contraprestação aos cursos de graduação em que estejam regularmente matriculados.
+
+§ 1º O cadastramento de que trata o caput deste artigo far-se-á por curso oferecido, sendo vedada a concessão de financiamento nos cursos com avaliação negativa nos processos conduzidos pelo MEC.
+
+§ 2º Poderá o Ministério da Educação, em caráter excepcional, cadastrar, para fins do financiamento de que trata esta Lei, cursos para os quais não haja processo de avaliação concluído.
+
+§ 3º Cada estudante poderá habilitar-se a apenas um financiamento, destinado à cobertura de despesas relativas a um único curso de graduação, sendo vedada a concessão a estudante que haja participado do Programa de Crédito Educativo de que trata a Lei nº 8.436, de 1992.
 
 ### Art. 4-A
 
@@ -884,6 +982,15 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 
 - 2017, incluído pela Medida Provisória nº 785: § 4º O agente financeiro cobrará as parcelas de encargos educacionais não financiados com recursos do Fies
 
+
+**Texto original (2001)**
+
+<a id="art-6"></a>
+
+**Art. 6º** Em caso de inadimplemento das prestações devidas pelo estudante financiado, a instituição referida no § 3º do art. 3º promoverá a execução das garantias contratuais, conforme estabelecido pela instituição de que trata o inciso II do caput do mesmo artigo, repassando ao FIES e à instituição de ensino superior a parte concernente ao seu risco.
+
+## Capítulo III. Dos Títulos da Dívida Pública
+
 ### Art. 6-A
 
 **caput**
@@ -1032,6 +1139,13 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 
 - 2010, redação dada pela Lei nº 12.202: Art. 9º Os certificados de que trata o art. 7º serão destinados pelo Fies exclusivamente ao pagamento às mantenedoras de instituições de ensino dos encargos educacionais relativos às operações de financiamento realizadas com recursos
 
+
+**Texto original (2001)**
+
+<a id="art-9"></a>
+
+**Art. 9º** Os certificados de que trata o artigo 7º serão destinados pelo FIES exclusivamente ao pagamento às instituições de ensino superior dos encargos educacionais relativos às operações de financiamento realizadas com recursos do FIES.
+
 ### Art. 10
 
 **caput**
@@ -1127,6 +1241,17 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 
 - 2007, incluído pela Lei nº 11.552: § 22. A Secretaria da Receita Federal do Brasil e a Procuradoria- Geral da Fazenda Nacional, no âmbito de suas competências, poderão editar atos necessários à execução do disposto neste artigo
 
+
+**Texto original (2001)**
+
+<a id="art-10"></a>
+
+**Art. 10.** Os certificados recebidos pelas instituições de ensino superior na forma do artigo 9º serão utilizados para pagamento de obrigações previdenciárias junto ao Instituto Nacional do Seguro Social (INSS), ficando este autorizado a recebê-los.
+
+§ 1º É facultado às instituições de ensino superior a negociação dos certificados de que trata este artigo com outras pessoas jurídicas.
+
+§ 2º Os certificados negociados na forma do parágrafo anterior poderão ser aceitos pelo INSS como pagamento de débitos referentes a competências anteriores a fevereiro de 2001.
+
 ### Art. 11
 
 **caput**
@@ -1136,6 +1261,13 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 **Parágrafo único**
 
 - 2010, incluído pela Lei nº 12.202: Parágrafo único. O agente operador fica autorizado a solicitar na Secretaria do Tesouro Nacional o resgate dos certificados de que trata o caput
+
+
+**Texto original (2001)**
+
+<a id="art-11"></a>
+
+**Art. 11.** A Secretaria do Tesouro Nacional resgatará, mediante solicitação formal do INSS, os certificados destinados àquele Instituto na forma do artigo 10.
 
 ### Art. 12
 
@@ -1151,11 +1283,35 @@ Arts. 7, 8, 14, 15, 16, 17, 18, 19, 20, 21, 22.
 
 - 2010, redação dada pela Lei nº 12.202: Parágrafo único. Das instituições de ensino que possuam acordos de parcelamentos com o INSS e que se enquadrem neste artigo poderão ser resgatados até 50% (cinquenta por cento) do valor dos certificados, ficando estas obrigadas a utilizarem os certificados restantes, em seu poder, na amortização dos aludidos acordos de parcelamentos
 
+
+**Texto original (2001)**
+
+<a id="art-12"></a>
+
+**Art. 12.** A Secretaria do Tesouro Nacional fica autorizada a resgatar antecipadamente, mediante solicitação formal do FIES e atestada pelo INSS, os certificados, com data de emissão até 1º de novembro de 2000, em poder de instituições de ensino superior que, na data de solicitação do resgate, tenham satisfeito as obrigações previdenciárias correntes, inclusive os débitos exigíveis, constituídos, inscritos ou ajuizados, e que atendam, concomitantemente, as seguintes condições:
+
+I - não estejam em atraso nos pagamentos referentes aos acordos de parcelamentos devidos ao INSS;
+
+II - não possuam acordos de parcelamentos de contribuições sociais relativas aos segurados empregados;
+
+III - se optantes do Programa de Recuperação Fiscal (REFIS), não tenham incluído contribuições sociais arrecadadas pelo INSS;
+
+IV - não figurem como litigantes ou litisconsortes em processos judiciais em que se discutam contribuições sociais arrecadadas pelo INSS ou contribuições relativas ao salário-educação.
+
+Parágrafo único. Das instituições de ensino superior que possuam acordos de parcelamentos junto ao INSS e que se enquadrem neste artigo, poderão ser resgatados até cinqüenta por cento do valor dos certificados, ficando estas obrigadas a utilizarem os certificados restantes, em seu poder, na amortização dos aludidos acordos de parcelamentos.
+
 ### Art. 13
 
 **caput**
 
 - 2010, redação dada pela Lei nº 12.202: Art. 13. O Fies recomprará, no mínimo a cada trimestre, ao par, os certificados aludidos no art. 9º, mediante utilização dos recursos referidos no art. 2º, ressalvado o disposto no art. 16, em poder das instituições de ensino que atendam ao disposto no art. 12
+
+
+**Texto original (2001)**
+
+<a id="art-13"></a>
+
+**Art. 13.** Fica o FIES autorizado a recomprar, ao par, os certificados aludidos no art. 9º, mediante utilização dos recursos referidos no inciso II do art. 2º, ressalvado o disposto no art. 16, em poder das instituições de ensino superior que atendam o disposto no art. 12.
 
 ### Art. 15-A
 
