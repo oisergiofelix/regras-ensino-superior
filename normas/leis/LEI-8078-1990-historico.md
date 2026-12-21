@@ -352,6 +352,10 @@ SEÇÃO III Dos Contratos de Adesão
 
 - 2021, incluído pela Lei nº 14.181: Parágrafo único. O descumprimento de qualquer dos deveres previstos no caput deste artigo e nos arts. 52 e 54-C deste Código poderá acarretar judicialmente a redução dos juros, dos encargos ou de qualquer acréscimo ao principal e a dilação do prazo de pagamento previsto no contrato original, conforme a gravidade da conduta do fornecedor e as possibilidades financeiras do consumidor, sem prejuízo de outras sanções e de indenização por perdas e danos, patrimoniais e morais, ao consumidor
 
+### Art. 54-E
+
+- 2021, vetado pela Lei nº 14.181, de 1º/7/2021; o dispositivo não entrou em vigor. [Mensagem de veto da Câmara](https://www2.camara.leg.br/legin/fed/lei/2021/lei-14181-1-julho-2021-791536-veto-163127-pl.html).
+
 ### Art. 54-F
 
 **§ 4º**
