@@ -93,24 +93,45 @@ Se a regra continua a mesma e só mudou um detalhe, altere a regra e registre `a
 
 Valores aceitos em `escopo`: `organizacao` em `todas`, `faculdade`, `centro_universitario`, `universidade`; `uf` em `todas` ou a sigla do estado; `modalidade` em `todas`, `presencial`, `semipresencial`, `a_distancia`; `nivel` em `graduacao`, `pos_lato_sensu`.
 
-## Textos de lei em normas/
+## Normas e árvore em normas/
 
-A pasta `normas/` guarda o texto das normas que sustentam as regras, na ordem da escada descrita em `normas/README.md`. Cada arquivo começa com um cabeçalho:
+Cada norma tem um arquivo em `normas/`, numa pasta pelo tipo, com o id no nome (veja `normas/README.md`). Pode ser só o cabeçalho e uma descrição curta, quando a norma está planejada, ou o texto, quando foi extraída. O cabeçalho é assim:
 
 ```yaml
 ---
-id: LEI-9394-1996
-titulo: Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional (LDB)
+id: LEI-10861-2004
+titulo: Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior
+apelido: Lei do Sinaes
 tipo: lei
-degrau: 2
-abrangencia: completa
-url_oficial: https://www.planalto.gov.br/ccivil_03/leis/l9394.htm
+emissor: Congresso Nacional
+ramo: educacao
+data: '2004-04-14'
+publicado_em: '2004-04-15'
+territorio:
+  uf: [todas]
+fundamento:
+  - norma: LEI-9394-1996
+    artigos: [art-9]
+situacao: vigente
+vigente_ate: null
+substituida_por: null
+extracao: planejada
+url_oficial: https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm
 conferido_em: '2026-12-21'
-historico: normas/02-ldb-historico.md
+historico: null
 ---
 ```
 
-Antes de cada artigo vai uma âncora, como `<a id="art-47"></a>`, numa linha própria. A verificação confere o cabeçalho e se as âncoras não se repetem. Quando uma regra cita a norma pelo mesmo `url_oficial` e diz o artigo no título da fonte (por exemplo "Lei 9.394/1996 (LDB), art. 52"), o site liga a regra ao artigo nos dois sentidos.
+- `tipo` define a pasta e o degrau: constituicao, lei_complementar, lei, decreto_lei, decreto, resolucao, parecer, portaria, instrumento, nota_tecnica ou convencao_coletiva.
+- `ramo` é um de educacao, trabalho, acesso_financiamento, consumidor ou gerais.
+- `fundamento` diz de qual norma esta vem, com os artigos quando a própria norma os cita. Tire isso do preâmbulo ou do primeiro artigo da norma; quando ela não cita, deixe `artigos: []`. O primeiro item define onde a norma aparece na árvore.
+- `extracao` é planejada, trecho ou completa. Norma extraída precisa de `url_oficial`, `conferido_em` e artigos marcados.
+- `conferido_em` fica null enquanto a norma não foi aberta na fonte oficial. Nesse caso, use `outras_urls` para o link que as regras citam.
+- `territorio` leva `uf: [todas]` ou a lista de estados; uma convenção de município acrescenta `municipios`.
+
+Antes de cada artigo extraído vai uma âncora, como `<a id="art-47"></a>`, numa linha própria. Quando uma regra cita a norma pelo `url_oficial` ou por um link de `outras_urls`, o site liga a regra à norma; se o título da fonte diz o artigo (por exemplo "Lei 9.394/1996 (LDB), art. 52") e a norma tem texto, a ligação é com o artigo.
+
+Depois de mexer em qualquer cabeçalho, rode `python scripts/regras.py arvore` para regerar `normas/ARVORE.md`. A verificação acusa erro se a árvore ficar desatualizada.
 
 ## No seu computador
 

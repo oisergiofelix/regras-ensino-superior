@@ -8,8 +8,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import json  # noqa: E402
 
 from regras import (  # noqa: E402
-    Norma, Regra, artigos_citados, artigos_do_texto, base_legal, carregar_normas, comparar, publicar,
-    validar_conjunto, validar_datas, validar_normas, validar_regra,
+    ARQUIVO_ARVORE, Norma, Regra, arvore_md, artigos_citados, artigos_do_texto, base_legal, carregar_normas,
+    comparar, publicar, validar_conjunto, validar_datas, validar_normas, validar_regra, verificar_arvore,
 )
 
 HOJE = date(2026, 12, 21)
@@ -125,17 +125,55 @@ def test_regra_nova_so_com_criacao():
     assert erros == [] and mudanca.tipo == "criada"
 
 
-# ---------------------------------------------------------------- normas e publicação
+# ---------------------------------------------------------------- normas, árvore e publicação
+
+CF_MD = """---
+id: CF-1988
+titulo: Constituição de exemplo
+apelido: Constituição
+tipo: constituicao
+emissor: Assembleia Nacional Constituinte
+ramo: educacao
+data: '1988-10-05'
+publicado_em: '1988-10-05'
+territorio:
+  uf: [todas]
+fundamento: []
+situacao: vigente
+vigente_ate: null
+substituida_por: null
+extracao: trecho
+url_oficial: https://www.planalto.gov.br/constituicao.htm
+conferido_em: '2026-12-21'
+historico: null
+---
+
+<a id="art-22"></a>
+
+**Art. 22.** Compete à União legislar.
+"""
 
 NORMA_MD = """---
 id: LEI-1-2000
 titulo: Lei de exemplo
+apelido: Lei 1
 tipo: lei
-degrau: 2
-abrangencia: completa
+emissor: Congresso Nacional
+ramo: educacao
+data: '2000-01-01'
+publicado_em: '2000-01-02'
+territorio:
+  uf: [todas]
+fundamento:
+  - norma: CF-1988
+    artigos: [art-22]
+situacao: vigente
+vigente_ate: null
+substituida_por: null
+extracao: completa
 url_oficial: https://www.planalto.gov.br/exemplo.htm
 conferido_em: '2026-12-21'
-historico: normas/01-exemplo-historico.md
+historico: normas/leis/LEI-1-2000-historico.md
 ---
 
 # Lei de exemplo
@@ -155,6 +193,34 @@ Parágrafo único. Detalhe.
 **Art. 2º-A** Segundo artigo.
 """
 
+DECRETO_MD = """---
+id: DEC-1-2001
+titulo: Decreto de exemplo
+apelido: Decreto 1
+tipo: decreto
+emissor: Presidência da República
+ramo: educacao
+data: '2001-01-01'
+publicado_em: null
+territorio:
+  uf: [todas]
+fundamento:
+  - norma: LEI-1-2000
+    artigos: [art-1]
+situacao: vigente
+vigente_ate: null
+substituida_por: null
+extracao: planejada
+url_oficial: null
+outras_urls:
+  - https://terceiro.org/decreto.pdf
+conferido_em: null
+historico: null
+---
+
+# Decreto de exemplo
+"""
+
 HISTORICO_MD = """# Histórico
 
 ### Art. 1
@@ -165,10 +231,13 @@ HISTORICO_MD = """# Histórico
 """
 
 
-def _raiz_exemplo(tmp_path):
-    (tmp_path / "normas").mkdir(parents=True)
-    (tmp_path / "normas" / "01-exemplo.md").write_text(NORMA_MD, encoding="utf-8")
-    (tmp_path / "normas" / "01-exemplo-historico.md").write_text(HISTORICO_MD, encoding="utf-8")
+def _raiz_exemplo(tmp_path, arvore=True):
+    for pasta in ("constituicao", "leis", "decretos"):
+        (tmp_path / "normas" / pasta).mkdir(parents=True)
+    (tmp_path / "normas/constituicao/CF-1988.md").write_text(CF_MD, encoding="utf-8")
+    (tmp_path / "normas/leis/LEI-1-2000.md").write_text(NORMA_MD, encoding="utf-8")
+    (tmp_path / "normas/leis/LEI-1-2000-historico.md").write_text(HISTORICO_MD, encoding="utf-8")
+    (tmp_path / "normas/decretos/DEC-1-2001.md").write_text(DECRETO_MD, encoding="utf-8")
     (tmp_path / "normas" / "README.md").write_text("# Escada\n", encoding="utf-8")
     (tmp_path / "regras" / "docente").mkdir(parents=True)
     (tmp_path / CAMINHO).write_text("---\nid: RA-DOC-900\n---\n\n## O que diz\n\nTexto.\n", encoding="utf-8")
@@ -176,6 +245,21 @@ def _raiz_exemplo(tmp_path):
     (tmp_path / "temas" / "01-exemplo.md").write_text("# Tema de exemplo\n", encoding="utf-8")
     (tmp_path / "AGENTS.md").write_text("# Agentes\n\n## Consulta\n\n- Cite o id.\n", encoding="utf-8")
     return tmp_path
+
+
+def _fontes():
+    return [{"titulo": "Lei de exemplo, art. 1º", "url": "http://planalto.gov.br/exemplo.htm", "tipo": "norma"},
+            {"titulo": "Decreto de exemplo", "url": "https://terceiro.org/decreto.pdf", "tipo": "norma"}]
+
+
+def _norma(normas, nid):
+    return next(n for n in normas if n.id == nid)
+
+
+def _com(n, **mudancas):
+    cab = copy.deepcopy(n.cab)
+    cab.update(mudancas)
+    return Norma(n.caminho, cab, n.corpo, n.artigos, n.historico)
 
 
 def test_artigos_saem_das_ancoras_com_localizacao():
@@ -195,44 +279,108 @@ def test_artigos_citados_no_titulo_da_fonte():
     assert artigos_citados("Resolução CONAES 1/2010") == []
 
 
-def test_regra_que_cita_artigo_fica_ligada_a_norma(tmp_path):
+def test_regra_fica_ligada_ao_artigo_ou_a_norma_planejada(tmp_path):
     normas = carregar_normas(_raiz_exemplo(tmp_path))
-    fontes = [{"titulo": "Lei de exemplo, art. 1º", "url": "http://planalto.gov.br/exemplo.htm", "tipo": "norma"}]
-    r = regra(cab_base(fontes=fontes))
-    assert base_legal([r], normas) == {"RA-DOC-900": [("LEI-1-2000", "art-1")]}
+    assert base_legal([regra(cab_base(fontes=_fontes()))], normas) == {
+        "RA-DOC-900": [("LEI-1-2000", "art-1"), ("DEC-1-2001", None)]}
 
 
-def test_norma_com_campo_faltando_ou_ancora_repetida_da_erro():
-    boa = {"id": "X", "titulo": "t", "tipo": "lei", "degrau": 2, "abrangencia": "completa",
-           "url_oficial": "https://x", "conferido_em": "2026-12-21", "historico": None}
-    art = {"ancora": "art-1", "rotulo": "Art. 1º", "localizacao": "", "texto": "t"}
-    assert validar_normas([Norma("normas/x.md", boa, [art], {})]) == []
-    sem_campo = {k: v for k, v in boa.items() if k != "degrau"}
-    assert "faltam os campos degrau" in validar_normas([Norma("normas/x.md", sem_campo, [art], {})])[0]
-    assert "repetida" in validar_normas([Norma("normas/x.md", boa, [art, art], {})])[0]
+def test_normas_do_exemplo_sao_validas(tmp_path):
+    raiz = _raiz_exemplo(tmp_path)
+    assert validar_normas(carregar_normas(raiz), raiz) == []
+
+
+def test_norma_com_campo_faltando_ou_ancora_repetida_da_erro(tmp_path):
+    raiz = _raiz_exemplo(tmp_path)
+    cf, lei, dec = (_norma(carregar_normas(raiz), i) for i in ("CF-1988", "LEI-1-2000", "DEC-1-2001"))
+    cab = {k: v for k, v in lei.cab.items() if k != "ramo"}
+    sem_campo = Norma(lei.caminho, cab, lei.corpo, lei.artigos, lei.historico)
+    assert "faltam os campos ramo" in validar_normas([cf, sem_campo, dec], raiz)[0]
+    repetida = Norma(lei.caminho, lei.cab, lei.corpo, lei.artigos + lei.artigos[:1], lei.historico)
+    assert any("repetida" in e for e in validar_normas([cf, repetida, dec], raiz))
+
+
+def test_fundamento_precisa_existir_e_citar_artigo_que_existe(tmp_path):
+    raiz = _raiz_exemplo(tmp_path)
+    cf, lei, dec = (_norma(carregar_normas(raiz), i) for i in ("CF-1988", "LEI-1-2000", "DEC-1-2001"))
+    sem_pai = _com(dec, fundamento=[{"norma": "LEI-9-2099", "artigos": []}])
+    assert "que não está na árvore" in validar_normas([cf, lei, sem_pai], raiz)[0]
+    artigo_errado = _com(dec, fundamento=[{"norma": "LEI-1-2000", "artigos": ["art-99"]}])
+    assert "art-99 de LEI-1-2000, que não existe" in validar_normas([cf, lei, artigo_errado], raiz)[0]
+    # A Constituição está em trecho: o artigo citado dela não é conferido.
+    trecho = _com(dec, fundamento=[{"norma": "CF-1988", "artigos": ["art-84"]}])
+    assert validar_normas([cf, lei, trecho], raiz) == []
+    orfa = _com(dec, fundamento=[])
+    assert "'fundamento' vazio" in validar_normas([cf, lei, orfa], raiz)[0]
+
+
+def test_norma_na_pasta_errada_ou_em_ciclo_da_erro(tmp_path):
+    raiz = _raiz_exemplo(tmp_path)
+    cf, lei, dec = (_norma(carregar_normas(raiz), i) for i in ("CF-1988", "LEI-1-2000", "DEC-1-2001"))
+    fora = Norma("normas/leis/DEC-1-2001.md", dec.cab, dec.corpo, dec.artigos, dec.historico)
+    assert "deveria estar em normas/decretos/DEC-1-2001.md" in validar_normas([cf, lei, fora], raiz)[0]
+    ciclo = _com(lei, fundamento=[{"norma": "DEC-1-2001", "artigos": []}])
+    assert any("ciclo" in e for e in validar_normas([cf, ciclo, dec], raiz))
+
+
+def test_norma_extraida_precisa_de_conferencia(tmp_path):
+    raiz = _raiz_exemplo(tmp_path)
+    cf, lei, dec = (_norma(carregar_normas(raiz), i) for i in ("CF-1988", "LEI-1-2000", "DEC-1-2001"))
+    erros = validar_normas([cf, _com(lei, conferido_em=None), dec], raiz)
+    assert "norma extraída precisa de 'conferido_em'" in erros[0]
+
+
+def test_arvore_poe_cada_norma_embaixo_da_de_origem(tmp_path):
+    raiz = _raiz_exemplo(tmp_path)
+    normas = carregar_normas(raiz)
+    md = arvore_md(normas, [regra(cab_base(fontes=_fontes()))])
+    linhas = [l for l in md.split("\n") if l.lstrip().startswith("- ")]
+    assert linhas[0].startswith("- [Constituição de exemplo](constituicao/CF-1988.md)")
+    assert linhas[1] == "  - **Educação**"
+    assert linhas[2].startswith("    - [Lei de exemplo](leis/LEI-1-2000.md) (lei; texto completo). Vem de: Constituição, art. 22")
+    assert linhas[3].startswith("      - [Decreto de exemplo](decretos/DEC-1-2001.md) (decreto; planejada; a conferir)")
+    assert linhas[3].endswith("Regras: RA-DOC-900")
+    assert "| 3 | [Decreto de exemplo](decretos/DEC-1-2001.md) |" in md
+
+
+def test_arvore_desatualizada_da_erro(tmp_path):
+    raiz = _raiz_exemplo(tmp_path)
+    normas = carregar_normas(raiz)
+    assert verificar_arvore(normas, [], raiz) == [f"{ARQUIVO_ARVORE}: está desatualizada; rode python scripts/regras.py arvore"]
+    (raiz / ARQUIVO_ARVORE).write_text(arvore_md(normas, []), encoding="utf-8")
+    assert verificar_arvore(normas, [], raiz) == []
 
 
 def test_publicar_gera_site_para_agentes(tmp_path):
     raiz = _raiz_exemplo(tmp_path / "repo")
-    fontes = [{"titulo": "Lei de exemplo, art. 1º", "url": "https://www.planalto.gov.br/exemplo.htm", "tipo": "norma"}]
     saida = tmp_path / "site"
-    publicar([regra(cab_base(fontes=fontes))], saida, raiz)
+    publicar([regra(cab_base(fontes=_fontes()))], saida, raiz)
 
-    for arquivo in ("llms.txt", "llms-full.txt", "index.html", "normas.json", "regras.json", "historico.json",
-                    CAMINHO, "temas/01-exemplo.md", "normas/01-exemplo.md", "normas/LEI-1-2000/art-1.md"):
+    for arquivo in ("llms.txt", "llms-full.txt", "index.html", "normas.json", "arvore.json", "regras.json",
+                    "historico.json", CAMINHO, "temas/01-exemplo.md", "normas/leis/LEI-1-2000.md",
+                    "normas/decretos/DEC-1-2001.md", "normas/LEI-1-2000/art-1.md"):
         assert (saida / arquivo).is_file(), arquivo
+    assert not (saida / "normas/DEC-1-2001").exists()
 
     indice = json.loads((saida / "regras.json").read_text(encoding="utf-8"))
     r = indice["regras"][0]
-    assert indice["versao_formato"] == 2
+    assert indice["versao_formato"] == 3
     assert r["url"].endswith("/" + CAMINHO) and r["corpo"].startswith("## O que diz")
     assert r["base_legal"][0]["url"].endswith("/normas/LEI-1-2000/art-1.md")
+    assert r["base_legal"][1] == {"norma": "DEC-1-2001", "artigo": None,
+                                  "url": "https://oisergiofelix.github.io/regras-ensino-superior/normas/decretos/DEC-1-2001.md"}
 
     normas = json.loads((saida / "normas.json").read_text(encoding="utf-8"))
-    art1 = normas["normas"][0]["artigos"][0]
+    lei = next(n for n in normas["normas"] if n["id"] == "LEI-1-2000")
+    assert lei["degrau"] == 2 and lei["filhos"] == ["DEC-1-2001"] and lei["regras"] == ["RA-DOC-900"]
+    art1 = lei["artigos"][0]
     assert art1["regras"] == ["RA-DOC-900"] and "texto original" in art1["historico"]
+
+    arvore = json.loads((saida / "arvore.json").read_text(encoding="utf-8"))
+    assert arvore["raizes"][0]["id"] == "CF-1988"
+    assert arvore["raizes"][0]["filhos"][0]["filhos"][0]["id"] == "DEC-1-2001"
 
     pagina = (saida / "normas/LEI-1-2000/art-2-a.md").read_text(encoding="utf-8")
     assert "Nenhuma mudança registrada" in pagina
     llms = (saida / "llms.txt").read_text(encoding="utf-8")
-    assert "- Cite o id." in llms and "RA-DOC-900" in llms
+    assert "- Cite o id." in llms and "RA-DOC-900" in llms and "arvore.json" in llms

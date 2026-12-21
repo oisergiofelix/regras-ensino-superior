@@ -1,6 +1,6 @@
 # LDB: histórico desde 1996
 
-Este arquivo acompanha o [texto vigente da LDB](02-ldb.md). Ali está a lei como vale hoje. Aqui está como ela chegou até aqui: o texto publicado em 20 de dezembro de 1996 e cada mudança feita depois, com a norma que mudou e o ano.
+Este arquivo acompanha o [texto vigente da LDB](LEI-9394-1996.md). Ali está a lei como vale hoje. Aqui está como ela chegou até aqui: o texto publicado em 20 de dezembro de 1996 e cada mudança feita depois, com a norma que mudou e o ano.
 
 Desde 1996, 79 normas mexeram na LDB, entre leis e medidas provisórias. Dos 92 artigos originais, 47 nunca mudaram.
 

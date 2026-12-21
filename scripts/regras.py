@@ -5,8 +5,11 @@
         Valida todas as regras. Com --base, valida também o que mudou em
         relação a REF (por exemplo origin/main) e descreve as mudanças.
 
+    python scripts/regras.py arvore
+        Regera normas/ARVORE.md a partir do cabeçalho das normas.
+
     python scripts/regras.py publicar --saida PASTA
-        Gera o site em PASTA: regras.json, normas.json, historico.json,
+        Gera o site em PASTA: regras.json, normas.json, arvore.json, historico.json,
         llms.txt, llms-full.txt, index.html, uma página por artigo de norma
         e a cópia dos textos em markdown.
 """
@@ -390,18 +393,46 @@ def _celula(texto: str) -> str:
 SITE = "https://oisergiofelix.github.io/regras-ensino-superior"
 REPOSITORIO = "https://github.com/oisergiofelix/regras-ensino-superior"
 GITHUB_ARQUIVO = f"{REPOSITORIO}/blob/main"
-VERSAO_FORMATO = 2
+VERSAO_FORMATO = 3
 
-CAMPOS_NORMA = ("id", "titulo", "tipo", "degrau", "abrangencia", "url_oficial", "conferido_em", "historico")
+# tipo -> (pasta em normas/, degrau na escada, nome para leitura)
+TIPOS_NORMA = {
+    "constituicao": ("constituicao", 1, "Constituição"),
+    "lei_complementar": ("leis", 2, "lei complementar"),
+    "lei": ("leis", 2, "lei"),
+    "decreto_lei": ("leis", 2, "decreto-lei"),
+    "decreto": ("decretos", 3, "decreto"),
+    "resolucao": ("resolucoes", 4, "resolução"),
+    "parecer": ("resolucoes", 4, "parecer"),
+    "portaria": ("portarias", 5, "portaria"),
+    "instrumento": ("instrumentos", 6, "instrumento"),
+    "nota_tecnica": ("instrumentos", 6, "nota técnica"),
+    "convencao_coletiva": ("convencoes", None, "convenção coletiva"),
+}
+EMISSORES = {"Assembleia Nacional Constituinte", "Congresso Nacional", "Presidência da República", "CNE",
+             "CONAES", "MEC", "INEP", "Sindicatos"}
+RAMOS = {
+    "educacao": "Educação",
+    "trabalho": "Trabalho do professor",
+    "acesso_financiamento": "Acesso e financiamento do aluno",
+    "consumidor": "Relação com o aluno como consumidor",
+    "gerais": "Leis gerais que também valem para a instituição",
+}
+EXTRACAO = {"planejada", "trecho", "completa"}
+SITUACAO_NORMA = {"vigente", "historica"}
+CAMPOS_NORMA = ("id", "titulo", "tipo", "emissor", "ramo", "data", "publicado_em", "territorio", "fundamento",
+                "situacao", "vigente_ate", "substituida_por", "extracao", "url_oficial", "conferido_em", "historico")
 ANCORA = re.compile(r'^<a id="(art-\d+(?:-[a-z])?)"></a>$')
 ROTULO_ARTIGO = re.compile(r"^\*\*(Art\. [^*]+?)\.?\*\*")
 TITULOS_FORA_DA_LEI = {"Texto", "Sumário"}
+ARQUIVO_ARVORE = "normas/ARVORE.md"
 
 
 @dataclass(frozen=True)
 class Norma:
     caminho: str
     cab: dict
+    corpo: str
     artigos: list  # dicts com ancora, rotulo, localizacao, texto
     historico: dict  # ancora -> markdown do histórico do artigo
 
@@ -409,10 +440,26 @@ class Norma:
     def id(self) -> str:
         return str(self.cab.get("id", ""))
 
+    @property
+    def degrau(self):
+        return TIPOS_NORMA.get(self.cab.get("tipo"), (None, None, None))[1]
+
+    @property
+    def apelido(self) -> str:
+        return str(self.cab.get("apelido") or self.cab.get("titulo", ""))
+
 
 def ancora_do_rotulo(rotulo: str) -> str | None:
     m = re.match(r"^Art\.\s*(\d+)\s*[º°]?\s*(-[A-Z])?", rotulo)
     return f"art-{m.group(1)}{(m.group(2) or '').lower()}" if m else None
+
+
+def rotulo_da_ancora(ancora: str) -> str:
+    m = re.match(r"^art-(\d+)(-[a-z])?$", ancora)
+    if not m:
+        return ancora
+    n = int(m.group(1))
+    return f"art. {n}{'º' if n < 10 else ''}{(m.group(2) or '').upper()}"
 
 
 def artigos_do_texto(corpo: str) -> list[dict]:
@@ -459,41 +506,143 @@ def historico_por_artigo(texto: str) -> dict:
     return hist
 
 
+def _e_arquivo_de_norma(arquivo: Path) -> bool:
+    return arquivo.name not in ("README.md", "ARVORE.md") and not arquivo.stem.endswith("-historico")
+
+
 def carregar_normas(raiz: Path = RAIZ) -> list[Norma]:
     normas = []
     pasta = raiz / "normas"
     if not pasta.is_dir():
         return normas
-    for arquivo in sorted(pasta.glob("*.md")):
-        if arquivo.name == "README.md" or arquivo.stem.endswith("-historico"):
+    for arquivo in sorted(pasta.rglob("*.md")):
+        if not _e_arquivo_de_norma(arquivo):
             continue
         caminho = arquivo.relative_to(raiz).as_posix()
         lido = ler_texto(arquivo.read_text(encoding="utf-8"), caminho)
         hist = {}
         if lido.cab.get("historico") and (raiz / lido.cab["historico"]).is_file():
             hist = historico_por_artigo((raiz / lido.cab["historico"]).read_text(encoding="utf-8"))
-        normas.append(Norma(caminho, lido.cab, artigos_do_texto(lido.corpo), hist))
+        normas.append(Norma(caminho, lido.cab, lido.corpo, artigos_do_texto(lido.corpo), hist))
     return normas
 
 
+def caminho_esperado(cab: dict) -> str | None:
+    tipo = TIPOS_NORMA.get(cab.get("tipo"))
+    if not tipo:
+        return None
+    pasta = f"normas/{tipo[0]}"
+    if cab.get("tipo") == "convencao_coletiva":
+        ufs = (cab.get("territorio") or {}).get("uf") or ["BR"]
+        pasta += f"/{ufs[0] if len(ufs) == 1 and ufs[0] != 'todas' else 'BR'}"
+    return f"{pasta}/{cab.get('id')}.md"
+
+
 def validar_normas(normas: list[Norma], raiz: Path = RAIZ) -> list[str]:
-    erros, ids = [], set()
+    erros = []
+    por_id = {}
     for n in normas:
-        faltando = [c for c in CAMPOS_NORMA if c not in n.cab]
+        if n.id in por_id:
+            erros.append(f"{n.caminho}: id '{n.id}' repetido (também em {por_id[n.id].caminho})")
+        por_id[n.id] = n
+
+    for n in normas:
+        cab = n.cab
+
+        def erro(msg: str) -> None:
+            erros.append(f"{n.caminho}: {msg}")
+
+        faltando = [c for c in CAMPOS_NORMA if c not in cab]
         if faltando:
-            erros.append(f"{n.caminho}: faltam os campos {', '.join(faltando)}")
+            erro(f"faltam os campos {', '.join(faltando)}")
             continue
-        if n.id in ids:
-            erros.append(f"{n.caminho}: id '{n.id}' repetido")
-        ids.add(n.id)
-        if n.cab["historico"] and not (raiz / n.cab["historico"]).is_file():
-            erros.append(f"{n.caminho}: o histórico '{n.cab['historico']}' não existe")
+        if not re.fullmatch(r"[A-Z]+(-[A-Z0-9]+)+", n.id):
+            erro(f"id '{n.id}' fora do padrão, como LEI-9394-1996 ou DEC-9235-2017")
+        if cab["tipo"] not in TIPOS_NORMA:
+            erro(f"tipo '{cab['tipo']}' não existe; use um de {', '.join(sorted(TIPOS_NORMA))}")
+        elif n.caminho != caminho_esperado(cab):
+            erro(f"o arquivo deveria estar em {caminho_esperado(cab)}")
+        if cab["emissor"] not in EMISSORES:
+            erro(f"emissor '{cab['emissor']}' não existe; use um de {', '.join(sorted(EMISSORES))}")
+        if cab["ramo"] not in RAMOS:
+            erro(f"ramo '{cab['ramo']}' não existe; use um de {', '.join(RAMOS)}")
+        if cab["extracao"] not in EXTRACAO:
+            erro(f"extracao '{cab['extracao']}' não existe; use um de {', '.join(sorted(EXTRACAO))}")
+        if cab["situacao"] not in SITUACAO_NORMA:
+            erro(f"situacao '{cab['situacao']}' não existe; use vigente ou historica")
+        for campo in ("data", "publicado_em", "vigente_ate", "conferido_em"):
+            if cab[campo] is not None and como_data(cab[campo]) is None:
+                erro(f"'{campo}' precisa ser uma data 'AAAA-MM-DD' ou null")
+        if cab["data"] is None and cab["conferido_em"]:
+            erro("'data' só pode ficar vazia enquanto a norma não foi conferida")
+        if cab["situacao"] == "historica" and not cab["vigente_ate"]:
+            erro("norma histórica precisa de 'vigente_ate'")
+        if cab["substituida_por"] and cab["substituida_por"] not in por_id:
+            erro(f"'substituida_por' aponta para '{cab['substituida_por']}', que não está na árvore")
+        territorio = cab["territorio"] if isinstance(cab["territorio"], dict) else None
+        if not territorio or not isinstance(territorio.get("uf"), list) or not territorio["uf"]:
+            erro("'territorio' precisa de 'uf' com uma lista, como [todas] ou [SP]")
+        elif set(territorio["uf"]) - ESCOPO["uf"]:
+            erro(f"uf desconhecida em 'territorio': {', '.join(sorted(set(territorio['uf']) - ESCOPO['uf']))}")
+        if not cab.get("url_oficial") and not cab.get("outras_urls"):
+            erro("precisa de 'url_oficial' ou de 'outras_urls'")
+
+        # De onde vem: só a Constituição não tem pai.
+        fundamento = cab["fundamento"] if isinstance(cab["fundamento"], list) else None
+        if fundamento is None:
+            erro("'fundamento' precisa ser uma lista")
+        elif not fundamento and cab["tipo"] != "constituicao":
+            erro("'fundamento' vazio: diga de qual norma esta deriva")
+        else:
+            for f in fundamento:
+                pai = por_id.get(f.get("norma")) if isinstance(f, dict) else None
+                if not pai:
+                    erro(f"'fundamento' aponta para '{f.get('norma') if isinstance(f, dict) else f}', que não está na árvore")
+                    continue
+                if pai.id == n.id:
+                    erro("a norma não pode ser fundamento de si mesma")
+                if pai.cab.get("extracao") == "completa":
+                    existentes = {a["ancora"] for a in pai.artigos}
+                    faltam = [a for a in f.get("artigos") or [] if a not in existentes]
+                    if faltam:
+                        erro(f"'fundamento' cita {', '.join(faltam)} de {pai.id}, que não existe no texto")
+
+        # Extração: texto no projeto exige artigos marcados e conferência.
+        if cab["extracao"] != "planejada":
+            if not n.artigos:
+                erro("norma extraída sem nenhum artigo marcado com <a id=\"art-N\"></a>")
+            if not cab["conferido_em"]:
+                erro("norma extraída precisa de 'conferido_em'")
+            if not cab["url_oficial"]:
+                erro("norma extraída precisa de 'url_oficial'")
+        if cab["historico"] and not (raiz / cab["historico"]).is_file():
+            erro(f"o histórico '{cab['historico']}' não existe")
         ancoras = [a["ancora"] for a in n.artigos]
         repetidas = sorted({a for a in ancoras if ancoras.count(a) > 1})
         if repetidas:
-            erros.append(f"{n.caminho}: artigos com âncora repetida: {', '.join(repetidas)}")
-        if not n.artigos:
-            erros.append(f"{n.caminho}: nenhum artigo marcado com <a id=\"art-N\"></a>")
+            erro(f"artigos com âncora repetida: {', '.join(repetidas)}")
+
+    erros += _ciclos(normas)
+    return erros
+
+
+def _ciclos(normas: list[Norma]) -> list[str]:
+    pais = {n.id: [f.get("norma") for f in n.cab.get("fundamento") or [] if isinstance(f, dict)] for n in normas}
+    erros, estado = [], {}
+
+    def visita(i, caminho):
+        if estado.get(i) == 1:
+            erros.append(f"normas: fundamento em ciclo: {' -> '.join(caminho + [i])}")
+            return
+        if estado.get(i) == 2 or i not in pais:
+            return
+        estado[i] = 1
+        for p in pais[i]:
+            visita(p, caminho + [i])
+        estado[i] = 2
+
+    for i in pais:
+        visita(i, [])
     return erros
 
 
@@ -512,8 +661,13 @@ def artigos_citados(titulo: str) -> list[str]:
 
 
 def base_legal(regras: list[Regra], normas: list[Norma]) -> dict:
-    """Liga cada regra aos artigos das normas da base que ela cita nas fontes."""
-    por_url = {_url_chave(n.cab["url_oficial"]): n for n in normas}
+    """Liga cada regra às normas que ela cita nas fontes, pelo link. Quando a fonte diz o
+    artigo e a norma tem o texto no projeto, a ligação é com o artigo; senão, com a norma."""
+    por_url = {}
+    for n in normas:
+        for u in [n.cab.get("url_oficial")] + list(n.cab.get("outras_urls") or []):
+            if u:
+                por_url[_url_chave(str(u))] = n
     ligacoes = {}
     for r in regras:
         for f in r.cab.get("fontes") or []:
@@ -521,10 +675,150 @@ def base_legal(regras: list[Regra], normas: list[Norma]) -> dict:
             if not n:
                 continue
             existentes = {a["ancora"] for a in n.artigos}
-            for a in artigos_citados(str(f.get("titulo", ""))):
-                if a in existentes and (n.id, a) not in ligacoes.get(r.id, []):
-                    ligacoes.setdefault(r.id, []).append((n.id, a))
+            citados = [a for a in artigos_citados(str(f.get("titulo", ""))) if a in existentes]
+            for alvo in citados or [None]:
+                if (n.id, alvo) not in ligacoes.get(r.id, []):
+                    ligacoes.setdefault(r.id, []).append((n.id, alvo))
     return ligacoes
+
+
+# ---------------------------------------------------------------- árvore
+
+def filhos_por_norma(normas: list[Norma]) -> dict:
+    """Pai principal de cada norma é o primeiro item de 'fundamento'."""
+    filhos = {}
+    for n in normas:
+        fund = n.cab.get("fundamento") or []
+        if fund and isinstance(fund[0], dict):
+            filhos.setdefault(fund[0].get("norma"), []).append(n)
+    for lista in filhos.values():
+        lista.sort(key=lambda n: (n.degrau or 9, str(n.cab.get("data")), n.id))
+    return filhos
+
+
+def _origem(n: Norma, por_id: dict) -> str:
+    partes = []
+    for f in n.cab.get("fundamento") or []:
+        pai = por_id.get(f.get("norma"))
+        nome = pai.apelido if pai else f.get("norma")
+        arts = ", ".join(rotulo_da_ancora(a) for a in f.get("artigos") or [])
+        partes.append(f"{nome}{', ' + arts if arts else ''}")
+    return "; ".join(partes)
+
+
+def _rotulo_no(n: Norma, regras_da_norma: dict, por_id: dict) -> str:
+    extracao = {"completa": "texto completo", "trecho": "trecho", "planejada": "planejada"}[n.cab["extracao"]]
+    detalhes = [TIPOS_NORMA[n.cab["tipo"]][2], extracao]
+    if n.cab["situacao"] == "historica":
+        sub = por_id.get(n.cab.get("substituida_por"))
+        detalhes.append(f"histórica{', substituída por ' + sub.apelido if sub else ''}")
+    if not n.cab.get("conferido_em"):
+        detalhes.append("a conferir")
+    texto = f"[{n.cab['titulo']}]({Path(n.caminho).relative_to('normas').as_posix()}) ({'; '.join(detalhes)})"
+    origem = _origem(n, por_id)
+    if origem:
+        texto += f". Vem de: {origem}"
+    regras = regras_da_norma.get(n.id)
+    if regras:
+        texto += f". Regras: {', '.join(sorted(regras))}"
+    return texto
+
+
+def arvore_md(normas: list[Norma], regras: list[Regra]) -> str:
+    por_id = {n.id: n for n in normas}
+    filhos = filhos_por_norma(normas)
+    regras_da_norma = {}
+    for rid, ligs in base_legal(regras, normas).items():
+        for nid, _ in ligs:
+            regras_da_norma.setdefault(nid, set()).add(rid)
+
+    raizes = [n for n in normas if not n.cab.get("fundamento")]
+    linhas = []
+
+    def desce(n: Norma, nivel: int, vistos: set):
+        if n.id in vistos:
+            return
+        vistos = vistos | {n.id}
+        linhas.append(f"{'  ' * nivel}- {_rotulo_no(n, regras_da_norma, por_id)}")
+        for f in filhos.get(n.id, []):
+            desce(f, nivel + 1, vistos)
+
+    for raiz in raizes:
+        linhas.append(f"- {_rotulo_no(raiz, regras_da_norma, por_id)}")
+        do_topo = filhos.get(raiz.id, [])
+        for ramo, nome in RAMOS.items():
+            do_ramo = [f for f in do_topo if f.cab.get("ramo") == ramo]
+            if not do_ramo:
+                continue
+            linhas.append(f"  - **{nome}**")
+            for f in do_ramo:
+                desce(f, 2, {raiz.id})
+
+    total = len(normas)
+    extraidas = sum(1 for n in normas if n.cab.get("extracao") != "planejada")
+    planejadas = [n for n in normas if n.cab.get("extracao") == "planejada"]
+    a_conferir = sum(1 for n in normas if not n.cab.get("conferido_em"))
+
+    roadmap = ["| degrau | norma | tipo | ramo | vem de |", "| --- | --- | --- | --- | --- |"]
+    for n in sorted(planejadas, key=lambda n: (n.degrau or 9, list(RAMOS).index(n.cab["ramo"]), str(n.cab["data"]))):
+        roadmap.append(f"| {n.degrau or 'ao lado'} | [{n.cab['titulo']}]({Path(n.caminho).relative_to('normas').as_posix()}) "
+                       f"| {TIPOS_NORMA[n.cab['tipo']][2]} | {RAMOS[n.cab['ramo']]} | {_origem(n, por_id)} |")
+
+    return "\n".join([
+        "# Árvore de normas",
+        "",
+        "<!-- Arquivo gerado por `python scripts/regras.py arvore`. Não edite à mão: mude o cabeçalho das normas e rode o comando. -->",
+        "",
+        "Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, "
+        "com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.",
+        "",
+        f"São {total} normas: {extraidas} já com texto no projeto e {len(planejadas)} planejadas. "
+        f"{a_conferir} ainda não foram conferidas na fonte oficial e aparecem com a marca \"a conferir\".",
+        "",
+        "Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração "
+        "(texto completo, trecho ou planejada) e a situação; \"Vem de\" diz de qual norma e artigo ela deriva; "
+        "\"Regras\" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, "
+        "e as outras ficam em \"Vem de\".",
+        "",
+        "## Árvore",
+        "",
+        *linhas,
+        "",
+        "## O que falta extrair",
+        "",
+        "Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui como planejados.",
+        "",
+        *roadmap,
+        "",
+    ])
+
+
+def arvore_json(normas: list[Norma], regras_da_norma: dict) -> dict:
+    """A árvore aninhada: cada norma com os filhos que vêm dela (pelo primeiro fundamento)."""
+    filhos = filhos_por_norma(normas)
+
+    def no(n: Norma, vistos: set) -> dict:
+        vistos = vistos | {n.id}
+        return {
+            "id": n.id, "titulo": n.cab["titulo"], "tipo": n.cab["tipo"], "degrau": n.degrau, "ramo": n.cab["ramo"],
+            "extracao": n.cab["extracao"], "situacao": n.cab["situacao"], "fundamento": n.cab["fundamento"],
+            "conferido_em": n.cab["conferido_em"], "url": f"{SITE}/{n.caminho}",
+            "regras": sorted(regras_da_norma.get(n.id, [])),
+            "filhos": [no(f, vistos) for f in filhos.get(n.id, []) if f.id not in vistos],
+        }
+
+    return {"versao_formato": VERSAO_FORMATO, "site": SITE, "total": len(normas),
+            "ramos": RAMOS, "raizes": [no(n, set()) for n in normas if not n.cab.get("fundamento")]}
+
+
+def verificar_arvore(normas: list[Norma], regras: list[Regra], raiz: Path = RAIZ) -> list[str]:
+    if not normas:
+        return []
+    arquivo = raiz / ARQUIVO_ARVORE
+    atual = arquivo.read_text(encoding="utf-8") if arquivo.is_file() else ""
+    if atual != arvore_md(normas, regras):
+        return [f"{ARQUIVO_ARVORE}: está desatualizada; rode python scripts/regras.py arvore"]
+    return []
 
 
 # ---------------------------------------------------------------- publicação
@@ -599,8 +893,11 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
             "arquivo": r.caminho,
             "url": f"{SITE}/{r.caminho}",
             "url_github": f"{GITHUB_ARQUIVO}/{r.caminho}",
-            "base_legal": [{"norma": nid, "artigo": next(a["rotulo"] for a in norma_por_id[nid].artigos if a["ancora"] == anc),
-                            "url": url_artigo(nid, anc)} for nid, anc in ligacoes.get(r.id, [])],
+            "base_legal": [
+                {"norma": nid,
+                 "artigo": next(a["rotulo"] for a in norma_por_id[nid].artigos if a["ancora"] == anc) if anc else None,
+                 "url": url_artigo(nid, anc) if anc else f"{SITE}/{norma_por_id[nid].caminho}"}
+                for nid, anc in ligacoes.get(r.id, [])],
             "corpo": r.corpo,
         })
     ultima = max((str(r.cab["atualizado_em"]) for r in ordenadas), default=None)
@@ -622,14 +919,17 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
     _grava_json(saida / "historico.json", {"versao_formato": VERSAO_FORMATO, "total": len(eventos), "eventos": eventos})
 
     # normas.json e uma página por artigo
-    citado_por = {}
+    citado_por, regras_da_norma = {}, {}
     for rid, ligs in ligacoes.items():
         for nid, anc in ligs:
-            citado_por.setdefault((nid, anc), []).append(rid)
+            regras_da_norma.setdefault(nid, set()).add(rid)
+            if anc:
+                citado_por.setdefault((nid, anc), []).append(rid)
+    filhos = filhos_por_norma(normas)
     lista_normas = []
-    for n in sorted(normas, key=lambda n: (n.cab["degrau"], n.id)):
+    for n in sorted(normas, key=lambda n: (n.degrau or 9, n.id)):
         artigos = []
-        for a in n.artigos:
+        for a in (n.artigos if n.cab.get("extracao") != "planejada" else []):
             regras_ligadas = [por_id[i] for i in citado_por.get((n.id, a["ancora"]), [])]
             pagina = saida / "normas" / n.id / f"{a['ancora']}.md"
             pagina.parent.mkdir(parents=True, exist_ok=True)
@@ -645,6 +945,11 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
             })
         lista_normas.append({
             **{c: n.cab[c] for c in CAMPOS_NORMA},
+            "apelido": n.cab.get("apelido"),
+            "outras_urls": n.cab.get("outras_urls") or [],
+            "degrau": n.degrau,
+            "filhos": [f.id for f in filhos.get(n.id, [])],
+            "regras": sorted(regras_da_norma.get(n.id, [])),
             "arquivo": n.caminho,
             "url": f"{SITE}/{n.caminho}",
             "url_github": f"{GITHUB_ARQUIVO}/{n.caminho}",
@@ -654,12 +959,14 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
         })
     _grava_json(saida / "normas.json", {"versao_formato": VERSAO_FORMATO, "site": SITE, "total": len(lista_normas),
                                         "normas": lista_normas})
+    _grava_json(saida / "arvore.json", arvore_json(normas, regras_da_norma))
 
     # Textos em markdown, nos mesmos caminhos do repositório.
     copiados = [r.caminho for r in ordenadas]
-    for pasta in ("temas", "normas"):
-        if (raiz / pasta).is_dir():
-            copiados += [p.relative_to(raiz).as_posix() for p in sorted((raiz / pasta).glob("*.md"))]
+    if (raiz / "temas").is_dir():
+        copiados += [p.relative_to(raiz).as_posix() for p in sorted((raiz / "temas").glob("*.md"))]
+    if (raiz / "normas").is_dir():
+        copiados += [p.relative_to(raiz).as_posix() for p in sorted((raiz / "normas").rglob("*.md"))]
     copiados += [c for c in ("README.md", "AGENTS.md", "CONTRIBUTING.md", "glossario.md", "fontes.md", "LICENSE") if (raiz / c).is_file()]
     for c in copiados:
         _copia(raiz, saida, c)
@@ -694,6 +1001,7 @@ def llms_txt(regras: list[Regra], normas: list[Norma], temas: list, agentes: str
         "",
         f"- [regras.json]({SITE}/regras.json): todas as regras, com cabeçalho, corpo em markdown, URL e base legal",
         f"- [normas.json]({SITE}/normas.json): normas da base artigo por artigo, com texto vigente, histórico e regras que citam cada artigo",
+        f"- [arvore.json]({SITE}/arvore.json): a árvore de normas aninhada, da Constituição para baixo, com o estado de extração de cada uma",
         f"- [historico.json]({SITE}/historico.json): todas as mudanças nas regras, da mais recente para a mais antiga",
         f"- [llms-full.txt]({SITE}/llms-full.txt): todas as regras, temas e o glossário num arquivo só",
         "",
@@ -701,9 +1009,12 @@ def llms_txt(regras: list[Regra], normas: list[Norma], temas: list, agentes: str
         "",
         f"- [Escada de normas]({SITE}/normas/README.md): da Constituição aos documentos do INEP, com as regras de cada degrau",
     ]
-    for n in sorted(normas, key=lambda n: (n.cab["degrau"], n.id)):
+    l.append(f"- [Árvore de normas]({SITE}/{ARQUIVO_ARVORE}): todas as normas cobertas ou planejadas, cada uma embaixo da norma de onde vem")
+    for n in sorted(normas, key=lambda n: (n.degrau or 9, n.id)):
+        if n.cab.get("extracao") == "planejada":
+            continue
         extra = f"; histórico em {SITE}/{n.cab['historico']}" if n.cab.get("historico") else ""
-        abrangencia = {"completa": "texto completo", "trecho": "trecho"}.get(n.cab["abrangencia"], n.cab["abrangencia"])
+        abrangencia = {"completa": "texto completo", "trecho": "trecho"}[n.cab["extracao"]]
         l.append(f"- [{n.cab['titulo']}]({SITE}/{n.caminho}): {abrangencia}; "
                  f"um artigo por página em {SITE}/normas/{n.id}/art-N.md{extra}")
     l += ["", "## Regras", ""]
@@ -760,11 +1071,13 @@ def index_html(regras: list[Regra], normas: list[Norma], temas: list, ultima) ->
                  ("AGENTS.md", "AGENTS.md", ": instruções para agentes"),
                  ("regras.json", "regras.json", ": todas as regras"),
                  ("normas.json", "normas.json", ": normas artigo por artigo"),
+                 ("arvore.json", "arvore.json", ": árvore de normas"),
                  ("historico.json", "historico.json", ": mudanças nas regras"),
                  ("llms-full.txt", "llms-full.txt", ": regras, temas e glossário num arquivo só")])
         + "<h2>Normas</h2>"
-        + lista([("normas/README.md", "Escada de normas", "")]
-                + [(n.caminho, n.cab["titulo"], "") for n in sorted(normas, key=lambda n: (n.cab["degrau"], n.id))])
+        + lista([("normas/README.md", "Escada de normas", ""), (ARQUIVO_ARVORE, "Árvore de normas", "")]
+                + [(n.caminho, n.cab["titulo"], "") for n in sorted(normas, key=lambda n: (n.degrau or 9, n.id))
+                   if n.cab.get("extracao") != "planejada"])
         + "<h2>Temas</h2>" + lista([(c, t, "") for c, t in temas])
         + "<h2>Regras</h2>" + lista([(r.caminho, f"{r.id}: {r.cab['titulo']}", f" ({r.cab['status']})") for r in regras])
         + f'<p><a href="{REPOSITORIO}">Repositório no GitHub</a></p></html>\n'
@@ -781,6 +1094,7 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--resumo", type=Path, help="arquivo onde anexar o relatório em markdown")
     p = sub.add_parser("publicar", help="gera o site publicado")
     p.add_argument("--saida", type=Path, required=True)
+    sub.add_parser("arvore", help=f"regera {ARQUIVO_ARVORE} a partir do cabeçalho das normas")
     args = parser.parse_args(argv)
 
     try:
@@ -791,8 +1105,16 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     hoje = date.today()
+    if args.comando == "arvore":
+        erros = validar_normas(normas)
+        if erros:
+            print("\n".join(erros), file=sys.stderr)
+            return 1
+        (RAIZ / ARQUIVO_ARVORE).write_text(arvore_md(normas, regras), encoding="utf-8")
+        print(f"{ARQUIVO_ARVORE} gerada com {len(normas)} normas")
+        return 0
     if args.comando == "publicar":
-        erros = validar_conjunto(regras, hoje) + validar_normas(normas)
+        erros = validar_conjunto(regras, hoje) + validar_normas(normas) + verificar_arvore(normas, regras)
         if erros:
             print("\n".join(erros), file=sys.stderr)
             return 1
@@ -800,7 +1122,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(regras)} regras e {len(normas)} normas publicadas em {args.saida}")
         return 0
 
-    erros = validar_conjunto(regras, hoje) + validar_normas(normas)
+    erros = validar_conjunto(regras, hoje) + validar_normas(normas) + verificar_arvore(normas, regras)
     mudancas = None
     if args.base:
         e, mudancas = mudancas_desde(args.base)
