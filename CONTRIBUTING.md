@@ -133,6 +133,26 @@ Antes de cada artigo extraído vai uma âncora, como `<a id="art-47"></a>`, numa
 
 Depois de mexer em qualquer cabeçalho, rode `python scripts/regras.py arvore` para regerar `normas/ARVORE.md`. A verificação acusa erro se a árvore ficar desatualizada.
 
+## Como extrair uma norma do Planalto
+
+A LDB ([texto](normas/leis/LEI-9394-1996.md) e [histórico](normas/leis/LEI-9394-1996-historico.md)) é o modelo. Para uma norma da árvore que ainda está `planejada`:
+
+1. Baixe a página compilada do Planalto para uma pasta fora do repositório, usando o endereço sem "www", que é o que responde: `curl -sL -o lei.htm https://planalto.gov.br/ccivil_03/...`. Não versione o HTML.
+2. Gere o texto vigente com `python scripts/planalto.py texto lei.htm > corpo.md`. Para um trecho, use `--de "Art. 317" --ate "Art. 325"`. A ferramenta tira o texto riscado, monta títulos e sumário, põe a âncora antes de cada artigo e mantém as anotações do Planalto, como "(Redação dada pela Lei nº ..., de ...)".
+3. Resolva cada aviso que a ferramenta mostrar, abrindo a página no navegador: artigo revogado por inteiro, dispositivo repetido. Corrija à mão o que estiver errado e conte no pull request o que corrigiu.
+4. Para norma com texto completo, gere o histórico com `python scripts/planalto.py historico lei.htm > historico.md`. Se a Câmara tiver a publicação original (em camara.leg.br, "publicação original"), salve o texto dela com um parágrafo por linha e passe `--original original.txt --ano-original AAAA`: assim a primeira versão de cada dispositivo leva a marca "AAAA, texto original". Sem o original, ela aparece como "texto anterior, sem data no Planalto", e é melhor assim do que supor.
+5. Troque o arquivo planejado pelo texto, mantendo o cabeçalho. Mude `extracao` para `completa` ou `trecho`, preencha `conferido_em` com a data em que abriu a página e `historico` com o caminho do arquivo de histórico. Confira `fundamento` no preâmbulo ou no primeiro artigo.
+6. Escreva, acima do texto, as mesmas partes da LDB:
+   - uma abertura que diz o degrau, de onde a norma vem (com link para a norma de cima) e a fonte, com a data da conferência e a alteração mais recente que aparece no Planalto;
+   - "O que importa para o ensino superior privado", uma tabela com o artigo (link para a âncora), o que ele diz em linguagem simples e a regra da base que o desdobra, quando existe;
+   - "Mudanças que mais afetam o ensino superior privado", quando houver histórico;
+   - "Como ler o texto abaixo", com o que ficou de fora, num trecho, e por quê.
+7. No arquivo de histórico, escreva antes da saída da ferramenta uma abertura, "De onde vem este histórico" com os limites e "Como ler" com a tabela de marcas, como no histórico da LDB.
+8. Normas que o texto revela e que importam para o escopo, como o decreto que regulamenta a lei, entram na árvore como `planejada`, com `fundamento` apontando para a norma extraída. Antes de criar, confira na árvore se ela já existe.
+9. Rode `python scripts/regras.py arvore` e a verificação. Abra um pull request por norma, com o que conferiu e, à parte, o que não conseguiu conferir.
+
+O texto de lei é de domínio público e entra inteiro. O que é escrito pela base, como o guia e as descrições, segue o estilo das regras: frases diretas, sem opinião sobre política educacional.
+
 ## No seu computador
 
 ```
