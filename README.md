@@ -6,6 +6,8 @@ Cada regra é um arquivo em markdown com fonte, vigência, escopo e histórico p
 
 Serve para quem constrói produto para instituições de ensino, para quem opera coordenação de curso, planejamento acadêmico ou recrutamento docente, e para agentes de IA que precisam responder com base na norma, não na memória.
 
+Para entender de onde vêm as regras, comece por [normas/](normas/README.md): ela mostra a escada que vai da Constituição aos documentos do INEP e traz o texto da Constituição sobre educação e a LDB completa, com o histórico de cada artigo desde 1996.
+
 Não é parecer jurídico e não substitui a leitura da norma. Também não traz opinião sobre política educacional nem dados de nenhuma instituição específica.
 
 ## Escopo
@@ -20,6 +22,7 @@ Fora do escopo por enquanto: instituições públicas, sistemas estaduais de ens
 
 | quero | onde |
 | --- | --- |
+| entender de onde vêm as regras | [normas/](normas/README.md), começando pela escada de normas |
 | ler sobre um assunto | [temas/](temas/), na ordem numérica |
 | achar uma regra | [regras/](regras/), uma pasta por tema |
 | consumir por sistema ou agente | [regras.json](https://oisergiofelix.github.io/regras-ensino-superior/regras.json) |

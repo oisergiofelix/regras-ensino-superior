@@ -4,7 +4,9 @@ Todas as fontes citadas nas regras e nos temas. Normas e documentos oficiais pri
 
 ## Normas
 
-- [Lei 9.394/1996, LDB](https://www.planalto.gov.br/ccivil_03/leis/l9394.htm)
+- [Constituição Federal de 1988](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)
+- [Lei 9.394/1996, LDB, texto compilado](https://www.planalto.gov.br/ccivil_03/leis/l9394.htm)
+- [Lei 9.394/1996, LDB, publicação original](https://www2.camara.leg.br/legin/fed/lei/1996/lei-9394-20-dezembro-1996-362578-publicacaooriginal-1-pl.html)
 - [Decreto 9.235/2017, regulação, supervisão e avaliação](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm)
 - [Decreto 12.456/2025, educação a distância](https://legis.senado.leg.br/norma/40844510/publicacao/40845168)
 - [Portaria MEC 1.383/2017, instrumento de autorização](https://abmes.org.br/public/arquivos/legislacoes/Port-MEC-1383-2017-10-31.pdf)
