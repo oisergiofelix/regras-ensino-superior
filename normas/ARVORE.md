@@ -22,7 +22,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) (instrumento; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
         - [Nota técnica do INEP sobre o cálculo do CPC (2019)](instrumentos/NT-INEP-CPC-2019.md) (nota técnica; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-003
       - [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) (lei; planejada). Vem de: LDB, art. 82
-      - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; texto completo). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-REG-001, RA-REG-003
+      - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; texto completo). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-DOC-001, RA-REG-001, RA-REG-002, RA-REG-003
       - [Decreto 12.456/2025, educação a distância na graduação](decretos/DEC-12456-2025.md) (decreto; planejada). Vem de: LDB, art. 80; Lei do Sinaes; PNE 2014. Regras: RA-EAD-001, RA-EAD-002, RA-EAD-003, RA-EAD-004
         - [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](portarias/PORT-MEC-378-2025.md) (portaria; planejada; a conferir). Vem de: Decreto da EAD
         - [Portaria MEC 381/2025, transição para o marco da educação a distância](portarias/PORT-MEC-381-2025.md) (portaria; planejada; a conferir). Vem de: Decreto da EAD

@@ -2,6 +2,8 @@
 
 Comparação entre a [publicação original](https://www2.camara.leg.br/legin/fed/decret/2017/decreto-9235-15-dezembro-2017-785940-publicacaooriginal-154513-pe.html) e o [texto atualizado](https://www2.camara.leg.br/legin/fed/decret/2017/decreto-9235-15-dezembro-2017-785940-normaatualizada-pe.html) da Câmara dos Deputados.
 
+A [ficha da Câmara](https://www2.camara.leg.br/legin/fed/decret/2017/decreto-9235-15-dezembro-2017-785940-norma-pe.html) registra dois atos modificadores. O [Decreto 11.887/2024, art. 3º](https://planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d11887.htm) acrescentou o § 7º ao art. 31. O [Decreto 12.456/2025, arts. 40 e 44](https://planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12456.htm) alterou outros 16 artigos, inclusive com revogações no art. 22, I, c, no art. 40, § 2º, e no art. 97. Não há sobreposição entre os dois conjuntos.
+
 ### Art. 1
 
 **2017, texto original**
@@ -488,7 +490,7 @@ Parágrafo único. As escolas de governo dos sistemas de ensino estaduais e dist
 
 § 6º A Secretaria de Regulação e Supervisão da Educação Superior do Ministério da Educação poderá instituir processo simplificado para credenciamento de campus fora de sede de IFES e para extensão das atribuições de autonomia, processos de autorização de cursos e aumento de vagas em cursos a serem ofertados fora de sede, ouvida a Secretaria de Educação Superior do Ministério da Educação.
 
-§ 7º Os requisitos de organização acadêmica e de abrangência geográfica de que trata o caput serão dispensados nos casos de IES vinculadas ao sistema federal de ensino mantidas pelas Forças Armadas. (Parágrafo acrescido pelo Decreto nº 11.887, de 19/1/2024)
+§ 7º Os requisitos de organização acadêmica e de abrangência geográfica de que trata o caput serão dispensados nos casos de IES vinculadas ao sistema federal de ensino mantidas pelas Forças Armadas. (Parágrafo acrescido pelo Decreto nº 11.887, de 18/1/2024)
 
 ### Art. 40
 
