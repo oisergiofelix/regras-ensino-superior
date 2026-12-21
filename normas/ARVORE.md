@@ -16,11 +16,11 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Resolução CNE/CES 7/2018, diretrizes da extensão na educação superior](resolucoes/RES-CNE-CES-7-2018.md) (resolução; planejada; a conferir). Vem de: Lei do CNE. Regras: RA-REG-004
     - [Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional](leis/LEI-9394-1996.md) (lei; texto completo). Vem de: Constituição, art. 22, art. 205. Regras: RA-REG-002
       - [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) (lei; planejada). Vem de: LDB, art. 9º
-        - [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) (lei; planejada). Vem de: Lei do Sinaes
         - [Resolução CONAES 1/2010, Núcleo Docente Estruturante](resolucoes/RES-CONAES-1-2010.md) (resolução; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-004
         - [Portaria MEC 1.383/2017, indicadores do instrumento de avaliação de cursos](portarias/PORT-MEC-1383-2017.md) (portaria; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001
         - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) (instrumento; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
         - [Nota técnica do INEP sobre o cálculo do CPC (2019)](instrumentos/NT-INEP-CPC-2019.md) (nota técnica; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-003
+      - [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) (lei; planejada). Vem de: LDB, art. 9º, art. 46
       - [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) (lei; planejada). Vem de: LDB, art. 82
       - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; planejada). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-REG-001, RA-REG-003
       - [Decreto 12.456/2025, educação a distância na graduação](decretos/DEC-12456-2025.md) (decreto; planejada). Vem de: LDB, art. 80; Lei do Sinaes; PNE 2014. Regras: RA-EAD-001, RA-EAD-002, RA-EAD-003, RA-EAD-004
@@ -50,7 +50,7 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | --- | --- | --- | --- | --- |
 | 2 | [Lei 9.131/1995, Conselho Nacional de Educação](leis/LEI-9131-1995.md) | lei | Educação | Constituição, art. 22 |
 | 2 | [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) | lei | Educação | LDB, art. 9º |
-| 2 | [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) | lei | Educação | Lei do Sinaes |
+| 2 | [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) | lei | Educação | LDB, art. 9º, art. 46 |
 | 2 | [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) | lei | Educação | Constituição, art. 214 |
 | 2 | [Lei 15.388/2026, Plano Nacional de Educação 2026-2036](leis/LEI-15388-2026.md) | lei | Educação | Constituição, art. 214 |
 | 2 | [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) | decreto-lei | Trabalho do professor | Constituição, art. 7º |
