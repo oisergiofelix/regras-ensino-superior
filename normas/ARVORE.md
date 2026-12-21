@@ -19,7 +19,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) (lei; planejada). Vem de: Lei do Sinaes
         - [Resolução CONAES 1/2010, Núcleo Docente Estruturante](resolucoes/RES-CONAES-1-2010.md) (resolução; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-004
         - [Portaria MEC 1.383/2017, indicadores do instrumento de avaliação de cursos](portarias/PORT-MEC-1383-2017.md) (portaria; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001
-        - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) (instrumento; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
+        - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) (instrumento; planejada; a conferir). Vem de: Lei do Sinaes
         - [Nota técnica do INEP sobre o cálculo do CPC (2019)](instrumentos/NT-INEP-CPC-2019.md) (nota técnica; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-003
       - [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) (lei; planejada). Vem de: LDB, art. 82
       - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; planejada). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-REG-001, RA-REG-003

@@ -5,8 +5,8 @@ apelido: Instrumento de cursos 2017
 tipo: instrumento
 emissor: INEP
 ramo: educacao
-data: '2017-10-31'
-publicado_em: '2017-10-31'
+data: null
+publicado_em: null
 territorio:
   uf: [todas]
 fundamento:
@@ -18,7 +18,8 @@ substituida_por: null
 extracao: planejada
 url_oficial: null
 outras_urls:
-  - https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf
+  - https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/avaliacao-in-loco/instrumentos-de-avaliacao/2017
+  - https://download.inep.gov.br/educacao_superior/avaliacao_cursos_graduacao/instrumentos/2017/curso_reconhecimento.pdf
 conferido_em: null
 historico: null
 ---
@@ -29,9 +30,9 @@ Instrumento de avaliação externa in loco usado no reconhecimento e na renovaç
 
 ## Escopo do trecho
 
-Este registro sintetiza a estrutura, dimensões e pesos do instrumento de reconhecimento e renovação. O instrumento se organiza em três dimensões: organização didático-pedagógica, corpo docente e tutorial, e infraestrutura. As dimensões têm pesos diferenciados: 40%, 30% e 30%, respectivamente. A avaliação usa indicadores próprios por dimensão e conceitos em escala de 1 a 5.
+Este registro sintetiza a estrutura, dimensões e pesos do instrumento de reconhecimento e renovação. O instrumento se organiza em três dimensões: organização didático-pedagógica, corpo docente e tutorial, e infraestrutura. As dimensões têm pesos de 30% para organização didático-pedagógica, 40% para corpo docente e tutorial e 30% para infraestrutura. A avaliação usa indicadores próprios por dimensão e conceitos em escala de 1 a 5.
 
-No corpo docente, os indicadores agrupam atuação e regime do NDE, coordenação do curso, experiência e atuação docente, experiência no exercício da docência superior e produção acadêmica, cultural, artística ou tecnológica. Os pesos e critérios devem ser lidos no PDF oficial, pois variam por indicador e não criam por si sós obrigação legal geral fora do processo de avaliação.
+No corpo docente, os indicadores agrupam atuação e regime do NDE, coordenação do curso, experiência e atuação docente, experiência no exercício da docência superior e produção acadêmica, cultural, artística ou tecnológica. Os critérios dos indicadores devem ser consultados no PDF oficial; este registro não os converte em obrigações gerais fora do processo de avaliação.
 
 ## Como ler
 
