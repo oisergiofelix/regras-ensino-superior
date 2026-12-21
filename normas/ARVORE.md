@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 26 normas: 2 já com texto no projeto e 24 planejadas. 8 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 26 normas: 3 já com texto no projeto e 23 planejadas. 8 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -22,14 +22,14 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) (instrumento; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
         - [Nota técnica do INEP sobre o cálculo do CPC (2019)](instrumentos/NT-INEP-CPC-2019.md) (nota técnica; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-003
       - [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) (lei; planejada). Vem de: LDB, art. 82
-      - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; planejada). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-REG-001, RA-REG-003
+      - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; planejada). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-DOC-002, RA-REG-001, RA-REG-003
       - [Decreto 12.456/2025, educação a distância na graduação](decretos/DEC-12456-2025.md) (decreto; planejada). Vem de: LDB, art. 80; Lei do Sinaes; PNE 2014. Regras: RA-EAD-001, RA-EAD-002, RA-EAD-003, RA-EAD-004
         - [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](portarias/PORT-MEC-378-2025.md) (portaria; planejada; a conferir). Vem de: Decreto da EAD
         - [Portaria MEC 381/2025, transição para o marco da educação a distância](portarias/PORT-MEC-381-2025.md) (portaria; planejada; a conferir). Vem de: Decreto da EAD
     - [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) (lei; planejada; histórica, substituída por PNE 2026). Vem de: Constituição, art. 214
     - [Lei 15.388/2026, Plano Nacional de Educação 2026-2036](leis/LEI-15388-2026.md) (lei; planejada). Vem de: Constituição, art. 214
   - **Trabalho do professor**
-    - [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) (decreto-lei; planejada). Vem de: Constituição, art. 7º
+    - [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) (decreto-lei; trecho). Vem de: Constituição, art. 7º. Regras: RA-DOC-002, RA-TRB-001, RA-TRB-002, RA-TRB-003, RA-TRB-004, RA-TRB-005, RA-TRB-006, RA-TRB-007
     - [Convenção coletiva SinproSP, Fepesp e Semesp 2024](convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md) (convenção coletiva; planejada; histórica; a conferir). Vem de: Constituição, art. 7º; CLT, art. 611. Regras: RA-TRB-001, RA-TRB-002, RA-TRB-003, RA-TRB-004, RA-TRB-005, RA-TRB-006, RA-TRB-007
   - **Acesso e financiamento do aluno**
     - [Lei 10.260/2001, Fundo de Financiamento Estudantil](leis/LEI-10260-2001.md) (lei; planejada). Vem de: Constituição
@@ -53,7 +53,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) | lei | Educação | Lei do Sinaes |
 | 2 | [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) | lei | Educação | Constituição, art. 214 |
 | 2 | [Lei 15.388/2026, Plano Nacional de Educação 2026-2036](leis/LEI-15388-2026.md) | lei | Educação | Constituição, art. 214 |
-| 2 | [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) | decreto-lei | Trabalho do professor | Constituição, art. 7º |
 | 2 | [Lei 10.260/2001, Fundo de Financiamento Estudantil](leis/LEI-10260-2001.md) | lei | Acesso e financiamento do aluno | Constituição |
 | 2 | [Lei 11.096/2005, Programa Universidade para Todos](leis/LEI-11096-2005.md) | lei | Acesso e financiamento do aluno | Constituição |
 | 2 | [Lei Complementar 187/2021, certificação das entidades beneficentes](leis/LCP-187-2021.md) | lei complementar | Acesso e financiamento do aluno | Constituição, art. 146, art. 195 |

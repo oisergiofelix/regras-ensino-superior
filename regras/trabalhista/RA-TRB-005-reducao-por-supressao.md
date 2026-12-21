@@ -7,6 +7,9 @@ enunciado: >-
   por escrito com pelo menos 30 dias de antecedência do início do semestre. O professor
   tem cinco dias para se opor e prioridade nas vagas que surgirem.
 fontes:
+  - titulo: CLT, arts. 611, 613 e 614
+    url: https://planalto.gov.br/ccivil_03/decreto-lei/del5452.htm
+    tipo: norma
   - titulo: Convenção Coletiva SinproSP, Fepesp e Semesp 2024, cláusula 35
     url: https://sinprosp.org.br/pdf/137
     tipo: norma
@@ -25,6 +28,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Distingue a base legal da negociação coletiva da condição prevista na convenção de 2024.
+  - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
 ---
@@ -36,3 +42,7 @@ Na supressão de disciplina, turma ou curso, a instituição comunica a reduçã
 ## Na prática
 
 A oferta do semestre precisa estar fechada mais de um mês antes do início das aulas para que a redução seja possível sem custo. A preferência do professor afetado é um critério de atribuição a respeitar.
+
+## Base legal
+
+O art. 611 da CLT delimita a aplicação da convenção às categorias representadas. O art. 613, II e III, exige a indicação do prazo e das categorias abrangidas. O art. 614, § 3º, veda a ultratividade. A condição descrita nesta regra histórica vem da cláusula da convenção paulista de 2024 citada acima.
