@@ -30,7 +30,7 @@ from pathlib import Path, PurePosixPath
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from regras import (  # noqa: E402
-    RAMOS, REPOSITORIO, TIPOS_NORMA, _origem, arvore_md, base_legal, carregar_normas, carregar_todas, filhos_por_norma,
+    RAMOS, REPOSITORIO, SITE, TIPOS_NORMA, _origem, arvore_md, base_legal, carregar_normas, carregar_todas, filhos_por_norma,
 )
 
 REPO = REPOSITORIO.removeprefix("https://github.com/")
@@ -207,7 +207,25 @@ def dados_roadmap(normas: list, regras: list, situacao: dict, agora: datetime) -
                           "normas": [no(f, {r.id}) for f in filhos.get(r.id, []) if f.cab.get("ramo") == chave]}
                          for chave, nome in RAMOS.items()]
         raizes.append(item)
-    return {"atualizado_em": agora.isoformat(timespec="minutes"), "repositorio": REPOSITORIO, "total_regras": len(regras),
+    ligacoes = base_legal(regras, normas)
+
+    def base(rid: str) -> list:
+        itens = []
+        for nid, anc in ligacoes.get(rid, []):
+            n = por_id[nid]
+            rotulo = next((a["rotulo"] for a in n.artigos if a["ancora"] == anc), None) if anc else None
+            url = f"{SITE}/normas/{nid}/{anc}.md" if anc else f"{REPOSITORIO}/blob/main/{n.caminho}"
+            itens.append({"norma": n.apelido, "artigo": rotulo, "url": url})
+        return itens
+
+    lista_regras = [{
+        "id": r.id, "titulo": r.cab["titulo"], "enunciado": r.cab["enunciado"], "status": r.cab["status"],
+        "confianca": r.cab["confianca"], "vigente_desde": str(r.cab["vigente_desde"] or "") or None,
+        "conferido_em": str(r.cab["conferido_em"]), "fontes": r.cab["fontes"], "base_legal": base(r.id),
+        "url": f"{SITE}/{r.caminho}",
+    } for r in sorted(regras, key=lambda r: r.id)]
+    return {"atualizado_em": agora.isoformat(timespec="minutes"), "repositorio": REPOSITORIO, "site": SITE,
+            "total_regras": len(regras), "regras": lista_regras,
             "agentes": {a: {"nome": nome, "logo": logo} for a, (nome, logo) in AGENTES.items()},
             "raizes": raizes}
 
