@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 26 normas: 2 já com texto no projeto e 24 planejadas. 8 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 26 normas: 3 já com texto no projeto e 23 planejadas. 8 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -40,7 +40,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
     - [Lei 9.870/1999, valor das anuidades escolares](leis/LEI-9870-1999.md) (lei; planejada). Vem de: Constituição
   - **Leis gerais que também valem para a instituição**
     - [Lei 13.146/2015, Estatuto da Pessoa com Deficiência](leis/LEI-13146-2015.md) (lei; planejada). Vem de: Constituição
-    - [Lei 13.709/2018, Lei Geral de Proteção de Dados Pessoais](leis/LEI-13709-2018.md) (lei; planejada). Vem de: Constituição
+    - [Lei 13.709/2018, Lei Geral de Proteção de Dados Pessoais](leis/LEI-13709-2018.md) (lei; trecho). Vem de: Constituição
 
 ## O que falta extrair
 
@@ -61,7 +61,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Lei 9.870/1999, valor das anuidades escolares](leis/LEI-9870-1999.md) | lei | Relação com o aluno como consumidor | Constituição |
 | 2 | [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) | lei | Leis gerais que também valem para a instituição | LDB, art. 82 |
 | 2 | [Lei 13.146/2015, Estatuto da Pessoa com Deficiência](leis/LEI-13146-2015.md) | lei | Leis gerais que também valem para a instituição | Constituição |
-| 2 | [Lei 13.709/2018, Lei Geral de Proteção de Dados Pessoais](leis/LEI-13709-2018.md) | lei | Leis gerais que também valem para a instituição | Constituição |
 | 3 | [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) | decreto | Educação | LDB, art. 9º, art. 46; Lei do Sinaes |
 | 3 | [Decreto 12.456/2025, educação a distância na graduação](decretos/DEC-12456-2025.md) | decreto | Educação | LDB, art. 80; Lei do Sinaes; PNE 2014 |
 | 4 | [Resolução CONAES 1/2010, Núcleo Docente Estruturante](resolucoes/RES-CONAES-1-2010.md) | resolução | Educação | Lei do Sinaes |
