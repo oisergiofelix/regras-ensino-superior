@@ -12,7 +12,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
 
 - [Constituição Federal de 1988](constituicao/CF-1988.md) (Constituição; trecho)
   - **Educação**
-    - [Lei 9.131/1995, Conselho Nacional de Educação](leis/LEI-9131-1995.md) (lei; texto completo). Vem de: Constituição, art. 22
+    - [Lei 9.131/1995, Conselho Nacional de Educação](leis/LEI-9131-1995.md) (lei; texto completo). Vem de: Constituição, art. 22. Regras: RA-REG-004
       - [Resolução CNE/CES 7/2018, diretrizes da extensão na educação superior](resolucoes/RES-CNE-CES-7-2018.md) (resolução; planejada; a conferir). Vem de: Lei do CNE. Regras: RA-REG-004
     - [Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional](leis/LEI-9394-1996.md) (lei; texto completo). Vem de: Constituição, art. 22, art. 205. Regras: RA-REG-002
       - [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) (lei; planejada). Vem de: LDB, art. 9º
