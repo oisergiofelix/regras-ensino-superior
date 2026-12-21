@@ -1,0 +1,31 @@
+name: Sugerir uma regra nova
+description: Uma regra de gestão acadêmica do ensino superior privado que ainda não está na base.
+title: "[nova regra] "
+labels: [nova-regra]
+body:
+  - type: textarea
+    id: enunciado
+    attributes:
+      label: O que a regra determina
+      description: Em até três frases, sem opinião.
+    validations:
+      required: true
+  - type: dropdown
+    id: tema
+    attributes:
+      label: Tema
+      options: [regulacao, avaliacao, docente, trabalhista, ead]
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Link da norma ou documento oficial. Fonte secundária também serve, com confiança menor.
+    validations:
+      required: true
+  - type: textarea
+    id: escopo
+    attributes:
+      label: Onde vale
+      description: Tipo de instituição, estado e modalidade, se a regra não vale para todos.

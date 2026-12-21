@@ -22,8 +22,14 @@ escopo:
   nivel: [graduacao]
 status: vigente
 confianca: media
-conferido_em: '2026-12-21'
 relacionadas: [RA-AVA-001, RA-DOC-001, RA-DOC-002]
+criado_em: '2026-12-21'
+atualizado_em: '2026-12-21'
+conferido_em: '2026-12-21'
+historico:
+  - data: '2026-12-21'
+    tipo: criacao
+    descricao: Regra criada na V1 a partir das fontes listadas.
 ---
 
 ## O que diz

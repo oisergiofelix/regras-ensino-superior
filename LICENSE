@@ -1,6 +1,6 @@
 Regras Abertas do Ensino Superior
 
-Conteúdo (todos os arquivos fora de scripts/)
+Conteúdo (todos os arquivos fora de scripts/ e tests/)
 ---------------------------------------------
 Licenciado sob Creative Commons Atribuição 4.0 Internacional (CC BY 4.0).
 Resumo: https://creativecommons.org/licenses/by/4.0/deed.pt-br
@@ -11,8 +11,8 @@ Atribuição sugerida: "Regras Abertas do Ensino Superior, https://github.com/oi
 Textos de lei e atos oficiais citados são de domínio público no Brasil (Lei 9.610/1998, art. 8º, IV).
 Material de terceiros aparece resumido, com link para a fonte original, e continua sob os direitos do respectivo autor.
 
-Scripts (pasta scripts/)
-------------------------
+Código (pastas scripts/ e tests/)
+-----------------------------------
 MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

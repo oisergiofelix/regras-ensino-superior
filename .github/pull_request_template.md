@@ -1,19 +1,20 @@
 ## O que muda
 
-<!-- Uma linha por regra criada, alterada ou marcada como histórica, com o id. -->
+<!-- Uma linha por regra, com o id. Ex.: RA-TRB-002, percentual da hora-atividade atualizado pela CCT 2026. -->
 
-## Por quê
+## Fonte
 
-<!-- A norma ou fonte que motivou a mudança, com link. -->
+<!-- Link da norma ou documento que sustenta a mudança. -->
 
-## O que não foi possível conferir
+## O que não deu para conferir
 
-<!-- Fontes fora do ar, normas sem texto disponível, dúvidas de interpretação. -->
+<!-- Página fora do ar, norma sem texto disponível, dúvida de interpretação. Se não houver, apague esta seção. -->
 
-## Checagem
+---
 
-- [ ] Toda regra nova ou alterada tem fonte com link
-- [ ] Regra que deixou de valer foi marcada como histórica, sem ser apagada
-- [ ] `conferido_em` só foi atualizado onde a fonte foi aberta
-- [ ] Nenhum dado de instituição específica ou dado pessoal
-- [ ] `python scripts/validar.py` e `python scripts/gerar_indice.py` rodados
+- [ ] Abri a fonte de cada regra que alterei ou conferi
+- [ ] Adicionei uma linha nova no topo do `historico` de cada regra que mexi, e ajustei as datas
+- [ ] Não apaguei regras: as que deixaram de valer viraram `historica`
+- [ ] Não incluí dado de instituição específica nem dado pessoal
+
+A verificação automática lista o que mudou em cada regra. O pull request só entra depois dela passar e da aprovação do mantenedor.

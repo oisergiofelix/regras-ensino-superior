@@ -21,8 +21,14 @@ escopo:
   nivel: [graduacao]
 status: a_confirmar
 confianca: media
-conferido_em: '2026-12-21'
 relacionadas: [RA-EAD-001]
+criado_em: '2026-12-21'
+atualizado_em: '2026-12-21'
+conferido_em: '2026-12-21'
+historico:
+  - data: '2026-12-21'
+    tipo: criacao
+    descricao: Regra criada na V1 a partir das fontes listadas.
 ---
 
 ## O que diz

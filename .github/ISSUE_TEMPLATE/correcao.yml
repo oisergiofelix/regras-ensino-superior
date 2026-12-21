@@ -1,0 +1,37 @@
+name: Corrigir ou atualizar uma regra
+description: A regra está errada, desatualizada ou a fonte mudou.
+title: "[correção] RA-"
+labels: [correcao]
+body:
+  - type: input
+    id: regra
+    attributes:
+      label: Regra
+      description: O id da regra, por exemplo RA-TRB-002.
+    validations:
+      required: true
+  - type: dropdown
+    id: motivo
+    attributes:
+      label: O que aconteceu
+      options:
+        - A norma mudou ou foi revogada
+        - A regra tem um erro
+        - O link da fonte não funciona mais
+        - A regra precisa de mais detalhe
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: O que está errado e como deveria ficar.
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Link da norma ou documento que sustenta a correção.
+    validations:
+      required: true

@@ -4,10 +4,10 @@ Este arquivo orienta agentes de IA que consultam a base ou fazem a revisão peri
 
 ## Consulta
 
-- Leia `regras.json` para encontrar regras por tema, escopo ou status. Abra o arquivo da regra para o texto completo.
+- O índice com todas as regras está em https://oisergiofelix.github.io/regras-ensino-superior/regras.json e o histórico de mudanças em https://oisergiofelix.github.io/regras-ensino-superior/historico.json. Abra o arquivo da regra (campo `arquivo`) para o texto completo.
 - Responda citando o `id` da regra e a fonte original. Se a regra tem `confianca: media` ou `baixa`, diga isso na resposta.
-- Confira `status` e `vigente_ate` antes de afirmar que algo vale hoje. Uma regra `historica` descreve o passado.
-- Se a pergunta cai fora do escopo da V1 (instituições públicas, sistemas estaduais, stricto sensu), diga que a base não cobre o assunto.
+- Confira `status`, `vigente_ate` e `conferido_em` antes de afirmar que algo vale hoje. Uma regra `historica` descreve o passado.
+- Se a pergunta cai fora do escopo (instituições públicas, sistemas estaduais, stricto sensu), diga que a base não cobre o assunto.
 - Não preencha lacunas com memória. Se a base não tem a resposta, diga que não tem.
 
 ## Validação de produto ou de funcionalidade
@@ -21,15 +21,14 @@ Quando o pedido for checar uma especificação contra a base:
 
 ## Revisão periódica
 
-A revisão roda uma vez por semana e termina sempre em pull request. Nunca grave direto no branch principal.
+A revisão roda uma vez por semana e termina sempre em pull request num branch próprio. Nunca grave direto no `main`.
 
-1. Para cada regra com `status: vigente` ou `em_revisao`, abra as URLs em `fontes` e confira se o texto ainda sustenta o `enunciado`.
+1. Para cada regra com `status` `vigente`, `em_revisao` ou `a_confirmar`, abra as URLs em `fontes` e confira se o texto ainda sustenta o `enunciado`.
 2. Procure normas novas do MEC, INEP, CNE e CONAES que afetem os temas da base, e atualizações das fontes secundárias citadas.
-3. Para cada mudança, siga a regra de [CONTRIBUTING.md](CONTRIBUTING.md): regra alterada vira `historica` e ganha sucessora com novo id.
-4. Atualize `conferido_em` apenas nas regras que foram de fato conferidas.
-5. Rode `python scripts/validar.py` e `python scripts/gerar_indice.py`.
-6. Abra o pull request com um resumo em português: o que mudou, por quê e com qual fonte. Liste à parte o que não conseguiu conferir (página fora do ar, norma sem texto disponível).
-7. Mudanças em pesos de avaliação, regras trabalhistas e prazos legais nunca sobem com `confianca: alta` sem o texto da norma aberto e citado.
+3. Registre cada regra conferida com uma linha `conferencia` no histórico. Mudanças de sentido entram como `alteracao`. Siga [CONTRIBUTING.md](CONTRIBUTING.md).
+4. Rode `python scripts/regras.py verificar --base origin/main` e só abra o pull request sem erros.
+5. Descreva no pull request, em português, o que mudou, por quê e com qual fonte. Liste à parte o que não conseguiu conferir.
+6. Mudanças em pesos de avaliação, regras trabalhistas e prazos legais só sobem com `confianca: alta` se o texto da norma foi aberto e citado.
 
 ## O que nunca entra
 
