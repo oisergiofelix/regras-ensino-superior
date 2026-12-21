@@ -6,12 +6,15 @@
         relação a REF (por exemplo origin/main) e descreve as mudanças.
 
     python scripts/regras.py publicar --saida PASTA
-        Gera regras.json e historico.json em PASTA.
+        Gera o site em PASTA: regras.json, normas.json, historico.json,
+        llms.txt, llms-full.txt, index.html, uma página por artigo de norma
+        e a cópia dos textos em markdown.
 """
 
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import subprocess
@@ -382,6 +385,148 @@ def _celula(texto: str) -> str:
     return texto.replace("|", "\\|").replace("\n", " ")
 
 
+# ---------------------------------------------------------------- normas
+
+SITE = "https://oisergiofelix.github.io/regras-ensino-superior"
+REPOSITORIO = "https://github.com/oisergiofelix/regras-ensino-superior"
+GITHUB_ARQUIVO = f"{REPOSITORIO}/blob/main"
+VERSAO_FORMATO = 2
+
+CAMPOS_NORMA = ("id", "titulo", "tipo", "degrau", "abrangencia", "url_oficial", "conferido_em", "historico")
+ANCORA = re.compile(r'^<a id="(art-\d+(?:-[a-z])?)"></a>$')
+ROTULO_ARTIGO = re.compile(r"^\*\*(Art\. [^*]+?)\.?\*\*")
+TITULOS_FORA_DA_LEI = {"Texto", "Sumário"}
+
+
+@dataclass(frozen=True)
+class Norma:
+    caminho: str
+    cab: dict
+    artigos: list  # dicts com ancora, rotulo, localizacao, texto
+    historico: dict  # ancora -> markdown do histórico do artigo
+
+    @property
+    def id(self) -> str:
+        return str(self.cab.get("id", ""))
+
+
+def ancora_do_rotulo(rotulo: str) -> str | None:
+    m = re.match(r"^Art\.\s*(\d+)\s*[º°]?\s*(-[A-Z])?", rotulo)
+    return f"art-{m.group(1)}{(m.group(2) or '').lower()}" if m else None
+
+
+def artigos_do_texto(corpo: str) -> list[dict]:
+    """Divide o corpo de uma norma em artigos, pelas âncoras <a id="art-N"></a>."""
+    artigos, atual, titulos = [], None, {}
+    for linha in corpo.split("\n"):
+        m = ANCORA.match(linha.strip())
+        cab = re.match(r"^(#{2,4}) (.+)$", linha)
+        if m or cab or (linha.startswith("*") and not linha.startswith("**")):
+            if atual:
+                atual["texto"] = "\n".join(atual.pop("linhas")).strip()
+                artigos.append(atual)
+                atual = None
+        if cab:
+            nivel = len(cab.group(1))
+            titulos = {n: t for n, t in titulos.items() if n < nivel}
+            if cab.group(2) not in TITULOS_FORA_DA_LEI:
+                titulos[nivel] = cab.group(2)
+        elif m:
+            atual = {"ancora": m.group(1), "localizacao": " > ".join(titulos[n] for n in sorted(titulos)),
+                     "linhas": []}
+        elif atual is not None:
+            atual["linhas"].append(linha)
+            if "rotulo" not in atual:
+                r = ROTULO_ARTIGO.match(linha)
+                if r:
+                    atual["rotulo"] = r.group(1).strip()
+    if atual:
+        atual["texto"] = "\n".join(atual.pop("linhas")).strip()
+        artigos.append(atual)
+    for a in artigos:
+        a.setdefault("rotulo", a["ancora"])
+    return artigos
+
+
+def historico_por_artigo(texto: str) -> dict:
+    """Seções '### Art. N' do arquivo de histórico, por âncora."""
+    partes = re.split(r"^### (Art\. .+)$", texto, flags=re.M)
+    hist = {}
+    for rotulo, conteudo in zip(partes[1::2], partes[2::2]):
+        a = ancora_do_rotulo(rotulo)
+        if a:
+            hist[a] = conteudo.strip()
+    return hist
+
+
+def carregar_normas(raiz: Path = RAIZ) -> list[Norma]:
+    normas = []
+    pasta = raiz / "normas"
+    if not pasta.is_dir():
+        return normas
+    for arquivo in sorted(pasta.glob("*.md")):
+        if arquivo.name == "README.md" or arquivo.stem.endswith("-historico"):
+            continue
+        caminho = arquivo.relative_to(raiz).as_posix()
+        lido = ler_texto(arquivo.read_text(encoding="utf-8"), caminho)
+        hist = {}
+        if lido.cab.get("historico") and (raiz / lido.cab["historico"]).is_file():
+            hist = historico_por_artigo((raiz / lido.cab["historico"]).read_text(encoding="utf-8"))
+        normas.append(Norma(caminho, lido.cab, artigos_do_texto(lido.corpo), hist))
+    return normas
+
+
+def validar_normas(normas: list[Norma], raiz: Path = RAIZ) -> list[str]:
+    erros, ids = [], set()
+    for n in normas:
+        faltando = [c for c in CAMPOS_NORMA if c not in n.cab]
+        if faltando:
+            erros.append(f"{n.caminho}: faltam os campos {', '.join(faltando)}")
+            continue
+        if n.id in ids:
+            erros.append(f"{n.caminho}: id '{n.id}' repetido")
+        ids.add(n.id)
+        if n.cab["historico"] and not (raiz / n.cab["historico"]).is_file():
+            erros.append(f"{n.caminho}: o histórico '{n.cab['historico']}' não existe")
+        ancoras = [a["ancora"] for a in n.artigos]
+        repetidas = sorted({a for a in ancoras if ancoras.count(a) > 1})
+        if repetidas:
+            erros.append(f"{n.caminho}: artigos com âncora repetida: {', '.join(repetidas)}")
+        if not n.artigos:
+            erros.append(f"{n.caminho}: nenhum artigo marcado com <a id=\"art-N\"></a>")
+    return erros
+
+
+def _url_chave(url: str) -> str:
+    url = url.strip().lower().split("#")[0].rstrip("/")
+    return re.sub(r"^https?://(www\.)?", "", url)
+
+
+def artigos_citados(titulo: str) -> list[str]:
+    """Âncoras dos artigos citados no título de uma fonte, como 'Lei X, arts. 4º e 6º'."""
+    ancoras = []
+    for trecho in re.findall(r"\barts?\.\s*([^;()]*)", titulo, flags=re.I):
+        for num, suf in re.findall(r"(\d+)\s*[º°]?\s*(-[A-Z])?", trecho):
+            ancoras.append(f"art-{num}{suf.lower()}")
+    return ancoras
+
+
+def base_legal(regras: list[Regra], normas: list[Norma]) -> dict:
+    """Liga cada regra aos artigos das normas da base que ela cita nas fontes."""
+    por_url = {_url_chave(n.cab["url_oficial"]): n for n in normas}
+    ligacoes = {}
+    for r in regras:
+        for f in r.cab.get("fontes") or []:
+            n = por_url.get(_url_chave(str(f.get("url", ""))))
+            if not n:
+                continue
+            existentes = {a["ancora"] for a in n.artigos}
+            for a in artigos_citados(str(f.get("titulo", ""))):
+                if a in existentes and (n.id, a) not in ligacoes.get(r.id, []):
+                    ligacoes.setdefault(r.id, []).append((n.id, a))
+    return ligacoes
+
+
 # ---------------------------------------------------------------- publicação
 
 def _json_ok(valor):
@@ -390,34 +535,239 @@ def _json_ok(valor):
     raise TypeError(f"valor não serializável: {valor!r}")
 
 
-def publicar(regras: list[Regra], saida: Path) -> None:
+def _grava_json(caminho: Path, dados) -> None:
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    caminho.write_text(json.dumps(dados, ensure_ascii=False, indent=2, default=_json_ok) + "\n", encoding="utf-8")
+
+
+def _copia(raiz: Path, saida: Path, caminho: str) -> None:
+    destino = saida / caminho
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes((raiz / caminho).read_bytes())
+
+
+def _titulo_md(texto: str, padrao: str) -> str:
+    m = re.search(r"^# (.+)$", texto, flags=re.M)
+    return m.group(1).strip() if m else padrao
+
+
+def _secao(texto: str, titulo: str) -> str:
+    m = re.search(rf"^## {re.escape(titulo)}\n(.*?)(?=^## |\Z)", texto, flags=re.M | re.S)
+    return m.group(1).strip() if m else ""
+
+
+def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
+    linhas = [
+        f"# {a['rotulo']}: {n.cab['titulo']}",
+        "",
+        f"Localização na norma: {a['localizacao'] or 'não indicada'}.",
+        f"Texto oficial: {n.cab['url_oficial']}. Conferido em {n.cab['conferido_em']}.",
+        f"Norma completa: {SITE}/{n.caminho}#{a['ancora']}",
+        "",
+        "## Texto vigente",
+        "",
+        a["texto"],
+        "",
+    ]
+    if n.cab.get("historico"):
+        linhas += ["## Histórico", ""]
+        linhas.append(n.historico.get(a["ancora"], "Nenhuma mudança registrada desde a publicação original."))
+        linhas.append("")
+    if regras_ligadas:
+        linhas += ["## Regras da base que citam este artigo", ""]
+        linhas += [f"- [{r.id}]({SITE}/{r.caminho}): {r.cab['titulo']}" for r in regras_ligadas]
+        linhas.append("")
+    return "\n".join(linhas)
+
+
+def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
     saida.mkdir(parents=True, exist_ok=True)
     ordenadas = sorted(regras, key=lambda r: r.id)
-    itens = [{**r.cab, "arquivo": r.caminho} for r in ordenadas]
+    normas = carregar_normas(raiz)
+    ligacoes = base_legal(ordenadas, normas)
+    por_id = {r.id: r for r in ordenadas}
+    norma_por_id = {n.id: n for n in normas}
+
+    def url_artigo(nid: str, ancora: str) -> str:
+        return f"{SITE}/normas/{nid}/{ancora}.md"
+
+    # regras.json e historico.json
+    itens = []
+    for r in ordenadas:
+        itens.append({
+            **r.cab,
+            "arquivo": r.caminho,
+            "url": f"{SITE}/{r.caminho}",
+            "url_github": f"{GITHUB_ARQUIVO}/{r.caminho}",
+            "base_legal": [{"norma": nid, "artigo": next(a["rotulo"] for a in norma_por_id[nid].artigos if a["ancora"] == anc),
+                            "url": url_artigo(nid, anc)} for nid, anc in ligacoes.get(r.id, [])],
+            "corpo": r.corpo,
+        })
     ultima = max((str(r.cab["atualizado_em"]) for r in ordenadas), default=None)
-    indice = {
+    _grava_json(saida / "regras.json", {
         "nome": "Regras Abertas do Ensino Superior",
-        "repositorio": "https://github.com/oisergiofelix/regras-ensino-superior",
+        "versao_formato": VERSAO_FORMATO,
+        "repositorio": REPOSITORIO,
+        "site": SITE,
         "licenca": "CC BY 4.0",
         "atualizado_em": ultima,
         "total": len(itens),
         "regras": itens,
-    }
+    })
     eventos = sorted(
         ({"data": str(l["data"]), "id": r.id, "titulo": r.cab["titulo"], "tipo": l["tipo"],
           "descricao": l["descricao"]} for r in ordenadas for l in r.cab["historico"]),
         key=lambda e: (e["data"], e["id"]), reverse=True,
     )
-    for nome, dados in (("regras.json", indice), ("historico.json", {"total": len(eventos), "eventos": eventos})):
-        (saida / nome).write_text(json.dumps(dados, ensure_ascii=False, indent=2, default=_json_ok) + "\n",
-                                  encoding="utf-8")
-    (saida / "index.html").write_text(
-        "<!doctype html><meta charset=utf-8><title>Regras Abertas do Ensino Superior</title>"
+    _grava_json(saida / "historico.json", {"versao_formato": VERSAO_FORMATO, "total": len(eventos), "eventos": eventos})
+
+    # normas.json e uma página por artigo
+    citado_por = {}
+    for rid, ligs in ligacoes.items():
+        for nid, anc in ligs:
+            citado_por.setdefault((nid, anc), []).append(rid)
+    lista_normas = []
+    for n in sorted(normas, key=lambda n: (n.cab["degrau"], n.id)):
+        artigos = []
+        for a in n.artigos:
+            regras_ligadas = [por_id[i] for i in citado_por.get((n.id, a["ancora"]), [])]
+            pagina = saida / "normas" / n.id / f"{a['ancora']}.md"
+            pagina.parent.mkdir(parents=True, exist_ok=True)
+            pagina.write_text(pagina_do_artigo(n, a, regras_ligadas), encoding="utf-8")
+            artigos.append({
+                "id": f"{n.id}-{a['ancora']}",
+                "artigo": a["rotulo"],
+                "localizacao": a["localizacao"],
+                "texto": a["texto"],
+                "historico": n.historico.get(a["ancora"]) if n.cab.get("historico") else None,
+                "regras": [r.id for r in regras_ligadas],
+                "url": url_artigo(n.id, a["ancora"]),
+            })
+        lista_normas.append({
+            **{c: n.cab[c] for c in CAMPOS_NORMA},
+            "arquivo": n.caminho,
+            "url": f"{SITE}/{n.caminho}",
+            "url_github": f"{GITHUB_ARQUIVO}/{n.caminho}",
+            "url_historico": f"{SITE}/{n.cab['historico']}" if n.cab.get("historico") else None,
+            "total_artigos": len(artigos),
+            "artigos": artigos,
+        })
+    _grava_json(saida / "normas.json", {"versao_formato": VERSAO_FORMATO, "site": SITE, "total": len(lista_normas),
+                                        "normas": lista_normas})
+
+    # Textos em markdown, nos mesmos caminhos do repositório.
+    copiados = [r.caminho for r in ordenadas]
+    for pasta in ("temas", "normas"):
+        if (raiz / pasta).is_dir():
+            copiados += [p.relative_to(raiz).as_posix() for p in sorted((raiz / pasta).glob("*.md"))]
+    copiados += [c for c in ("README.md", "AGENTS.md", "CONTRIBUTING.md", "glossario.md", "fontes.md", "LICENSE") if (raiz / c).is_file()]
+    for c in copiados:
+        _copia(raiz, saida, c)
+
+    temas = [(p.relative_to(raiz).as_posix(), _titulo_md(p.read_text(encoding="utf-8"), p.stem))
+             for p in sorted((raiz / "temas").glob("*.md"))] if (raiz / "temas").is_dir() else []
+    agentes = (raiz / "AGENTS.md").read_text(encoding="utf-8") if (raiz / "AGENTS.md").is_file() else ""
+    (saida / "llms.txt").write_text(llms_txt(ordenadas, normas, temas, agentes), encoding="utf-8")
+    (saida / "llms-full.txt").write_text(llms_full(ordenadas, temas, raiz), encoding="utf-8")
+    (saida / "index.html").write_text(index_html(ordenadas, normas, temas, ultima), encoding="utf-8")
+
+
+def llms_txt(regras: list[Regra], normas: list[Norma], temas: list, agentes: str) -> str:
+    l = [
+        "# Regras Abertas do Ensino Superior",
+        "",
+        "> Base pública e estruturada das regras de gestão acadêmica do ensino superior privado brasileiro "
+        "(graduação, sistema federal de ensino): regulação e avaliação do MEC e do INEP, corpo docente, "
+        "regras trabalhistas do professor e educação a distância. Cada regra traz fonte, vigência, escopo, "
+        "status, confiança e histórico. Conteúdo sob CC BY 4.0.",
+        "",
+        "Comece pela escada de normas, que mostra de onde vem cada regra, da Constituição aos documentos do INEP. "
+        "Para consultar por sistema, use os índices em JSON. Todos os textos estão publicados em markdown "
+        "nos mesmos caminhos do repositório.",
+        "",
+    ]
+    consulta = _secao(agentes, "Consulta")
+    if consulta:
+        l += ["## Como responder com esta base", "", consulta, ""]
+    l += [
+        "## Índices",
+        "",
+        f"- [regras.json]({SITE}/regras.json): todas as regras, com cabeçalho, corpo em markdown, URL e base legal",
+        f"- [normas.json]({SITE}/normas.json): normas da base artigo por artigo, com texto vigente, histórico e regras que citam cada artigo",
+        f"- [historico.json]({SITE}/historico.json): todas as mudanças nas regras, da mais recente para a mais antiga",
+        f"- [llms-full.txt]({SITE}/llms-full.txt): todas as regras, temas e o glossário num arquivo só",
+        "",
+        "## Normas",
+        "",
+        f"- [Escada de normas]({SITE}/normas/README.md): da Constituição aos documentos do INEP, com as regras de cada degrau",
+    ]
+    for n in sorted(normas, key=lambda n: (n.cab["degrau"], n.id)):
+        extra = f"; histórico em {SITE}/{n.cab['historico']}" if n.cab.get("historico") else ""
+        abrangencia = {"completa": "texto completo", "trecho": "trecho"}.get(n.cab["abrangencia"], n.cab["abrangencia"])
+        l.append(f"- [{n.cab['titulo']}]({SITE}/{n.caminho}): {abrangencia}; "
+                 f"um artigo por página em {SITE}/normas/{n.id}/art-N.md{extra}")
+    l += ["", "## Regras", ""]
+    for r in regras:
+        l.append(f"- [{r.id}]({SITE}/{r.caminho}): {r.cab['titulo']} (status {r.cab['status']}, confiança {r.cab['confianca']})")
+    if temas:
+        l += ["", "## Temas", ""]
+        l += [f"- [{t}]({SITE}/{c})" for c, t in temas]
+    l += [
+        "",
+        "## Outros",
+        "",
+        f"- [Instruções para agentes]({SITE}/AGENTS.md)",
+        f"- [Glossário]({SITE}/glossario.md)",
+        f"- [Fontes]({SITE}/fontes.md)",
+        f"- [Repositório]({REPOSITORIO})",
+        "",
+    ]
+    return "\n".join(l)
+
+
+def llms_full(regras: list[Regra], temas: list, raiz: Path) -> str:
+    partes = ["# Regras Abertas do Ensino Superior: texto completo",
+              "",
+              f"Todas as regras, temas e o glossário. Índice e instruções em {SITE}/llms.txt. "
+              f"A Constituição e a LDB, por serem longas, ficam em {SITE}/normas.json e em {SITE}/normas/README.md.",
+              ""]
+    for r in regras:
+        partes += [f"\n---\nfonte: {SITE}/{r.caminho}\n---\n", (raiz / r.caminho).read_text(encoding="utf-8").strip()]
+    for c, _ in temas:
+        partes += [f"\n---\nfonte: {SITE}/{c}\n---\n", (raiz / c).read_text(encoding="utf-8").strip()]
+    if (raiz / "glossario.md").is_file():
+        partes += [f"\n---\nfonte: {SITE}/glossario.md\n---\n", (raiz / "glossario.md").read_text(encoding="utf-8").strip()]
+    return "\n".join(partes) + "\n"
+
+
+def index_html(regras: list[Regra], normas: list[Norma], temas: list, ultima) -> str:
+    e = html.escape
+
+    def lista(itens):
+        return "<ul>" + "".join(f'<li><a href="{e(h)}">{e(t)}</a>{e(x)}</li>' for h, t, x in itens) + "</ul>"
+
+    return (
+        "<!doctype html><html lang=pt-BR><meta charset=utf-8>"
+        "<meta name=viewport content='width=device-width,initial-scale=1'>"
+        "<title>Regras Abertas do Ensino Superior</title>"
+        "<link rel=alternate type=text/plain href=llms.txt title=llms.txt>"
+        "<style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5}</style>"
         "<h1>Regras Abertas do Ensino Superior</h1>"
-        f"<p>{len(itens)} regras. Última atualização: {ultima}.</p>"
-        "<ul><li><a href=regras.json>regras.json</a></li><li><a href=historico.json>historico.json</a></li>"
-        "<li><a href=https://github.com/oisergiofelix/regras-ensino-superior>repositório</a></li></ul>\n",
-        encoding="utf-8",
+        "<p>Base pública das regras de gestão acadêmica do ensino superior privado brasileiro. "
+        f"{len(regras)} regras. Última atualização: {e(str(ultima))}.</p>"
+        "<h2>Para agentes e sistemas</h2>"
+        + lista([("llms.txt", "llms.txt", ": resumo, instruções de uso e lista de tudo o que está publicado"),
+                 ("AGENTS.md", "AGENTS.md", ": instruções para agentes"),
+                 ("regras.json", "regras.json", ": todas as regras"),
+                 ("normas.json", "normas.json", ": normas artigo por artigo"),
+                 ("historico.json", "historico.json", ": mudanças nas regras"),
+                 ("llms-full.txt", "llms-full.txt", ": regras, temas e glossário num arquivo só")])
+        + "<h2>Normas</h2>"
+        + lista([("normas/README.md", "Escada de normas", "")]
+                + [(n.caminho, n.cab["titulo"], "") for n in sorted(normas, key=lambda n: (n.cab["degrau"], n.id))])
+        + "<h2>Temas</h2>" + lista([(c, t, "") for c, t in temas])
+        + "<h2>Regras</h2>" + lista([(r.caminho, f"{r.id}: {r.cab['titulo']}", f" ({r.cab['status']})") for r in regras])
+        + f'<p><a href="{REPOSITORIO}">Repositório no GitHub</a></p></html>\n'
     )
 
 
@@ -429,27 +779,28 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser("verificar", help="valida as regras e, com --base, as mudanças")
     v.add_argument("--base", help="ref do git para comparar, por exemplo origin/main")
     v.add_argument("--resumo", type=Path, help="arquivo onde anexar o relatório em markdown")
-    p = sub.add_parser("publicar", help="gera os arquivos JSON")
+    p = sub.add_parser("publicar", help="gera o site publicado")
     p.add_argument("--saida", type=Path, required=True)
     args = parser.parse_args(argv)
 
     try:
         regras = carregar_todas()
+        normas = carregar_normas()
     except (ValueError, yaml.YAMLError) as e:
         print(f"Erro de leitura: {e}", file=sys.stderr)
         return 1
 
     hoje = date.today()
     if args.comando == "publicar":
-        erros = validar_conjunto(regras, hoje)
+        erros = validar_conjunto(regras, hoje) + validar_normas(normas)
         if erros:
             print("\n".join(erros), file=sys.stderr)
             return 1
         publicar(regras, args.saida)
-        print(f"{len(regras)} regras publicadas em {args.saida}")
+        print(f"{len(regras)} regras e {len(normas)} normas publicadas em {args.saida}")
         return 0
 
-    erros = validar_conjunto(regras, hoje)
+    erros = validar_conjunto(regras, hoje) + validar_normas(normas)
     mudancas = None
     if args.base:
         e, mudancas = mudancas_desde(args.base)

@@ -1,3 +1,14 @@
+---
+id: CF-1988
+titulo: Constituição Federal de 1988
+tipo: constituicao
+degrau: 1
+abrangencia: trecho
+url_oficial: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+conferido_em: '2026-12-21'
+historico: null
+---
+
 # Constituição Federal: o trecho sobre educação
 
 Primeiro degrau da [escada de normas](README.md). A Constituição de 1988 é a norma mais alta do país, e tudo o que vem abaixo dela, da LDB aos instrumentos do INEP, precisa estar de acordo com ela.
@@ -10,17 +21,17 @@ Fonte: [Constituição da República Federativa do Brasil de 1988](https://www.p
 
 | artigo | o que diz | o que isso explica |
 | --- | --- | --- |
-| 6º | a educação é direito social | o ponto de partida de toda a área |
-| 7º, XXVI | as convenções e acordos coletivos de trabalho são reconhecidos | por que a convenção coletiva dos professores tem força de norma |
-| 22, XXIV | só a União legisla sobre diretrizes e bases da educação | por que existe uma LDB nacional e os estados não podem fazer a sua |
-| 24, IX | União e estados legislam juntos sobre educação; a União faz as normas gerais | por que existem sistemas estaduais de ensino, fora do escopo da base |
-| 205 | a educação é dever do Estado e da família, com colaboração da sociedade | a finalidade que as outras normas repetem |
-| 206 | princípios do ensino, entre eles a coexistência de instituições públicas e privadas e a garantia de padrão de qualidade | a base para o Estado avaliar a qualidade das privadas |
-| 207 | as universidades têm autonomia e devem unir ensino, pesquisa e extensão | a origem da autonomia universitária e da exigência de extensão |
-| 209 | o ensino é livre à iniciativa privada, desde que cumpra as normas gerais e tenha autorização e avaliação do Poder Público | a regra que sustenta toda a regulação do setor privado |
-| 211 | União, estados e municípios organizam seus sistemas de ensino em colaboração | por que as faculdades privadas estão no sistema federal |
-| 213 | recursos públicos podem ir a escolas comunitárias, confessionais ou filantrópicas, com condições | a diferença entre privadas com e sem fins lucrativos no acesso a recursos públicos |
-| 214 | a lei estabelece um Plano Nacional de Educação de dez anos | a origem das metas do PNE para o ensino superior |
+| [6º](#art-6) | a educação é direito social | o ponto de partida de toda a área |
+| [7º](#art-7), XXVI | as convenções e acordos coletivos de trabalho são reconhecidos | por que a convenção coletiva dos professores tem força de norma |
+| [22](#art-22), XXIV | só a União legisla sobre diretrizes e bases da educação | por que existe uma LDB nacional e os estados não podem fazer a sua |
+| [24](#art-24), IX | União e estados legislam juntos sobre educação; a União faz as normas gerais | por que existem sistemas estaduais de ensino, fora do escopo da base |
+| [205](#art-205) | a educação é dever do Estado e da família, com colaboração da sociedade | a finalidade que as outras normas repetem |
+| [206](#art-206) | princípios do ensino, entre eles a coexistência de instituições públicas e privadas e a garantia de padrão de qualidade | a base para o Estado avaliar a qualidade das privadas |
+| [207](#art-207) | as universidades têm autonomia e devem unir ensino, pesquisa e extensão | a origem da autonomia universitária e da exigência de extensão |
+| [209](#art-209) | o ensino é livre à iniciativa privada, desde que cumpra as normas gerais e tenha autorização e avaliação do Poder Público | a regra que sustenta toda a regulação do setor privado |
+| [211](#art-211) | União, estados e municípios organizam seus sistemas de ensino em colaboração | por que as faculdades privadas estão no sistema federal |
+| [213](#art-213) | recursos públicos podem ir a escolas comunitárias, confessionais ou filantrópicas, com condições | a diferença entre privadas com e sem fins lucrativos no acesso a recursos públicos |
+| [214](#art-214) | a lei estabelece um Plano Nacional de Educação de dez anos | a origem das metas do PNE para o ensino superior |
 
 O art. 209 é o mais importante para esta base. Ele diz em duas linhas o que a LDB, o Decreto 9.235/2017 e a Lei do Sinaes detalham em centenas de artigos: a faculdade privada pode existir, mas precisa de autorização e é avaliada pelo Estado.
 
@@ -32,7 +43,11 @@ Dos arts. 7º, 22 e 24 aparecem só o início do artigo e os itens sobre educaç
 
 ### Título II. Dos direitos e garantias fundamentais. Capítulo II. Dos direitos sociais
 
+<a id="art-6"></a>
+
 **Art. 6º** São direitos sociais a educação, a saúde, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância, a assistência aos desamparados, na forma desta Constituição. (Redação dada pela Emenda Constitucional nº 90, de 2015)
+
+<a id="art-7"></a>
 
 **Art. 7º** São direitos dos trabalhadores urbanos e rurais, além de outros que visem à melhoria de sua condição social:
 
@@ -40,9 +55,13 @@ XXVI - reconhecimento das convenções e acordos coletivos de trabalho;
 
 ### Título III. Da organização do Estado. Capítulo II. Da União
 
+<a id="art-22"></a>
+
 **Art. 22.** Compete privativamente à União legislar sobre:
 
 XXIV - diretrizes e bases da educação nacional;
+
+<a id="art-24"></a>
 
 **Art. 24.** Compete à União, aos Estados e ao Distrito Federal legislar concorrentemente sobre:
 
@@ -58,7 +77,11 @@ IX - educação, cultura, ensino, desporto, ciência, tecnologia, pesquisa, dese
 
 ### Título VIII. Da ordem social. Capítulo III. Da educação, da cultura e do desporto. Seção I. Da educação
 
+<a id="art-205"></a>
+
 **Art. 205.** A educação, direito de todos e dever do Estado e da família, será promovida e incentivada com a colaboração da sociedade, visando ao pleno desenvolvimento da pessoa, seu preparo para o exercício da cidadania e sua qualificação para o trabalho.
+
+<a id="art-206"></a>
 
 **Art. 206.** O ensino será ministrado com base nos seguintes princípios:
 
@@ -82,11 +105,15 @@ IX - garantia do direito à educação e à aprendizagem ao longo da vida. (Incl
 
 Parágrafo único. A lei disporá sobre as categorias de trabalhadores considerados profissionais da educação básica e sobre a fixação de prazo para a elaboração ou adequação de seus planos de carreira, no âmbito da União, dos Estados, do Distrito Federal e dos Municípios. (Incluído pela Emenda Constitucional nº 53, de 2006)
 
+<a id="art-207"></a>
+
 **Art. 207.** As universidades gozam de autonomia didático-científica, administrativa e de gestão financeira e patrimonial, e obedecerão ao princípio de indissociabilidade entre ensino, pesquisa e extensão.
 
 § 1º É facultado às universidades admitir professores, técnicos e cientistas estrangeiros, na forma da lei. (Incluído pela Emenda Constitucional nº 11, de 1996)
 
 § 2º O disposto neste artigo aplica-se às instituições de pesquisa científica e tecnológica. (Incluído pela Emenda Constitucional nº 11, de 1996)
+
+<a id="art-208"></a>
 
 **Art. 208.** O dever do Estado com a educação será efetivado mediante a garantia de:
 
@@ -110,17 +137,23 @@ VII - atendimento ao educando, em todas as etapas da educação básica, por mei
 
 § 3º Compete ao Poder Público recensear os educandos no ensino fundamental, fazer-lhes a chamada e zelar, junto aos pais ou responsáveis, pela freqüência à escola.
 
+<a id="art-209"></a>
+
 **Art. 209.** O ensino é livre à iniciativa privada, atendidas as seguintes condições:
 
 I - cumprimento das normas gerais da educação nacional;
 
 II - autorização e avaliação de qualidade pelo Poder Público.
 
+<a id="art-210"></a>
+
 **Art. 210.** Serão fixados conteúdos mínimos para o ensino fundamental, de maneira a assegurar formação básica comum e respeito aos valores culturais e artísticos, nacionais e regionais.
 
 § 1º O ensino religioso, de matrícula facultativa, constituirá disciplina dos horários normais das escolas públicas de ensino fundamental.
 
 § 2º O ensino fundamental regular será ministrado em língua portuguesa, assegurada às comunidades indígenas também a utilização de suas línguas maternas e processos próprios de aprendizagem.
+
+<a id="art-211"></a>
 
 **Art. 211.** A União, os Estados, o Distrito Federal e os Municípios organizarão em regime de colaboração seus sistemas de ensino.
 
@@ -140,6 +173,8 @@ II - autorização e avaliação de qualidade pelo Poder Público.
 
 *Os arts. 212 e 212-A, sobre o financiamento da educação pública, ficaram de fora deste trecho. Estão no [texto oficial](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art212).*
 
+<a id="art-213"></a>
+
 **Art. 213.** Os recursos públicos serão destinados às escolas públicas, podendo ser dirigidos a escolas comunitárias, confessionais ou filantrópicas, definidas em lei, que:
 
 I - comprovem finalidade não-lucrativa e apliquem seus excedentes financeiros em educação;
@@ -149,6 +184,8 @@ II - assegurem a destinação de seu patrimônio a outra escola comunitária, fi
 § 1º Os recursos de que trata este artigo poderão ser destinados a bolsas de estudo para o ensino fundamental e médio, na forma da lei, para os que demonstrarem insuficiência de recursos, quando houver falta de vagas e cursos regulares da rede pública na localidade da residência do educando, ficando o Poder Público obrigado a investir prioritariamente na expansão de sua rede na localidade.
 
 § 2º As atividades de pesquisa, de extensão e de estímulo e fomento à inovação realizadas por universidades e/ou por instituições de educação profissional e tecnológica poderão receber apoio financeiro do Poder Público. (Redação dada pela Emenda Constitucional nº 85, de 2015)
+
+<a id="art-214"></a>
 
 **Art. 214.** A lei estabelecerá o plano nacional de educação, de duração decenal, com o objetivo de articular o sistema nacional de educação em regime de colaboração e definir diretrizes, objetivos, metas e estratégias de implementação para assegurar a manutenção e desenvolvimento do ensino em seus diversos níveis, etapas e modalidades por meio de ações integradas dos poderes públicos das diferentes esferas federativas que conduzam a: (Redação dada pela Emenda Constitucional nº 59, de 2009)
 

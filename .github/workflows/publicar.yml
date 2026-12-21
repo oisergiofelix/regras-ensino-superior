@@ -5,7 +5,14 @@ on:
     branches: [main]
     paths:
       - "regras/**"
+      - "normas/**"
+      - "temas/**"
       - "scripts/**"
+      - "README.md"
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+      - "glossario.md"
+      - "fontes.md"
       - ".github/workflows/publicar.yml"
   workflow_dispatch:
 

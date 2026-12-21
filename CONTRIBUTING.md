@@ -93,6 +93,25 @@ Se a regra continua a mesma e só mudou um detalhe, altere a regra e registre `a
 
 Valores aceitos em `escopo`: `organizacao` em `todas`, `faculdade`, `centro_universitario`, `universidade`; `uf` em `todas` ou a sigla do estado; `modalidade` em `todas`, `presencial`, `semipresencial`, `a_distancia`; `nivel` em `graduacao`, `pos_lato_sensu`.
 
+## Textos de lei em normas/
+
+A pasta `normas/` guarda o texto das normas que sustentam as regras, na ordem da escada descrita em `normas/README.md`. Cada arquivo começa com um cabeçalho:
+
+```yaml
+---
+id: LEI-9394-1996
+titulo: Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional (LDB)
+tipo: lei
+degrau: 2
+abrangencia: completa
+url_oficial: https://www.planalto.gov.br/ccivil_03/leis/l9394.htm
+conferido_em: '2026-12-21'
+historico: normas/02-ldb-historico.md
+---
+```
+
+Antes de cada artigo vai uma âncora, como `<a id="art-47"></a>`, numa linha própria. A verificação confere o cabeçalho e se as âncoras não se repetem. Quando uma regra cita a norma pelo mesmo `url_oficial` e diz o artigo no título da fonte (por exemplo "Lei 9.394/1996 (LDB), art. 52"), o site liga a regra ao artigo nos dois sentidos.
+
 ## No seu computador
 
 ```
