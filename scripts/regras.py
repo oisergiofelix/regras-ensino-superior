@@ -276,6 +276,11 @@ def comparar(antes: Regra | None, depois: Regra | None) -> tuple[list[str], Muda
         return [], Mudanca(depois.id, "criada", [], hist_novo, [])
 
     erros = []
+    if "historico" not in antes.cab:
+        # Regra no formato anterior ao histórico: só garante que o id não mudou.
+        if depois.id != antes.id:
+            erros.append(f"{depois.caminho}: o id não pode mudar ({antes.id} → {depois.id})")
+        return erros, Mudanca(depois.id, "migrada", [], hist_novo, ["passou a ter histórico"])
     if depois.id != antes.id:
         erros.append(f"{depois.caminho}: o id não pode mudar ({antes.id} → {depois.id}). Crie uma regra nova.")
     if como_data(depois.cab.get("criado_em")) != como_data(antes.cab.get("criado_em")):
