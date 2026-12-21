@@ -17,6 +17,7 @@ on:
   # O roadmap mostra quem está extraindo cada norma: a página é regerada quando
   # um pull request muda. Roda com o código do main e só lê os pull requests.
   pull_request_target:
+    branches: [main]
     types: [opened, reopened, closed, edited, synchronize, ready_for_review, converted_to_draft]
   schedule:
     - cron: "47 * * * *"

@@ -6,6 +6,7 @@ name: Andamento
 
 on:
   pull_request_target:
+    branches: [main]
     types: [opened, reopened, closed, edited, synchronize, ready_for_review, converted_to_draft]
   push:
     branches: [main]
