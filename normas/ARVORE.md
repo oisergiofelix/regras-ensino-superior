@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 26 normas: 2 já com texto no projeto e 24 planejadas. 8 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 26 normas: 3 já com texto no projeto e 23 planejadas. 8 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -26,7 +26,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Decreto 12.456/2025, educação a distância na graduação](decretos/DEC-12456-2025.md) (decreto; planejada). Vem de: LDB, art. 80; Lei do Sinaes; PNE 2014. Regras: RA-EAD-001, RA-EAD-002, RA-EAD-003, RA-EAD-004
         - [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](portarias/PORT-MEC-378-2025.md) (portaria; planejada; a conferir). Vem de: Decreto da EAD
         - [Portaria MEC 381/2025, transição para o marco da educação a distância](portarias/PORT-MEC-381-2025.md) (portaria; planejada; a conferir). Vem de: Decreto da EAD
-    - [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) (lei; planejada; histórica, substituída por PNE 2026). Vem de: Constituição, art. 214
+    - [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) (lei; trecho; histórica, substituída por PNE 2026). Vem de: Constituição, art. 214. Regras: RA-REG-004
     - [Lei 15.388/2026, Plano Nacional de Educação 2026-2036](leis/LEI-15388-2026.md) (lei; planejada). Vem de: Constituição, art. 214
   - **Trabalho do professor**
     - [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) (decreto-lei; planejada). Vem de: Constituição, art. 7º
@@ -51,7 +51,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Lei 9.131/1995, Conselho Nacional de Educação](leis/LEI-9131-1995.md) | lei | Educação | Constituição, art. 22 |
 | 2 | [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) | lei | Educação | LDB, art. 9º |
 | 2 | [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) | lei | Educação | Lei do Sinaes |
-| 2 | [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) | lei | Educação | Constituição, art. 214 |
 | 2 | [Lei 15.388/2026, Plano Nacional de Educação 2026-2036](leis/LEI-15388-2026.md) | lei | Educação | Constituição, art. 214 |
 | 2 | [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) | decreto-lei | Trabalho do professor | Constituição, art. 7º |
 | 2 | [Lei 10.260/2001, Fundo de Financiamento Estudantil](leis/LEI-10260-2001.md) | lei | Acesso e financiamento do aluno | Constituição |
