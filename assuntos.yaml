@@ -144,3 +144,7 @@
 - assunto: Carga horária dos cursos da saúde
   buscar: [cursos de graduação considerados da área de saúde, Biomedicina, Fonoaudiologia]
   normas: [RES-CNE-CES-4-2009]
+- assunto: Relações étnico-raciais nos currículos
+  tambem: [história e cultura afro-brasileira]
+  buscar: [Relações Étnico-Raciais]
+  normas: [RES-CNE-CP-1-2004]
