@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 107 já com texto no projeto e 34 planejadas. 32 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 108 já com texto no projeto e 33 planejadas. 31 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -42,7 +42,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Portaria SERES 531/2023, novos cursos e vagas de Medicina](portarias/PORT-SERES-531-2023.md) (portaria; texto completo). Vem de: Lei 12.871
       - [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) (lei; texto completo). Vem de: LDB
         - [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) (decreto; texto completo). Vem de: Lei 12.881
-          - [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) (portaria; planejada; a conferir). Vem de: Decreto 12.817
+          - [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) (portaria; texto completo). Vem de: Decreto 12.817
       - [Lei 13.796/2019, prova alternativa por motivo religioso](leis/LEI-13796-2019.md) (lei; texto completo). Vem de: LDB, art. 7º-A
       - [Lei 14.925/2024, prorrogação de prazos por parto ou adoção](leis/LEI-14925-2024.md) (lei; texto completo). Vem de: LDB
       - [Lei 14.952/2024, regime especial por saúde e amamentação](leis/LEI-14952-2024.md) (lei; texto completo). Vem de: LDB, art. 81-A
@@ -172,7 +172,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 5 | [Portaria MEC 315/2018, supervisão e acervo acadêmico](portarias/PORT-MEC-315-2018.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria Normativa MEC 840/2018, avaliação pelo INEP](portarias/PORT-MEC-840-2018.md) | portaria | Educação | Lei do Sinaes; LDB; Lei da taxa de avaliação |
 | 5 | [Portaria MEC 224/2025, calendário regulatório de 2026](portarias/PORT-MEC-224-2025.md) | portaria | Educação | Decreto 9.235/2017 |
-| 5 | [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) | portaria | Educação | Decreto 12.817 |
 | 5 | [Portaria SERES 644/2026, cautelares na supervisão do Enamed](portarias/PORT-SERES-644-2026.md) | portaria | Educação | Portaria MEC 836/2026 |
 | 5 | [Portaria MEC 836/2026, supervisão de Medicina pelo Enamed](portarias/PORT-MEC-836-2026.md) | portaria | Educação | Lei 15.527 |
 | 5 | [Portaria SERES 642/2026, arquivamento de supervisões do Enamed 2025](portarias/PORT-SERES-642-2026.md) | portaria | Educação | Portaria MEC 836/2026 |
