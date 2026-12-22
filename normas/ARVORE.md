@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 26 normas: 5 já com texto no projeto e 21 planejadas. 8 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 26 normas: 6 já com texto no projeto e 20 planejadas. 8 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -34,7 +34,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
   - **Acesso e financiamento do aluno**
     - [Lei 10.260/2001, Fundo de Financiamento Estudantil](leis/LEI-10260-2001.md) (lei; texto completo). Vem de: Constituição
     - [Lei 11.096/2005, Programa Universidade para Todos](leis/LEI-11096-2005.md) (lei; planejada). Vem de: Constituição
-    - [Lei Complementar 187/2021, certificação das entidades beneficentes](leis/LCP-187-2021.md) (lei complementar; planejada). Vem de: Constituição, art. 146, art. 195
+    - [Lei Complementar 187/2021, certificação das entidades beneficentes](leis/LCP-187-2021.md) (lei complementar; trecho). Vem de: Constituição, art. 146, art. 195
   - **Relação com o aluno como consumidor**
     - [Lei 8.078/1990, Código de Defesa do Consumidor](leis/LEI-8078-1990.md) (lei; planejada). Vem de: Constituição, art. 5º, art. 170
     - [Lei 9.870/1999, valor das anuidades escolares](leis/LEI-9870-1999.md) (lei; planejada). Vem de: Constituição
@@ -53,7 +53,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) | lei | Educação | Constituição, art. 214 |
 | 2 | [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) | decreto-lei | Trabalho do professor | Constituição, art. 7º |
 | 2 | [Lei 11.096/2005, Programa Universidade para Todos](leis/LEI-11096-2005.md) | lei | Acesso e financiamento do aluno | Constituição |
-| 2 | [Lei Complementar 187/2021, certificação das entidades beneficentes](leis/LCP-187-2021.md) | lei complementar | Acesso e financiamento do aluno | Constituição, art. 146, art. 195 |
 | 2 | [Lei 8.078/1990, Código de Defesa do Consumidor](leis/LEI-8078-1990.md) | lei | Relação com o aluno como consumidor | Constituição, art. 5º, art. 170 |
 | 2 | [Lei 9.870/1999, valor das anuidades escolares](leis/LEI-9870-1999.md) | lei | Relação com o aluno como consumidor | Constituição |
 | 2 | [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) | lei | Leis gerais que também valem para a instituição | LDB, art. 82 |
