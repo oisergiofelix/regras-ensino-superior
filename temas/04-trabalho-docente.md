@@ -12,7 +12,7 @@ Na V1, as regras vêm da convenção de São Paulo de 2024 (SinproSP e Fepesp co
 | primeiras duas semanas de aula | avisar redução de carga por queda de matrícula (RA-TRB-006) |
 | durante o semestre | dispensa sem justa causa paga o semestre inteiro, para quem tem 18 meses ou mais (RA-TRB-007) |
 
-Fora dessas janelas, a carga e o salário são irredutíveis (RA-TRB-004). A consequência é que a distribuição de disciplinas precisa estar fechada antes do semestre, e mexer nela depois tem custo.
+Fora das duas janelas de redução, e salvo pedido do próprio professor, a carga e o salário são irredutíveis (RA-TRB-004). A consequência é que a distribuição de disciplinas precisa estar fechada antes do semestre, e mexer nela depois tem custo.
 
 ## O custo de uma hora-aula
 

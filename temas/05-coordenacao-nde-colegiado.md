@@ -18,7 +18,7 @@ A referência clássica do setor privado sobre o papel é o [ABMES Caderno 8, Fu
 
 ## NDE
 
-Grupo consultivo de docentes que acompanha a concepção e a atualização do projeto pedagógico. Composição mínima em RA-AVA-004.
+Grupo de docentes que acompanha a concepção e a atualização do projeto pedagógico. Composição mínima em RA-AVA-004.
 
 ## Colegiado de curso
 

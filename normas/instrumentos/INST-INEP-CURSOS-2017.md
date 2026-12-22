@@ -32,7 +32,7 @@ Instrumento de avaliação externa in loco usado no reconhecimento e na renovaç
 
 Este registro sintetiza a estrutura, dimensões e pesos do instrumento de reconhecimento e renovação. O instrumento se organiza em três dimensões: organização didático-pedagógica, corpo docente e tutorial, e infraestrutura. As dimensões têm pesos de 30% para organização didático-pedagógica, 40% para corpo docente e tutorial e 30% para infraestrutura. A avaliação usa indicadores próprios por dimensão e conceitos em escala de 1 a 5.
 
-No corpo docente, os indicadores agrupam atuação e regime do NDE, coordenação do curso, experiência e atuação docente, experiência no exercício da docência superior e produção acadêmica, cultural, artística ou tecnológica. Os critérios dos indicadores devem ser consultados no PDF oficial; este registro não os converte em obrigações gerais fora do processo de avaliação.
+No corpo docente, os indicadores agrupam atuação do NDE, atuação e regime da coordenação do curso, experiência e atuação docente, experiência no exercício da docência superior e produção acadêmica, cultural, artística ou tecnológica. Os critérios dos indicadores devem ser consultados no PDF oficial; este registro não os converte em obrigações gerais fora do processo de avaliação.
 
 ## Como ler
 

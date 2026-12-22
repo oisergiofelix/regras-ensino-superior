@@ -1,10 +1,10 @@
 # EAD e semipresencial
 
-O Decreto 12.456/2025 e as Portarias MEC 378 e 381/2025 reorganizaram a oferta a distância. As mudanças que afetam o corpo docente são três: o formato semipresencial com carga presencial mínima, o limite de alunos por docente ou mediador nas atividades síncronas e a criação do mediador pedagógico.
+O Decreto 12.456/2025 e as Portarias MEC 378 e 381/2025 reorganizaram a oferta a distância. As mudanças que mais afetam o corpo docente são o formato semipresencial com carga presencial mínima, o limite de alunos por docente ou mediador nas atividades síncronas mediadas, a criação do mediador pedagógico e a exigência de professor regente e coordenador de curso (art. 18 do decreto). A Portaria MEC 506/2025 detalha o corpo docente e ainda não tem texto no projeto.
 
 ## Formatos
 
-Presencial, semipresencial e a distância (RA-EAD-001). Alguns cursos deixam de poder ser ofertados a distância (RA-EAD-004, a confirmar).
+Presencial, semipresencial e a distância (RA-EAD-001). Direito, Enfermagem, Medicina, Odontologia e Psicologia só podem ser presenciais (RA-EAD-004). Os demais cursos de saúde, as licenciaturas e outras áreas listadas na Portaria MEC 378/2025 não podem ser a distância (RA-EAD-001).
 
 ## Atividade síncrona mediada
 

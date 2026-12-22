@@ -728,6 +728,18 @@ def _rotulo_no(n: Norma, regras_da_norma: dict, por_id: dict) -> str:
     return texto
 
 
+def pendencias(normas: list[Norma], regras: list[Regra]) -> list[dict]:
+    """O que falta fazer nas regras: a seção 'Em aberto' de cada uma, com as normas que ela cita."""
+    ligacoes = base_legal(regras, normas)
+    itens = []
+    for r in sorted(regras, key=lambda r: r.id):
+        texto = " ".join(_secao(r.corpo, "Em aberto").split())
+        if texto:
+            itens.append({"regra": r.id, "titulo": r.cab["titulo"], "texto": texto, "caminho": r.caminho,
+                          "normas": sorted({nid for nid, _ in ligacoes.get(r.id, [])})})
+    return itens
+
+
 def arvore_md(normas: list[Norma], regras: list[Regra]) -> str:
     por_id = {n.id: n for n in normas}
     filhos = filhos_por_norma(normas)
@@ -794,10 +806,21 @@ def arvore_md(normas: list[Norma], regras: list[Regra]) -> str:
         "",
         *roadmap,
         "",
+        "## O que falta conferir nas regras",
+        "",
+        "Vem da seção \"Em aberto\" de cada regra. Quando o ponto for resolvido, apague-o da regra e rode o comando.",
+        "",
+        *(f"- [{p['regra']}](../{p['caminho']}): {_links_para_a_arvore(p['texto'])}" for p in pendencias(normas, regras)),
+        "",
     ])
 
 
-def arvore_json(normas: list[Norma], regras_da_norma: dict) -> dict:
+def _links_para_a_arvore(texto: str) -> str:
+    """Links escritos na regra (../../normas/x) passam a valer a partir de normas/."""
+    return texto.replace("](../../normas/", "](")
+
+
+def arvore_json(normas: list[Norma], regras_da_norma: dict, a_fazer: list[dict] = ()) -> dict:
     """A árvore aninhada: cada norma com os filhos que vêm dela (pelo primeiro fundamento)."""
     filhos = filhos_por_norma(normas)
 
@@ -812,7 +835,9 @@ def arvore_json(normas: list[Norma], regras_da_norma: dict) -> dict:
         }
 
     return {"versao_formato": VERSAO_FORMATO, "site": SITE, "total": len(normas),
-            "ramos": RAMOS, "raizes": [no(n, set()) for n in normas if not n.cab.get("fundamento")]}
+            "ramos": RAMOS,
+            "pendencias": [{**p, "url": f"{SITE}/{p['caminho']}"} for p in a_fazer],
+            "raizes": [no(n, set()) for n in normas if not n.cab.get("fundamento")]}
 
 
 def verificar_arvore(normas: list[Norma], regras: list[Regra], raiz: Path = RAIZ) -> list[str]:
@@ -963,7 +988,7 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
         })
     _grava_json(saida / "normas.json", {"versao_formato": VERSAO_FORMATO, "site": SITE, "total": len(lista_normas),
                                         "normas": lista_normas})
-    _grava_json(saida / "arvore.json", arvore_json(normas, regras_da_norma))
+    _grava_json(saida / "arvore.json", arvore_json(normas, regras_da_norma, pendencias(normas, ordenadas)))
     pagina = Path(__file__).with_name("arvore.html").read_text(encoding="utf-8")
     (saida / "arvore.html").write_text(pagina.replace("{{repositorio}}", REPOSITORIO), encoding="utf-8")
 

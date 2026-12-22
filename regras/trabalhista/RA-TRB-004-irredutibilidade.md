@@ -1,6 +1,6 @@
 ---
 id: RA-TRB-004
-titulo: Em São Paulo, a carga e o salário do professor não podem ser reduzidos, com duas exceções
+titulo: Em São Paulo, a carga e o salário do professor não podem ser reduzidos, com três exceções
 tema: trabalhista
 enunciado: >-
   A carga horária semanal e a remuneração mensal do professor são irredutíveis, salvo nos
@@ -29,6 +29,9 @@ conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
     tipo: texto
+    descricao: O título passa a contar as três exceções do enunciado e registra um ponto a conferir.
+  - data: '2026-12-21'
+    tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
   - data: '2026-12-21'
     tipo: alteracao
@@ -45,6 +48,10 @@ Qualquer alteração na carga precisa de acordo escrito entre as partes. Fora da
 ## Na prática
 
 Atribuir carga a um professor cria um compromisso que dura além do semestre. Decisões de atribuição precisam considerar se aquela carga vai existir no semestre seguinte.
+
+## Em aberto
+
+Conferir nas cláusulas 34 a 36 como a exigência de acordo escrito se concilia com o silêncio do professor nas reduções (RA-TRB-005 e RA-TRB-006).
 
 ## Base legal
 

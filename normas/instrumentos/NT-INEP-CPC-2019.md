@@ -15,7 +15,7 @@ fundamento:
 situacao: vigente
 vigente_ate: null
 substituida_por: null
-extracao: planejada
+extracao: trecho
 url_oficial: https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2019/NOTA_TECNICA_N_58-2020_CGCQES-DAES_Metodologia_de_calculo_do_CPC_2019.pdf
 outras_urls:
   - https://dados.uema.br/wp-content/uploads/2023/11/CPC_NOTA_TECNICA_N_58-2020_CGCQES-DAES_Metodologia_de_calculo_do_CPC_2019.pdf
@@ -25,9 +25,9 @@ historico: normas/instrumentos/NT-INEP-CPC-2019-historico.md
 
 # Nota técnica do INEP sobre o cálculo do CPC (2019)
 
-Explica como o INEP calcula o Conceito Preliminar de Curso, inclusive o peso de titulação e regime dos docentes. Há notas técnicas mais recentes a conferir (item 3 do roteiro).
+Explica como o INEP calcula o Conceito Preliminar de Curso, inclusive o peso de titulação e regime dos docentes. A nota do CPC 2023 está em registro próprio.
 
-## Síntese metodológica
+## Conteúdo extraído
 
 A Nota Técnica nº 58/2020/CGCQES/DAES apresenta a metodologia do CPC referente a 2019. A fórmula combina oito componentes em quatro dimensões:
 
@@ -48,4 +48,4 @@ Fonte primária: [PDF do INEP](https://download.inep.gov.br/educacao_superior/en
 
 ## Limite da extração
 
-Este registro é uma síntese dos componentes e pesos, não a transcrição integral da nota. O validador/publicador exige âncoras de artigos para gerar páginas por dispositivo, estrutura que não se aplica à nota técnica. Na busca feita em 21/12/2026, a nota posterior localizada para cálculo do CPC foi a NT 19/2024, referente a 2023; ela entra em registro próprio planejado.
+Este registro é uma síntese dos componentes e pesos, não a transcrição integral da nota. Na busca feita em 21/12/2026, a nota posterior localizada para cálculo do CPC foi a NT 19/2024, referente a 2023; ela entra em registro próprio planejado.

@@ -14,10 +14,10 @@ fontes:
   - titulo: Instrumento de Avaliação de Cursos de Graduação, reconhecimento e renovação (INEP, 2017)
     url: https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf
     tipo: oficial
-  - titulo: Portaria MEC 1.383/2017, instrumento de autorização
+  - titulo: Portaria MEC 1.383/2017, indicadores de autorização e de reconhecimento
     url: https://abmes.org.br/public/arquivos/legislacoes/Port-MEC-1383-2017-10-31.pdf
     tipo: norma
-vigente_desde: '2017-10-31'
+vigente_desde: '2017-11-01'
 vigente_ate: null
 escopo:
   organizacao: [todas]
@@ -31,6 +31,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Vigência passa à data de publicação da Portaria 1.383/2017, e o título da fonte cobre os dois anexos.
   - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
@@ -57,7 +60,7 @@ Na autorização, o curso ainda não tem docentes atuando, e o peso do corpo doc
 
 ## Em aberto
 
-O INEP está revisando os instrumentos (ver RA-AVA-005). Os pesos podem mudar quando os novos instrumentos forem publicados.
+Acompanhar a publicação dos novos instrumentos do INEP (ver RA-AVA-005) e revisar os pesos.
 
 ## Base legal
 

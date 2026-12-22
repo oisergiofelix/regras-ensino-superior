@@ -31,6 +31,9 @@ conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
     tipo: texto
+    descricao: Ponto em aberto escrito como tarefa.
+  - data: '2026-12-21'
+    tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
   - data: '2026-12-21'
     tipo: alteracao
@@ -50,7 +53,7 @@ Universidades particulares precisam manter esses percentuais para não perder a 
 
 ## Em aberto
 
-Como o percentual é calculado (por pessoa ou por vínculo, e em qual data de referência) deve ser conferido nas normas de supervisão da SERES.
+Conferir nas normas de supervisão da SERES como o percentual é calculado: por pessoa ou por vínculo, e em qual data de referência.
 
 ## Base legal
 

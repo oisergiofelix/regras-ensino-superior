@@ -24,6 +24,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Restringe o limite à atividade síncrona mediada e informa o prazo de adequação.
+  - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
   - data: '2026-12-21'
@@ -43,7 +46,7 @@ O decreto define a atividade síncrona mediada como a que acontece ao vivo, com 
 
 ## Na prática
 
-A quantidade de docentes e mediadores de um curso a distância ou semipresencial passa a depender do número de alunos. Turmas com milhares de alunos e um único professor deixam de ser possíveis nas atividades síncronas.
+A quantidade de docentes e mediadores de um curso a distância ou semipresencial passa a depender do número de alunos. Turmas com milhares de alunos e um único professor deixam de ser possíveis nas atividades síncronas mediadas; o limite não se aplica à atividade síncrona comum. Instituições e cursos anteriores ao decreto têm até maio de 2027 para se adequar (Portaria MEC 381/2025, art. 2º).
 
 ## Base legal
 

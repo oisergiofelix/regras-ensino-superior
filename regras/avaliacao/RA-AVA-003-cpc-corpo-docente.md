@@ -11,7 +11,7 @@ fontes:
     url: https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm
     tipo: norma
   - titulo: Nota técnica do INEP sobre o cálculo do CPC (2019)
-    url: https://Abmes.Org.Br/arquivos/documentos/nota-tecnica-cpc-2019.pdf
+    url: https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2019/NOTA_TECNICA_N_58-2020_CGCQES-DAES_Metodologia_de_calculo_do_CPC_2019.pdf
     tipo: oficial
   - titulo: Pesos dos componentes do CPC (ABMES)
     url: https://abmes.org.br/blog/detalhe/13205
@@ -30,6 +30,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Pesos conferidos na nota técnica do CPC 2019, com o link oficial do INEP.
   - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
@@ -61,7 +64,7 @@ O docente que a instituição informa no Censo como vinculado ao curso entra no 
 
 ## Em aberto
 
-Os componentes estão na nota técnica oficial. Os pesos foram tirados de publicação da ABMES sobre o ciclo de 2016 e precisam ser conferidos na nota técnica mais recente do INEP.
+Os pesos acima batem com a nota técnica do CPC 2019 (NT 58/2020). Extrair a nota técnica do CPC 2023 (NT 19/2024) e conferir se algum peso mudou.
 
 ## Base legal
 
@@ -70,3 +73,4 @@ O art. 4º da Lei 10.861/2004 inclui o perfil do corpo docente na avaliação de
 Texto no projeto:
 
 - [Lei 10.861/2004](../../normas/leis/LEI-10861-2004.md), arts. [4º](../../normas/leis/LEI-10861-2004.md#art-4) e [8º](../../normas/leis/LEI-10861-2004.md#art-8)
+- [Nota técnica do INEP sobre o cálculo do CPC (2019)](../../normas/instrumentos/NT-INEP-CPC-2019.md): componentes e pesos.
