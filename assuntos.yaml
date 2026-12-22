@@ -292,3 +292,7 @@
 - assunto: Política de proteção digital de menores
   buscar: [Política Nacional de Promoção e Proteção dos Direitos da Criança]
   normas: [DEC-12880-2026]
+- assunto: Instituição comunitária
+  tambem: [qualificação ICES]
+  buscar: [Instituição Comunitária de Educação Superior]
+  normas: [LEI-12881-2013]
