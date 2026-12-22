@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 60 já com texto no projeto e 81 planejadas. 79 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 61 já com texto no projeto e 80 planejadas. 78 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -139,7 +139,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
     - [Lei 10.260/2001, Fundo de Financiamento Estudantil](leis/LEI-10260-2001.md) (lei; texto completo). Vem de: Constituição
       - [Portaria MEC 209/2018, regras do FIES](portarias/PORT-MEC-209-2018.md) (portaria; planejada; a conferir). Vem de: Lei do FIES
     - [Lei 11.096/2005, Programa Universidade para Todos](leis/LEI-11096-2005.md) (lei; texto completo). Vem de: Constituição
-      - [Decreto 5.493/2005, regulamento do ProUni](decretos/DEC-5493-2005.md) (decreto; planejada; a conferir). Vem de: Lei do ProUni
+      - [Decreto 5.493/2005, regulamento do ProUni](decretos/DEC-5493-2005.md) (decreto; texto completo). Vem de: Lei do ProUni
       - [Portaria Normativa MEC 1/2015, processo seletivo do ProUni](portarias/PORT-MEC-1-2015.md) (portaria; planejada; a conferir). Vem de: Lei do ProUni
     - [Lei Complementar 187/2021, certificação das entidades beneficentes](leis/LCP-187-2021.md) (lei complementar; trecho). Vem de: Constituição, art. 146, art. 195
       - [Decreto 11.791/2023, regulamento do CEBAS](decretos/DEC-11791-2023.md) (decreto; planejada; a conferir). Vem de: Lei das entidades beneficentes
@@ -176,7 +176,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 3 | [Decreto 12.686/2025, educação especial inclusiva](decretos/DEC-12686-2025.md) | decreto | Educação | LDB |
 | 3 | [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) | decreto | Educação | Lei 12.881 |
 | 3 | [Decreto 13.173/2026, transição da nova jornada](decretos/DEC-13173-2026.md) | decreto | Trabalho do professor | CLT |
-| 3 | [Decreto 5.493/2005, regulamento do ProUni](decretos/DEC-5493-2005.md) | decreto | Acesso e financiamento do aluno | Lei do ProUni |
 | 3 | [Decreto 11.791/2023, regulamento do CEBAS](decretos/DEC-11791-2023.md) | decreto | Acesso e financiamento do aluno | Lei das entidades beneficentes |
 | 3 | [Decreto 5.296/2004, acessibilidade](decretos/DEC-5296-2004.md) | decreto | Leis gerais que também valem para a instituição | Constituição |
 | 3 | [Decreto 12.880/2026, regulamento do ECA Digital](decretos/DEC-12880-2026.md) | decreto | Leis gerais que também valem para a instituição | Lei 15.211 |
