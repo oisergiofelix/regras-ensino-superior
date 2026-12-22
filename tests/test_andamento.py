@@ -124,3 +124,13 @@ def test_a_fazer_junta_a_lista_e_o_em_aberto():
     assert itens == [{"grupo": "", "titulo": "Revisão", "texto": "Falta [rotina](x.md) <b>."}]
     html_ = a_fazer_html(itens, [{"regra": "RA-DOC-900", "titulo": "T", "texto": "Conferir.", "caminho": "regras/x.md"}])
     assert "Falta rotina &lt;b&gt;." in html_ and "RA-DOC-900: T" in html_ and "/regras/x.md" in html_
+
+
+def test_so_links_que_saem_do_site_abrem_em_nova_guia():
+    from andamento import com_nova_guia
+    for href in ("#usar", "./#quem", "roadmap.html", "indice.html"):
+        assert "target=" not in com_nova_guia(f'<a href="{href}">x</a>'), href
+    for href in ("https://github.com/x", "llms.txt", "CONTRIBUTING.md", "arvore.json", "${esc(r.url)}"):
+        assert com_nova_guia(f'<a class="c" href="{href}">x</a>').startswith('<a target="_blank" rel="noopener" class="c"'), href
+    assert com_nova_guia("<a href=llms.txt>x</a>").startswith('<a target="_blank"')
+    assert com_nova_guia('<abbr title="x">y</abbr>') == '<abbr title="x">y</abbr>'

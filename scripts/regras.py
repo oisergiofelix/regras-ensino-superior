@@ -1334,7 +1334,7 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
     agentes = (raiz / "AGENTS.md").read_text(encoding="utf-8") if (raiz / "AGENTS.md").is_file() else ""
     (saida / "llms.txt").write_text(llms_txt(ordenadas, temas, agentes), encoding="utf-8")
     (saida / "llms-full.txt").write_text(com_links_de_artigo(llms_full(ordenadas, temas, raiz), existentes), encoding="utf-8")
-    (saida / "index.html").write_text(index_html(ordenadas, normas, temas, ultima), encoding="utf-8")
+    (saida / "index.html").write_text(com_nova_guia(index_html(ordenadas, normas, temas, ultima)), encoding="utf-8")
 
 
 def llms_txt(regras: list[Regra], temas: list, agentes: str) -> str:
@@ -1402,6 +1402,20 @@ def llms_full(regras: list[Regra], temas: list, raiz: Path) -> str:
     if (raiz / "glossario.md").is_file():
         partes += [f"\n---\nfonte: {SITE}/glossario.md\n---\n", (raiz / "glossario.md").read_text(encoding="utf-8").strip()]
     return "\n".join(partes) + "\n"
+
+
+# Na mesma guia ficam só as âncoras e as páginas do site, que têm menu para voltar.
+NA_MESMA_GUIA = ("#", "./", "roadmap.html", "indice.html")
+
+
+def com_nova_guia(pagina: str) -> str:
+    """Links que saem das páginas do site (outro endereço ou arquivo de texto) abrem em nova guia."""
+    def troca(m):
+        abre, href = m[0], m[1]
+        if href.startswith(NA_MESMA_GUIA) or "target=" in abre:
+            return abre
+        return abre.replace("<a ", '<a target="_blank" rel="noopener" ', 1)
+    return re.sub(r"""<a [^>]*?href=["']?([^"'\s>]*)[^>]*>""", troca, pagina)
 
 
 def index_html(regras: list[Regra], normas: list[Norma], temas: list, ultima) -> str:

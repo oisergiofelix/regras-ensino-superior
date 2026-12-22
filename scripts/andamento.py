@@ -32,7 +32,7 @@ from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from regras import (  # noqa: E402
+from regras import (com_nova_guia,   # noqa: E402
     RAIZ, RAMOS, REPOSITORIO, SITE, TIPOS_NORMA, _origem, arvore_md, base_legal, carregar_normas, carregar_todas, filhos_por_norma,
     pendencias,
 )
@@ -363,7 +363,8 @@ def partes_da_pagina(dados: dict) -> dict:
 def _montar(modelo: str, partes: dict) -> str:
     pasta = Path(__file__).resolve().parent
     partes = {**partes, "__CSS__": (pasta / "site.css").read_text(encoding="utf-8")}
-    return re.sub("|".join(partes), lambda m: partes[m.group(0)], (pasta / modelo).read_text(encoding="utf-8"))
+    pagina = re.sub("|".join(partes), lambda m: partes[m.group(0)], (pasta / modelo).read_text(encoding="utf-8"))
+    return com_nova_guia(pagina)
 
 
 def inicial_html(dados: dict) -> str:
