@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 105 já com texto no projeto e 36 planejadas. 34 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 106 já com texto no projeto e 35 planejadas. 33 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -55,7 +55,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Portaria MEC 315/2018, supervisão e acervo acadêmico](portarias/PORT-MEC-315-2018.md) (portaria; planejada; a conferir). Vem de: Decreto 9.235/2017
           - [Portaria MEC 360/2022, acervo acadêmico digital](portarias/PORT-MEC-360-2022.md) (portaria; texto completo). Vem de: Portaria MEC 315/2018
         - [Portaria MEC 1.095/2018, expedição e registro de diplomas](portarias/PORT-MEC-1095-2018.md) (portaria; planejada; a conferir). Vem de: Decreto 9.235/2017
-          - [Portaria MEC 554/2019, diploma digital](portarias/PORT-MEC-554-2019.md) (portaria; planejada; a conferir). Vem de: Portaria MEC 1.095/2018
+          - [Portaria MEC 554/2019, diploma digital](portarias/PORT-MEC-554-2019.md) (portaria; texto completo). Vem de: Portaria MEC 1.095/2018
         - [Portaria MEC 224/2025, calendário regulatório de 2026](portarias/PORT-MEC-224-2025.md) (portaria; planejada; a conferir). Vem de: Decreto 9.235/2017
         - [Portaria MEC 921/2025, transição para autorização de Enfermagem](portarias/PORT-MEC-921-2025.md) (portaria; texto completo). Vem de: Decreto 9.235/2017
       - [Decreto 12.456/2025, educação a distância na graduação](decretos/DEC-12456-2025.md) (decreto; texto completo). Vem de: LDB, art. 80; Lei do Sinaes; PNE 2014. Regras: RA-EAD-001, RA-EAD-002, RA-EAD-003, RA-EAD-004, RA-EAD-005
@@ -172,7 +172,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 5 | [Portaria MEC 315/2018, supervisão e acervo acadêmico](portarias/PORT-MEC-315-2018.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria Normativa MEC 840/2018, avaliação pelo INEP](portarias/PORT-MEC-840-2018.md) | portaria | Educação | Lei do Sinaes; LDB; Lei da taxa de avaliação |
 | 5 | [Portaria MEC 1.095/2018, expedição e registro de diplomas](portarias/PORT-MEC-1095-2018.md) | portaria | Educação | Decreto 9.235/2017 |
-| 5 | [Portaria MEC 554/2019, diploma digital](portarias/PORT-MEC-554-2019.md) | portaria | Educação | Portaria MEC 1.095/2018 |
 | 5 | [Portaria MEC 224/2025, calendário regulatório de 2026](portarias/PORT-MEC-224-2025.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) | portaria | Educação | Decreto 12.817 |
 | 5 | [Portaria SERES 644/2026, cautelares na supervisão do Enamed](portarias/PORT-SERES-644-2026.md) | portaria | Educação | Portaria MEC 836/2026 |
