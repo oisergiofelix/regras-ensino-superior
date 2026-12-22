@@ -7,10 +7,10 @@ enunciado: >-
   estão sujeitas a três funções do Estado: regulação, por meio de atos autorizativos;
   supervisão, preventiva ou corretiva; e avaliação, que embasa as duas anteriores.
 fontes:
-  - titulo: Decreto 9.235/2017, arts. 1º e 2º
-    url: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm
+  - titulo: Decreto 9.235/2017, arts. 1º, 2º, 5º, 6º, 7º, 8º, 10, 39, 40, 41, 45, 49 e 108
+    url: https://planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm
     tipo: norma
-vigente_desde: '2017-12-15'
+vigente_desde: '2017-12-18'
 vigente_ate: null
 escopo:
   organizacao: [todas]
@@ -24,6 +24,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Distingue autorização prévia e criação de cursos por ato próprio e corrige o início da vigência.
   - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
@@ -39,4 +42,6 @@ A Secretaria de Regulação e Supervisão da Educação Superior (SERES), do MEC
 
 ## Na prática
 
-Todo curso de graduação de uma instituição privada passa por um ciclo de atos: é autorizado antes de começar, reconhecido antes de formar a primeira turma e tem o reconhecimento renovado periodicamente. Em cada ato o corpo docente é avaliado.
+Faculdades precisam de autorização prévia do MEC para ofertar cursos de graduação (art. 39). Universidades e centros universitários podem criar cursos por ato próprio nos limites de sua autonomia e devem comunicá-los à SERES (art. 40). Direito, Medicina, Odontologia, Psicologia e Enfermagem exigem autorização do MEC também nessas instituições (art. 41).
+
+A autonomia para criar o curso não dispensa o reconhecimento. O art. 45 trata da validade nacional dos diplomas e o art. 49 disciplina o reconhecimento e sua renovação.
