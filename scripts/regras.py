@@ -477,7 +477,7 @@ def artigos_do_texto(corpo: str) -> list[dict]:
         if cab:
             nivel = len(cab.group(1))
             titulos = {n: t for n, t in titulos.items() if n < nivel}
-            if cab.group(2) not in TITULOS_FORA_DA_LEI:
+            if cab.group(2) not in TITULOS_FORA_DA_LEI and not cab.group(2).startswith("Como ler"):
                 titulos[nivel] = cab.group(2)
         elif m:
             atual = {"ancora": m.group(1), "localizacao": " > ".join(titulos[n] for n in sorted(titulos)),
@@ -891,6 +891,10 @@ qualquer quando quanto quais qual quem respectivo respectiva respectivos respect
 sendo será serão seus suas sobre também tanto todas todos toda todo termos alínea alíneas artigo artigos
 deve dois duas três quatro cinco seis sete oito nove lei leis decreto decretos portaria resolução redação
 dada incluído incluída revogado revogada vide regulamento vigência nº art arts
+cujo cuja cujos cujas sido tenha tenham dentro fora estar está estejam esteja foram forem fosse ser serem
+apenas somente inclusive exceto caso casos modo meio partir sejam seu sua ainda desta dessa nestes nestas
+referido referida referidos referidas previsto prevista previstos previstas observado observada observados
+respeitado respeitada respeitados dispõe trata trate aquelas aqueles estiver estiverem houver puder
 """.split())
 
 NOTA_DE_EDICAO = re.compile(
@@ -917,6 +921,22 @@ def resumo_do_artigo(a: dict, limite: int = 160) -> str:
     return texto[:limite].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
 
 
+# Página que passa disso é dividida: ferramentas de leitura cortam arquivos grandes.
+LIMITE_PAGINA = 20_000
+
+SUFIXOS = ("amentos", "imentos", "amento", "imento", "adoras", "adores", "adora", "ador", "ações", "ação",
+           "idades", "idade", "mente", "ados", "adas", "idos", "idas", "ado", "ada", "ido", "ida", "ais", "al")
+
+
+def radical(palavra: str) -> str:
+    """Corte grosseiro de terminação, só para juntar variantes como saneador, saneadoras e saneamento."""
+    for sufixo in SUFIXOS:
+        if palavra.endswith(sufixo) and len(palavra) - len(sufixo) >= 4:
+            return palavra.removesuffix(sufixo)
+    base = palavra[:-1] if palavra.endswith("s") else palavra
+    return base[:-1] if base[-1] in "aeo" and len(base) > 4 else base
+
+
 def _palavras(texto: str) -> set[str]:
     texto = texto.lower().replace("ü", "u")  # textos antigos escrevem "freqüência"
     return {p for p in re.findall(r"[a-zà-öø-ÿ]+(?:-[a-zà-öø-ÿ]+)*", texto)
@@ -924,48 +944,100 @@ def _palavras(texto: str) -> set[str]:
 
 
 def termos_da_norma(artigos: list[dict]) -> dict[str, list[str]]:
-    """Índice remissivo: de cada palavra para os artigos onde ela aparece. Palavra que está em
-    mais de um quinto dos artigos não ajuda a escolher e fica de fora."""
+    """Índice remissivo: das palavras para os artigos onde aparecem. Variantes dividem a linha
+    ("saneador/saneamento"). Termo que está em mais de um quinto dos artigos não ajuda a escolher
+    e fica de fora."""
     onde = {}
-    for a in artigos:
+    for i, a in enumerate(artigos):
         for p in _palavras(texto_limpo(a)):
-            onde.setdefault(p, []).append(a["ancora"])
+            onde.setdefault(p, set()).add(i)
+    grupos = {}
+    for p in sorted(onde):
+        grupos.setdefault(radical(p), []).append(p)
     teto = max(10, len(artigos) // 5)
-    return {p: onde[p] for p in sorted(onde) if len(onde[p]) <= teto}
+    termos = {}
+    for palavras in grupos.values():
+        juntos = set().union(*(onde[p] for p in palavras))
+        # Grupo comum demais: cada variante volta a valer sozinha.
+        linhas = [(palavras, juntos)] if len(juntos) <= teto else [([p], onde[p]) for p in palavras]
+        for nomes, indices in linhas:
+            if len(indices) <= teto:
+                termos["/".join(nomes)] = [artigos[i]["ancora"] for i in sorted(indices)]
+    return dict(sorted(termos.items()))
 
 
-def pagina_indice(n: Norma, citado_por: dict) -> str:
-    linhas = [
+def em_partes(blocos: list, limite: int) -> list[list]:
+    """Agrupa blocos (chave, texto) sem passar do limite de caracteres por grupo."""
+    partes, tamanho = [[]], 0
+    for bloco in blocos:
+        if partes[-1] and tamanho + len(bloco[1]) > limite:
+            partes.append([])
+            tamanho = 0
+        partes[-1].append(bloco)
+        tamanho += len(bloco[1]) + 1
+    return partes
+
+
+def _grava_indice(pasta: Path, nome: str, cabecalho: list[str], blocos: list, descreve) -> None:
+    """Grava o índice numa página só ou, se for grande, numa capa com o que há em cada parte."""
+    url = f"{SITE}/normas/{pasta.name}/{nome}"
+    partes = em_partes(blocos, LIMITE_PAGINA - len("\n".join(cabecalho)) - 200)
+    if len(partes) == 1:
+        paginas = {f"{nome}.md": cabecalho + [t for _, t in partes[0]]}
+    else:
+        capa = cabecalho + ["Está dividido em partes. Abra só a que interessa:", ""]
+        paginas = {f"{nome}.md": capa}
+        for i, parte in enumerate(partes, 1):
+            capa.append(f"- [Parte {i}]({url}-{i}.md): {descreve([c for c, _ in parte])}")
+            paginas[f"{nome}-{i}.md"] = [cabecalho[0] + f" (parte {i} de {len(partes)})", "",
+                                         f"Todas as partes: {url}.md", ""] + [t for _, t in parte]
+    for arquivo, linhas in paginas.items():
+        (pasta / arquivo).write_text("\n".join(linhas) + "\n", encoding="utf-8")
+
+
+def grava_indices(n: Norma, citado_por: dict, pasta: Path) -> None:
+    cabecalho = [
         f"# Índice de artigos: {n.cab['titulo']}",
         "",
-        f"Uma linha por artigo, com o começo da redação. Abra o link para ler o texto. "
+        "Uma linha por artigo, com o começo da redação. Abra o link para ler o texto. "
         f"Para procurar por assunto: {SITE}/normas/{n.id}/termos.md",
+        "",
     ]
-    local = None
+    blocos, local = [], object()
     for a in n.artigos:
-        if a["localizacao"] != local:
-            local = a["localizacao"]
-            linhas += ["", f"## {local or 'Sem divisão'}", ""]
         regras = citado_por.get((n.id, a["ancora"]))
         sufixo = f" (regras: {', '.join(regras)})" if regras else ""
-        linhas.append(f"- [{a['rotulo']}]({SITE}/normas/{n.id}/{a['ancora']}.md): {resumo_do_artigo(a)}{sufixo}")
-    return "\n".join(linhas) + "\n"
+        linha = f"- [{a['rotulo']}]({SITE}/normas/{n.id}/{a['ancora']}.md): {resumo_do_artigo(a)}{sufixo}"
+        if a["localizacao"] != local:
+            local = a["localizacao"]
+            linha = f"\n## {local or 'Sem divisão'}\n\n{linha}"
+        blocos.append((a, linha))
 
+    def artigos_da_parte(artigos):
+        locais = dict.fromkeys(a["localizacao"].split(" > ")[-1].rstrip(".") for a in artigos if a["localizacao"])
+        return f"{artigos[0]['rotulo']} a {artigos[-1]['rotulo']}" + (f". {'; '.join(locais)}" if locais else "")
 
-def pagina_termos(n: Norma) -> str:
-    linhas = [
+    _grava_indice(pasta, "indice", cabecalho, blocos, artigos_da_parte)
+
+    cabecalho = [
         f"# Termos: {n.cab['titulo']}",
         "",
-        "Índice remissivo: em que artigos cada palavra aparece. Palavras presentes em boa parte da norma ficam de fora. "
+        "Índice remissivo: em que artigos cada palavra aparece, com as variantes na mesma linha. "
+        "Palavras presentes em boa parte da norma ficam de fora. "
         f"Para ler um artigo, troque N em {SITE}/normas/{n.id}/art-N.md pelo número da lista, como 1 ou 2-a. "
         f"Índice dos artigos: {SITE}/normas/{n.id}/indice.md",
         "",
     ]
-    linhas += [f"{palavra}: {', '.join(a.removeprefix('art-') for a in arts)}" for palavra, arts in termos_da_norma(n.artigos).items()]
-    return "\n".join(linhas) + "\n"
+    blocos = [(t, f"{t}: {', '.join(a.removeprefix('art-') for a in arts)}")
+              for t, arts in termos_da_norma(n.artigos).items()]
+    _grava_indice(pasta, "termos", cabecalho, blocos,
+                  lambda ts: f"de \"{ts[0].split('/')[0]}\" a \"{ts[-1].split('/')[0]}\"")
 
 
 def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
+    i = n.artigos.index(a)
+    vizinhos = [f"Artigo {nome}: {SITE}/normas/{n.id}/{n.artigos[j]['ancora']}.md"
+                for nome, j in (("anterior", i - 1), ("seguinte", i + 1)) if 0 <= j < len(n.artigos)]
     linhas = [
         f"# {a['rotulo']}: {n.cab['titulo']}",
         "",
@@ -973,6 +1045,7 @@ def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
         f"Texto oficial: {n.cab['url_oficial']}. Conferido em {n.cab['conferido_em']}.",
         f"Norma completa: {SITE}/{n.caminho}#{a['ancora']}",
         f"Outros artigos: {SITE}/normas/{n.id}/indice.md",
+        *vizinhos,
         "",
         "## Texto vigente",
         "",
@@ -1085,8 +1158,7 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
             dados["url_indice"] = f"{SITE}/normas/{n.id}/indice.md"
             dados["url_termos"] = f"{SITE}/normas/{n.id}/termos.md"
             dados["url_dados"] = f"{SITE}/normas/{n.id}.json"
-            (saida / "normas" / n.id / "indice.md").write_text(pagina_indice(n, citado_por), encoding="utf-8")
-            (saida / "normas" / n.id / "termos.md").write_text(pagina_termos(n), encoding="utf-8")
+            grava_indices(n, citado_por, saida / "normas" / n.id)
             _grava_json(saida / "normas" / f"{n.id}.json",
                         {"versao_formato": VERSAO_FORMATO, "site": SITE, **dados, "artigos": artigos})
         lista_normas.append(dados)

@@ -11,6 +11,7 @@ from regras import (  # noqa: E402
     ARQUIVO_ARVORE, Norma, Regra, arvore_md, artigos_citados, artigos_do_texto, base_legal, carregar_normas,
     comparar, pendencias, publicar, validar_conjunto, validar_datas, validar_normas, validar_regra, verificar_arvore,
     resumo_do_artigo, termos_da_norma,
+    LIMITE_PAGINA, grava_indices,
 )
 
 HOJE = date(2026, 12, 21)
@@ -441,3 +442,29 @@ def test_termos_ignoram_trema_e_palavras_de_toda_a_norma():
     termos = termos_da_norma(artigos)
     assert termos["frequência"] == ["art-1"]
     assert "instituição" not in termos
+
+
+def test_termos_juntam_variantes():
+    artigos = [{"ancora": "art-1", "texto": "**Art. 1º** procedimento saneador"},
+               {"ancora": "art-2", "texto": "**Art. 2º** medidas saneadoras"},
+               {"ancora": "art-3", "texto": "**Art. 3º** fase de saneamento"}]
+    assert termos_da_norma(artigos)["saneador/saneadoras/saneamento"] == ["art-1", "art-2", "art-3"]
+
+
+def test_indice_grande_e_dividido_em_partes(tmp_path):
+    artigos = [{"ancora": f"art-{i}", "rotulo": f"Art. {i}", "localizacao": "Capítulo I. Geral",
+                "texto": f"**Art. {i}** " + "conteúdo " * 30} for i in range(1, 301)]
+    pasta = tmp_path / "LEI-1-2000"
+    pasta.mkdir()
+    grava_indices(Norma("x", {"id": "LEI-1-2000", "titulo": "Lei grande"}, "", artigos, {}), {}, pasta)
+    capa = (pasta / "indice.md").read_text(encoding="utf-8")
+    partes = sorted(pasta.glob("indice-*.md"))
+    assert len(partes) > 1 and "Art. 1 a Art. " in capa
+    assert all(len(p.read_text(encoding="utf-8")) <= LIMITE_PAGINA for p in pasta.glob("*.md"))
+    junto = "".join(p.read_text(encoding="utf-8") for p in partes)
+    assert all(f"/art-{i}.md)" in junto for i in range(1, 301))
+
+
+def test_titulo_editorial_nao_vira_localizacao():
+    corpo = '## Como ler o texto abaixo\n\nNota.\n\n<a id="art-1"></a>\n\n**Art. 1º** Texto.\n'
+    assert artigos_do_texto(corpo)[0]["localizacao"] == ""
