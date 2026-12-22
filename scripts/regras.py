@@ -410,7 +410,7 @@ TIPOS_NORMA = {
     "convencao_coletiva": ("convencoes", None, "convenção coletiva"),
 }
 EMISSORES = {"Assembleia Nacional Constituinte", "Congresso Nacional", "Presidência da República", "CNE",
-             "CONAES", "MEC", "INEP", "Sindicatos"}
+             "CONAES", "MEC", "INEP", "Sindicatos", "MTE", "ANPD", "CNLGBTQIA+"}
 RAMOS = {
     "educacao": "Educação",
     "trabalho": "Trabalho do professor",

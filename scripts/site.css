@@ -206,3 +206,4 @@ a.chip:hover{transform:translateY(-2px);box-shadow:0 6px 12px -8px rgba(13,47,10
 .item:last-child{border-bottom:0}
 .item b{display:block}
 .item span{display:block;color:var(--mute);font-size:15px}
+.arvore h3{font-size:19px;color:var(--azul);padding:22px 0 8px;border-bottom:2px solid var(--azul)}

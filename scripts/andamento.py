@@ -245,9 +245,15 @@ def _estado(n: dict) -> str:
 
 
 def itens_do_roadmap(texto: str) -> list[dict]:
-    """Os itens de ROADMAP.md: linhas no formato `- **Título.** Descrição`."""
-    return [{"titulo": t.rstrip("."), "texto": d.strip()}
-            for t, d in re.findall(r"^- \*\*(.+?)\*\*(.*)$", texto, re.MULTILINE)]
+    """Os itens de ROADMAP.md: linhas `- **Título.** Descrição`, agrupadas pelo `###` acima delas."""
+    itens, grupo = [], ""
+    for linha in texto.splitlines():
+        if linha.startswith("### "):
+            grupo = linha[4:].strip()
+        m = re.match(r"- \*\*(.+?)\*\*(.*)$", linha)
+        if m:
+            itens.append({"grupo": grupo, "titulo": m[1].rstrip("."), "texto": m[2].strip()})
+    return itens
 
 
 def _sem_links(texto: str) -> str:
@@ -256,7 +262,14 @@ def _sem_links(texto: str) -> str:
 
 def a_fazer_html(itens: list[dict], em_aberto: list[dict]) -> str:
     e = html.escape
-    linhas = [f'<div class="item"><b>{e(i["titulo"])}</b><span>{e(_sem_links(i["texto"]))}</span></div>' for i in itens]
+    linhas, grupo = [], ""
+    for i in itens:
+        if i.get("grupo") and i["grupo"] != grupo:
+            grupo = i["grupo"]
+            linhas.append(f"<h3>{e(grupo)}</h3>")
+        linhas.append(f'<div class="item"><b>{e(i["titulo"])}</b><span>{e(_sem_links(i["texto"]))}</span></div>')
+    if em_aberto:
+        linhas.append("<h3>Pontos em aberto nas regras</h3>")
     linhas += [f'<div class="item"><b><a href="{e(SITE)}/{e(p["caminho"])}">{e(p["regra"])}: {e(p["titulo"])}</a></b>'
                f'<span>{e(_sem_links(p["texto"]))}</span></div>' for p in em_aberto]
     return "".join(linhas) or '<div class="item">Nada pendente.</div>'

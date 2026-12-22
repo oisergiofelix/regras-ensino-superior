@@ -120,6 +120,6 @@ def test_publicacao_grava_inicial_e_roadmap(tmp_path, monkeypatch):
 def test_a_fazer_junta_a_lista_e_o_em_aberto():
     from andamento import a_fazer_html, itens_do_roadmap
     itens = itens_do_roadmap("## A fazer\n\n- **Revisão.** Falta [rotina](x.md) <b>.\n- outra linha\n")
-    assert itens == [{"titulo": "Revisão", "texto": "Falta [rotina](x.md) <b>."}]
+    assert itens == [{"grupo": "", "titulo": "Revisão", "texto": "Falta [rotina](x.md) <b>."}]
     html_ = a_fazer_html(itens, [{"regra": "RA-DOC-900", "titulo": "T", "texto": "Conferir.", "caminho": "regras/x.md"}])
     assert "Falta rotina &lt;b&gt;." in html_ and "RA-DOC-900: T" in html_ and "/regras/x.md" in html_
