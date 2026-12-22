@@ -82,20 +82,9 @@ Há dois grupos de data, e eles não se confundem. `vigente_desde` e `vigente_at
 
 As datas da base saem do `historico` de cada regra, que guarda todas as mudanças da mais recente para a mais antiga e nunca perde linhas. A verificação automática confere se as três datas batem com ele. A tabela completa está em [CONTRIBUTING.md](CONTRIBUTING.md#o-histórico-e-as-datas).
 
-## Status e confiança
+## Como a base funciona
 
-| status | significado |
-| --- | --- |
-| vigente | a fonte está em vigor na data de `conferido_em` |
-| em_revisao | a norma está sendo alterada; a regra pode mudar |
-| historica | a regra deixou de valer, mas fica registrada para consulta |
-| a_confirmar | a regra veio de fonte secundária e ainda não foi conferida na norma |
-
-| confianca | significado |
-| --- | --- |
-| alta | conferida no texto da norma ou em fonte oficial |
-| media | conferida em fonte secundária confiável: associação do setor, escritório de advocacia, imprensa especializada |
-| baixa | indício, ainda sem fonte que sustente bem |
+O que entra, o que cada status e nível de confiança significam, o que o sistema cobra e o que depende de revisão estão em [COMO-FUNCIONA.md](COMO-FUNCIONA.md).
 
 ## Contribuir
 
@@ -110,6 +99,8 @@ O que já está na base e o que falta fica na [página de roadmap](https://oiser
 ```
 regras/<tema>/RA-*.md   as regras
 regras/_modelo.md       modelo para regra nova
+COMO-FUNCIONA.md        as regras do produto
+assuntos.yaml           do assunto ao artigo de lei
 normas/                 textos e fichas das normas, a escada e a árvore
 temas/                  textos por assunto
 glossario.md, fontes.md

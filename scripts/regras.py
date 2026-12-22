@@ -1112,6 +1112,16 @@ def validar_assuntos(assuntos: list, normas: list[Norma]) -> list[str]:
     return erros
 
 
+LINK_DE_ARTIGO = re.compile(r"\]\((?:\.\./)+normas/[a-z_]+/(?:[A-Z]{2}/)?([A-Z0-9-]+)\.md#(art-[0-9a-z-]+)\)")
+
+
+def com_links_de_artigo(texto: str, existentes: set) -> str:
+    """No site, um link para um artigo abre a página dele, e não a norma inteira."""
+    def troca(m):
+        return f"]({SITE}/normas/{m[1]}/{m[2]}.md)" if (m[1], m[2]) in existentes else m[0]
+    return LINK_DE_ARTIGO.sub(troca, texto)
+
+
 def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
     i = n.artigos.index(a)
     vizinhos = [f"Artigo {nome}: {SITE}/normas/{n.id}/{n.artigos[j]['ancora']}.md"
@@ -1131,9 +1141,10 @@ def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
         "",
     ]
     if n.cab.get("historico"):
-        linhas += ["## Histórico", ""]
-        linhas.append(n.historico.get(a["ancora"], "Nenhuma mudança registrada desde a publicação original."))
-        linhas.append("")
+        mudou = a["ancora"] in n.historico
+        linhas += ["## Histórico", "",
+                   f"Redações anteriores e mudanças: {SITE}/normas/{n.id}/{a['ancora']}-historico.md" if mudou
+                   else "Nenhuma mudança registrada desde a publicação original.", ""]
     if regras_ligadas:
         linhas += ["## Regras da base que citam este artigo", ""]
         linhas += [f"- [{r.id}]({SITE}/{r.caminho}): {r.cab['titulo']}" for r in regras_ligadas]
@@ -1141,7 +1152,8 @@ def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
     return "\n".join(linhas)
 
 
-def grava_indices_gerais(regras: list[Regra], normas: list[Norma], assuntos: list, saida: Path) -> None:
+def grava_indices_gerais(regras: list[Regra], normas: list[Norma], assuntos: list, citado_por: dict,
+                         saida: Path) -> None:
     """Os índices por onde se entra: regras de cada tema, normas com texto e assuntos."""
     for tema, (nome, _) in NOMES_TEMA.items():
         # As que valem hoje vêm primeiro; as históricas, no fim.
@@ -1180,6 +1192,10 @@ def grava_indices_gerais(regras: list[Regra], normas: list[Norma], assuntos: lis
         for n, artigos in por_norma:
             links = ", ".join(f"[{a['rotulo']}]({SITE}/normas/{n.id}/{a['ancora']}.md)" for a in artigos)
             linhas.append(f"- {n.apelido}: {links}")
+        ligadas = sorted({i for n, artigos in por_norma for a in artigos for i in citado_por.get((n.id, a["ancora"]), [])})
+        if ligadas:
+            caminho = {r.id: r.caminho for r in regras}
+            linhas.append(f"- Regras da base: {', '.join(f'[{i}]({SITE}/{caminho[i]})' for i in ligadas)}")
         blocos.append((assunto["assunto"], "\n".join(linhas)))
     grava_paginado("assuntos.md", saida,
                    ["# Assuntos", "",
@@ -1193,6 +1209,7 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
     ordenadas = sorted(regras, key=lambda r: r.id)
     normas = carregar_normas(raiz)
     ligacoes = base_legal(ordenadas, normas)
+    existentes = {(n.id, a["ancora"]) for n in normas if n.cab.get("extracao") != "planejada" for a in n.artigos}
     por_id = {r.id: r for r in ordenadas}
     norma_por_id = {n.id: n for n in normas}
 
@@ -1212,7 +1229,7 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
                  "artigo": next(a["rotulo"] for a in norma_por_id[nid].artigos if a["ancora"] == anc) if anc else None,
                  "url": url_artigo(nid, anc) if anc else f"{SITE}/{norma_por_id[nid].caminho}"}
                 for nid, anc in ligacoes.get(r.id, [])],
-            "corpo": r.corpo,
+            "corpo": com_links_de_artigo(r.corpo, existentes),
         })
     ultima = max((str(r.cab["atualizado_em"]) for r in ordenadas), default=None)
     _grava_json(saida / "regras.json", {
@@ -1254,6 +1271,10 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
             pagina = saida / "normas" / n.id / f"{a['ancora']}.md"
             pagina.parent.mkdir(parents=True, exist_ok=True)
             pagina.write_text(pagina_do_artigo(n, a, regras_ligadas), encoding="utf-8")
+            if n.cab.get("historico") and a["ancora"] in n.historico:
+                pagina.with_name(f"{a['ancora']}-historico.md").write_text(
+                    f"# Histórico do {a['rotulo']}: {n.cab['titulo']}\n\nTexto vigente: "
+                    f"{SITE}/normas/{n.id}/{a['ancora']}.md\n\n{n.historico[a['ancora']]}\n", encoding="utf-8")
             artigos.append({
                 "id": f"{n.id}-{a['ancora']}",
                 "artigo": a["rotulo"],
@@ -1299,16 +1320,19 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
         copiados += [p.relative_to(raiz).as_posix() for p in sorted((raiz / "temas").glob("*.md"))]
     if (raiz / "normas").is_dir():
         copiados += [p.relative_to(raiz).as_posix() for p in sorted((raiz / "normas").rglob("*.md"))]
-    copiados += [c for c in ("README.md", "ROADMAP.md", "AGENTS.md", "CONTRIBUTING.md", "glossario.md", "fontes.md", "LICENSE") if (raiz / c).is_file()]
+    copiados += [c for c in ("COMO-FUNCIONA.md", "README.md", "ROADMAP.md", "AGENTS.md", "CONTRIBUTING.md", "glossario.md", "fontes.md", "LICENSE") if (raiz / c).is_file()]
     for c in copiados:
         _copia(raiz, saida, c)
+        if c.startswith(("regras/", "temas/")):
+            destino = saida / c
+            destino.write_text(com_links_de_artigo(destino.read_text(encoding="utf-8"), existentes), encoding="utf-8")
 
-    grava_indices_gerais(ordenadas, normas, carregar_assuntos(raiz), saida)
+    grava_indices_gerais(ordenadas, normas, carregar_assuntos(raiz), citado_por, saida)
     temas = [(p.relative_to(raiz).as_posix(), _titulo_md(p.read_text(encoding="utf-8"), p.stem))
              for p in sorted((raiz / "temas").glob("*.md"))] if (raiz / "temas").is_dir() else []
     agentes = (raiz / "AGENTS.md").read_text(encoding="utf-8") if (raiz / "AGENTS.md").is_file() else ""
     (saida / "llms.txt").write_text(llms_txt(ordenadas, temas, agentes), encoding="utf-8")
-    (saida / "llms-full.txt").write_text(llms_full(ordenadas, temas, raiz), encoding="utf-8")
+    (saida / "llms-full.txt").write_text(com_links_de_artigo(llms_full(ordenadas, temas, raiz), existentes), encoding="utf-8")
     (saida / "index.html").write_text(index_html(ordenadas, normas, temas, ultima), encoding="utf-8")
 
 
@@ -1345,6 +1369,7 @@ def llms_txt(regras: list[Regra], temas: list, agentes: str) -> str:
         "",
         f"- [Glossário]({SITE}/glossario.md)",
         f"- [Fontes]({SITE}/fontes.md)",
+        f"- [Como a base funciona]({SITE}/COMO-FUNCIONA.md): as regras do produto",
         f"- [Instruções completas para agentes]({SITE}/AGENTS.md)",
         f"- [Repositório]({REPOSITORIO})",
         "",
@@ -1397,6 +1422,7 @@ def index_html(regras: list[Regra], normas: list[Norma], temas: list, ultima) ->
         "<h2>Para agentes e sistemas</h2>"
         + lista([("llms.txt", "llms.txt", ": resumo, instruções de uso e lista de tudo o que está publicado"),
                  ("AGENTS.md", "AGENTS.md", ": instruções para agentes"),
+                 ("COMO-FUNCIONA.md", "Como a base funciona", ": as regras do produto"),
                  ("indice.json", "indice.json", ": lista curta das regras"),
                  ("regras.json", "regras.json", ": todas as regras"),
                  ("normas.json", "normas.json", ": catálogo das normas"),
@@ -1431,13 +1457,18 @@ def verificar_site(saida: Path) -> list[str]:
                 erros.append(f"site: {p.relative_to(saida).as_posix()} tem {tamanho} caracteres; o limite é {limite}")
     # Links para páginas geradas. roadmap.html sai de andamento.py e art-N.md é o modelo de endereço.
     quebrados = set()
-    gerados = [p for padrao in (*PAGINAS_DE_ENTRADA, "normas/*/art-*.md", "*.json", "normas/*.json")
+    gerados = [p for padrao in (*PAGINAS_DE_ENTRADA, "normas/*/art-*.md", "regras/*/*.md", "temas/*.md", "*.json", "normas/*.json")
                for p in saida.glob(padrao)]
     for p in gerados:
         for url in re.findall(re.escape(SITE) + r"/[^\s)\"'`<>]+", p.read_text(encoding="utf-8")):
             alvo = url[len(SITE) + 1:].split("#")[0].rstrip(".,;:")
             if alvo and alvo != "roadmap.html" and "art-N" not in alvo and not (saida / alvo).is_file():
                 quebrados.add(f"site: link quebrado em {p.relative_to(saida).as_posix()}: {alvo}")
+    # Link de artigo que não virou página própria faria o agente abrir a norma inteira.
+    for p in sorted([*saida.glob("regras/*/*.md"), *saida.glob("temas/*.md")]):
+        for m in LINK_DE_ARTIGO.finditer(p.read_text(encoding="utf-8")):
+            erros.append(f"site: {p.relative_to(saida).as_posix()} aponta para {m[1]}#{m[2]}, "
+                         f"que não tem página de artigo")
     return erros + sorted(quebrados)
 
 

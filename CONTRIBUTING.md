@@ -42,45 +42,11 @@ historico:
 
 ## O que a verificação confere
 
-Em todas as regras:
+As regras do produto, com o que o sistema cobra e o que depende de revisão, estão em [COMO-FUNCIONA.md](COMO-FUNCIONA.md). O resultado da verificação aparece na aba Checks do pull request, com uma tabela do que mudou em cada regra.
 
-- campos obrigatórios presentes e com valores aceitos;
-- id no padrão do tema e igual ao início do nome do arquivo, sem repetição;
-- ao menos uma fonte com link; confiança alta só com fonte do tipo `norma` ou `oficial`;
-- regra `historica` com `vigente_ate` preenchido;
-- histórico em ordem, sem datas no futuro, com uma única linha `criacao` no fim, e datas do cabeçalho batendo com ele;
-- `relacionadas` apontando para ids que existem.
+## Assuntos
 
-No que o pull request muda:
-
-- regras não podem ser apagadas; as que deixaram de valer viram `historica`;
-- o id e o `criado_em` de uma regra não mudam;
-- linhas antigas do histórico não mudam;
-- toda mudança tem uma linha nova no histórico, do tipo certo;
-- linha nova não pode ter data anterior à última existente.
-
-O resultado aparece na aba Checks do pull request, com uma tabela do que mudou em cada regra.
-
-## O que o site gera sozinho
-
-Uma regra ou norma nova já entra nos índices, sem passo extra: índice do tema, índice de normas, índice de artigos e de termos, página por artigo e JSON. Índice grande é dividido em partes.
-
-A única lista escrita à mão é `assuntos.yaml`, que leva de um assunto às expressões com que a lei trata dele. O `verificar` gera o site e reprova o pull request quando:
-
-- uma norma com artigos não aparece em nenhum assunto;
-- um assunto não casa com nenhum artigo, ou casa com mais de 12 de uma mesma norma;
-- uma página de índice passa de 20 mil caracteres, ou o `llms.txt` passa de 8 mil;
-- há link quebrado nas páginas geradas.
-
-Ao extrair uma norma, acrescente em `assuntos.yaml` o que alguém perguntaria sobre ela, com as palavras do texto oficial. Os sinônimos que a lei não usa vão em `tambem`.
-
-## Critérios para uma regra entrar
-
-- Trata de gestão acadêmica no ensino superior privado brasileiro.
-- Tem fonte pública com link. Norma ou fonte oficial é o ideal; fonte secundária entra com confiança `media` ou `baixa`.
-- Descreve a regra sem opinião sobre ela.
-- Não tem dado de nenhuma instituição específica nem dado pessoal.
-- Não copia trechos longos de material de terceiros. Resuma e aponte o link.
+Uma regra ou norma nova já entra nos índices do site, sem passo extra. A única lista escrita à mão é `assuntos.yaml`: ao extrair uma norma, acrescente o que alguém perguntaria sobre ela, com as palavras do texto oficial. Os sinônimos que a lei não usa vão em `tambem`. Os limites estão nas [regras 18 a 25](COMO-FUNCIONA.md#para-a-busca-continuar-leve).
 
 ## Quando uma norma muda
 

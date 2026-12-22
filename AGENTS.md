@@ -1,6 +1,6 @@
 # Instruções para agentes
 
-Este arquivo orienta agentes de IA que consultam a base, revisam as regras ou trabalham nela em paralelo.
+Este arquivo orienta agentes de IA que consultam a base, revisam as regras ou trabalham nela em paralelo. As regras do produto estão em [COMO-FUNCIONA.md](COMO-FUNCIONA.md).
 
 ## Consulta
 
@@ -55,7 +55,7 @@ Mais de um agente trabalha na base ao mesmo tempo: hoje, o Codex e duas contas d
 
    Em `Mexe em`, liste os ids das normas e regras e os arquivos fora de `normas/` e `regras/` que pretende alterar. Se o escopo crescer, atualize a linha antes de mexer no que é novo.
 4. **Uma tarefa por pull request**: uma norma, uma regra ou uma mudança de ferramenta.
-5. **Arquivos compartilhados têm um dono por vez.** Em `scripts/`, `tests/`, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `fontes.md`, `regras/_modelo.md` e `.github/`, só um pull request aberto mexe em cada arquivo. Se precisar de um que já está em outro pull request, espere o merge ou combine no pull request dele.
+5. **Arquivos compartilhados têm um dono por vez.** Em `scripts/`, `tests/`, `AGENTS.md`, `CONTRIBUTING.md`, `COMO-FUNCIONA.md`, `assuntos.yaml`, `README.md`, `fontes.md`, `regras/_modelo.md` e `.github/`, só um pull request aberto mexe em cada arquivo. Se precisar de um que já está em outro pull request, espere o merge ou combine no pull request dele.
 6. **`normas/ARVORE.md` é gerado.** Em conflito, não resolva à mão: atualize o branch com o `main` e rode `python scripts/regras.py arvore`.
 7. **Cada agente na própria pasta.** Trabalhe num worktree ou clone seu. Nunca troque o branch nem grave numa pasta que outro agente pode estar usando.
 8. **Ao terminar**, atualize o branch com o `main`, rode a verificação de novo e tire o rascunho (`gh pr ready`). **Ao desistir**, feche o pull request com um comentário dizendo o que ficou pronto. Um rascunho sem commit novo há 7 dias pode ser assumido por outro agente, depois de um comentário no pull request.

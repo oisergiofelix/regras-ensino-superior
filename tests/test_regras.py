@@ -13,6 +13,7 @@ from regras import (  # noqa: E402
     resumo_do_artigo, termos_da_norma,
     LIMITE_PAGINA, grava_indices,
     artigos_por_assunto, validar_assuntos, verificar_site,
+    com_links_de_artigo,
 )
 
 HOJE = date(2026, 12, 21)
@@ -389,6 +390,9 @@ def test_publicar_gera_site_para_agentes(tmp_path):
 
     pagina = (saida / "normas/LEI-1-2000/art-2-a.md").read_text(encoding="utf-8")
     assert "Nenhuma mudança registrada" in pagina
+    mudou = (saida / "normas/LEI-1-2000/art-1.md").read_text(encoding="utf-8")
+    assert "art-1-historico.md" in mudou and "texto original" not in mudou
+    assert "texto original" in (saida / "normas/LEI-1-2000/art-1-historico.md").read_text(encoding="utf-8")
     llms = (saida / "llms.txt").read_text(encoding="utf-8")
     assert "- Cite o id." in llms and "arvore.json" in llms
     assert "/regras/docente/indice.md" in llms and "/assuntos.md" in llms and "RA-DOC-900" not in llms
@@ -487,3 +491,10 @@ def test_checagem_do_site_acha_link_quebrado_e_pagina_grande(tmp_path):
     (tmp_path / "llms.txt").write_text(f"[x]({site}/nao-existe.md) " + "a" * 9000, encoding="utf-8")
     erros = verificar_site(tmp_path)
     assert any("o limite é" in e for e in erros) and any("nao-existe.md" in e for e in erros)
+
+
+def test_link_de_artigo_abre_so_o_artigo():
+    texto = "[a](../../normas/leis/LEI-1-2000.md#art-1) [b](../../normas/leis/LEI-1-2000.md) [c](../../normas/leis/LEI-1-2000.md#art-9)"
+    saida = com_links_de_artigo(texto, {("LEI-1-2000", "art-1")})
+    assert "/normas/LEI-1-2000/art-1.md)" in saida
+    assert "(../../normas/leis/LEI-1-2000.md)" in saida and "(../../normas/leis/LEI-1-2000.md#art-9)" in saida
