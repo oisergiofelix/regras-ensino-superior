@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 47 já com texto no projeto e 94 planejadas. 92 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 48 já com texto no projeto e 93 planejadas. 91 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -90,7 +90,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Resolução CNE/CES 2/2024, revalidação de diplomas estrangeiros](resolucoes/RES-CNE-CES-2-2024.md) (resolução; planejada; a conferir). Vem de: LDB
       - [Resolução CNE/CES 1/2025, DCN de Arquitetura e Urbanismo](resolucoes/RES-CNE-CES-1-2025.md) (resolução; planejada; a conferir). Vem de: LDB
       - [Resolução CNE/CES 2/2025, DCN de Nutrição](resolucoes/RES-CNE-CES-2-2025.md) (resolução; planejada; a conferir). Vem de: LDB
-      - [Resolução CNE/CES 3/2025, DCN de Medicina](resolucoes/RES-CNE-CES-3-2025.md) (resolução; planejada; a conferir). Vem de: LDB
+      - [Resolução CNE/CES 3/2025, DCN de Medicina](resolucoes/RES-CNE-CES-3-2025.md) (resolução; texto completo). Vem de: LDB
       - [Resolução CNE/CES 1/2026, DCN de Enfermagem](resolucoes/RES-CNE-CES-1-2026.md) (resolução; texto completo). Vem de: LDB
       - [Resolução CNE/CES 2/2026, DCN de Estatística](resolucoes/RES-CNE-CES-2-2026.md) (resolução; planejada; a conferir). Vem de: LDB
       - [Resolução CNE/CES 3/2026, DCN de Moda](resolucoes/RES-CNE-CES-3-2026.md) (resolução; planejada; a conferir). Vem de: LDB
@@ -203,7 +203,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 4 | [Resolução CNE/CES 2/2024, revalidação de diplomas estrangeiros](resolucoes/RES-CNE-CES-2-2024.md) | resolução | Educação | LDB |
 | 4 | [Resolução CNE/CES 1/2025, DCN de Arquitetura e Urbanismo](resolucoes/RES-CNE-CES-1-2025.md) | resolução | Educação | LDB |
 | 4 | [Resolução CNE/CES 2/2025, DCN de Nutrição](resolucoes/RES-CNE-CES-2-2025.md) | resolução | Educação | LDB |
-| 4 | [Resolução CNE/CES 3/2025, DCN de Medicina](resolucoes/RES-CNE-CES-3-2025.md) | resolução | Educação | LDB |
 | 4 | [Parecer CNE/CP 10/2026, prazo das licenciaturas](resolucoes/PAR-CNE-CP-10-2026.md) | parecer | Educação | CNE/CP 4/2024 |
 | 4 | [Resolução CNE/CES 2/2026, DCN de Estatística](resolucoes/RES-CNE-CES-2-2026.md) | resolução | Educação | LDB |
 | 4 | [Resolução CNE/CES 3/2026, DCN de Moda](resolucoes/RES-CNE-CES-3-2026.md) | resolução | Educação | LDB |
