@@ -18,8 +18,8 @@ fontes:
   - titulo: Resolução CNE/CES 3/2010, arts. 3º e 8º
     url: https://www.gov.br/mec/pt-br/cne/pdf/normas-classificadas-por-assunto/credenciamento-recredenciamento/rces003_10.pdf
     tipo: norma
-  - titulo: Portaria Normativa MEC 20/2017, art. 6º
-    url: https://daffy.ufs.br/uploads/page_attach/path/20545/Republicada-Port-Normativa-020-2017.pdf
+  - titulo: Portaria MEC 381/2025, art. 31 (nova redação do art. 6º da Portaria Normativa MEC 20/2017)
+    url: https://mecnormas.mec.gov.br/pesquisa/detalhar/4599
     tipo: norma
   - titulo: Parecer CNE/CES 646/2024, exemplo de apuração
     url: https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ces/2024/pces646_24.pdf
@@ -38,6 +38,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Corrige a citação do art. 6º da Portaria Normativa MEC 20/2017, que ganhou nova redação em 2025.
   - data: '2026-12-21'
     tipo: alteracao
     descricao: Descreve como o percentual é apurado nos processos consultados.
@@ -61,7 +64,7 @@ A LDB define a universidade como instituição pluridisciplinar com produção i
 
 ## Como se apura
 
-A base não localizou norma que diga se o percentual se calcula por pessoa ou por vínculo, nem que fixe uma data de referência. Nos processos de recredenciamento consultados, a SERES e o CNE usam o número de docentes e o percentual informados no relatório de avaliação in loco do INEP (Parecer CNE/CES 646/2024). No recredenciamento, o descumprimento de requisito da organização acadêmica leva a protocolo de compromisso (Portaria Normativa MEC 20/2017, art. 6º, § 1º).
+A base não localizou norma que diga se o percentual se calcula por pessoa ou por vínculo, nem que fixe uma data de referência. Nos processos de recredenciamento consultados, a SERES e o CNE usam o número de docentes e o percentual informados no relatório de avaliação in loco do INEP (Parecer CNE/CES 646/2024). No recredenciamento, o descumprimento do percentual mínimo de titulação ou de outro requisito obrigatório da organização acadêmica leva a protocolo de compromisso, e pode haver medida cautelar enquanto ele durar (Portaria Normativa MEC 20/2017, art. 6º, na redação da Portaria MEC 381/2025). A redação vale para os processos em trâmite em 19/5/2025 e posteriores.
 
 ## Na prática
 
@@ -79,3 +82,6 @@ Texto no projeto:
 
 - [Decreto 9.235/2017](../../normas/decretos/DEC-9235-2017.md), arts. [17](../../normas/decretos/DEC-9235-2017.md#art-17) e [93](../../normas/decretos/DEC-9235-2017.md#art-93)
 - [Lei 9.394/1996](../../normas/leis/LEI-9394-1996.md), art. [52](../../normas/leis/LEI-9394-1996.md#art-52)
+- [Resolução CNE/CES 3/2010](../../normas/resolucoes/RES-CNE-CES-3-2010.md): só a ficha, o texto ainda não está no projeto.
+- [Portaria Normativa MEC 20/2017](../../normas/portarias/PORT-MEC-20-2017.md): só a ficha, o texto ainda não está no projeto.
+- [Portaria MEC 381/2025](../../normas/portarias/PORT-MEC-381-2025.md), art. [31](../../normas/portarias/PORT-MEC-381-2025.md#art-31)

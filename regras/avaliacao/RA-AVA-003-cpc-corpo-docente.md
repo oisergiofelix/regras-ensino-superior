@@ -34,6 +34,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Liga a base legal à ficha da norma na árvore.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Pesos conferidos na nota técnica do CPC 2023 (NT 19/2024).
   - data: '2026-12-21'
@@ -79,3 +82,4 @@ Texto no projeto:
 - [Lei 10.861/2004](../../normas/leis/LEI-10861-2004.md), arts. [4º](../../normas/leis/LEI-10861-2004.md#art-4) e [8º](../../normas/leis/LEI-10861-2004.md#art-8)
 - [Nota técnica do INEP sobre o cálculo do CPC 2023](../../normas/instrumentos/NT-INEP-CPC-2023.md): componentes e pesos.
 - [Nota técnica do INEP sobre o cálculo do CPC (2019)](../../normas/instrumentos/NT-INEP-CPC-2019.md): componentes e pesos.
+- [Portaria Normativa MEC 840/2018](../../normas/portarias/PORT-MEC-840-2018.md): só a ficha, o texto ainda não está no projeto.

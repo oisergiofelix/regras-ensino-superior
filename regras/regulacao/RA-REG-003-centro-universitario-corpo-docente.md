@@ -28,6 +28,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Liga a base legal à ficha da norma na árvore.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Descreve como o percentual é apurado nos processos consultados.
   - data: '2026-12-21'
@@ -62,3 +65,4 @@ Nos processos consultados, o percentual é apurado sobre o número de docentes i
 Texto no projeto:
 
 - [Decreto 9.235/2017](../../normas/decretos/DEC-9235-2017.md), arts. [15](../../normas/decretos/DEC-9235-2017.md#art-15), [16](../../normas/decretos/DEC-9235-2017.md#art-16), [40](../../normas/decretos/DEC-9235-2017.md#art-40), [41](../../normas/decretos/DEC-9235-2017.md#art-41), [93](../../normas/decretos/DEC-9235-2017.md#art-93) e [108](../../normas/decretos/DEC-9235-2017.md#art-108)
+- [Resolução CNE/CES 1/2010](../../normas/resolucoes/RES-CNE-CES-1-2010.md): só a ficha, o texto ainda não está no projeto.
