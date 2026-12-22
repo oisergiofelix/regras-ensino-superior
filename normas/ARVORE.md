@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 28 normas: 20 já com texto no projeto e 8 planejadas. 3 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 28 normas: 21 já com texto no projeto e 7 planejadas. 3 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -12,7 +12,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
 
 - [Constituição Federal de 1988](constituicao/CF-1988.md) (Constituição; trecho)
   - **Educação**
-    - [Lei 9.131/1995, Conselho Nacional de Educação](leis/LEI-9131-1995.md) (lei; planejada). Vem de: Constituição, art. 22
+    - [Lei 9.131/1995, Conselho Nacional de Educação](leis/LEI-9131-1995.md) (lei; texto completo). Vem de: Constituição, art. 22. Regras: RA-REG-004
       - [Resolução CNE/CES 7/2018, diretrizes da extensão na educação superior](resolucoes/RES-CNE-CES-7-2018.md) (resolução; texto completo). Vem de: Lei do CNE; LDB; PNE 2014. Regras: RA-REG-004
     - [Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional](leis/LEI-9394-1996.md) (lei; texto completo). Vem de: Constituição, art. 22, art. 205. Regras: RA-REG-002
       - [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) (lei; texto completo). Vem de: LDB, art. 9º. Regras: RA-AVA-001, RA-AVA-002, RA-AVA-003, RA-AVA-004, RA-AVA-005
@@ -50,7 +50,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 
 | degrau | norma | tipo | ramo | vem de |
 | --- | --- | --- | --- | --- |
-| 2 | [Lei 9.131/1995, Conselho Nacional de Educação](leis/LEI-9131-1995.md) | lei | Educação | Constituição, art. 22 |
 | 2 | [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) | lei | Educação | Constituição, art. 214 |
 | 2 | [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) | decreto-lei | Trabalho do professor | Constituição, art. 7º |
 | 5 | [Portaria MEC 506/2025, regulamentação da educação a distância na graduação](portarias/PORT-MEC-506-2025.md) | portaria | Educação | Decreto da EAD |
