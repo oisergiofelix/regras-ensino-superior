@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 28 normas: 21 já com texto no projeto e 7 planejadas. 3 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 28 normas: 22 já com texto no projeto e 6 planejadas. 3 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -28,7 +28,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](portarias/PORT-MEC-378-2025.md) (portaria; texto completo). Vem de: Decreto da EAD
         - [Portaria MEC 381/2025, transição para o marco da educação a distância](portarias/PORT-MEC-381-2025.md) (portaria; texto completo). Vem de: Decreto da EAD
         - [Portaria MEC 506/2025, regulamentação da educação a distância na graduação](portarias/PORT-MEC-506-2025.md) (portaria; planejada). Vem de: Decreto da EAD
-    - [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) (lei; planejada; histórica, substituída por PNE 2026). Vem de: Constituição, art. 214
+    - [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) (lei; trecho; histórica, substituída por PNE 2026). Vem de: Constituição, art. 214. Regras: RA-REG-004
     - [Lei 15.388/2026, Plano Nacional de Educação 2026-2036](leis/LEI-15388-2026.md) (lei; trecho). Vem de: Constituição, art. 214
   - **Trabalho do professor**
     - [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) (decreto-lei; planejada). Vem de: Constituição, art. 7º
@@ -50,7 +50,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 
 | degrau | norma | tipo | ramo | vem de |
 | --- | --- | --- | --- | --- |
-| 2 | [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) | lei | Educação | Constituição, art. 214 |
 | 2 | [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) | decreto-lei | Trabalho do professor | Constituição, art. 7º |
 | 5 | [Portaria MEC 506/2025, regulamentação da educação a distância na graduação](portarias/PORT-MEC-506-2025.md) | portaria | Educação | Decreto da EAD |
 | 6 | [Nota técnica do INEP sobre o cálculo do CPC (2019)](instrumentos/NT-INEP-CPC-2019.md) | nota técnica | Educação | Lei do Sinaes |

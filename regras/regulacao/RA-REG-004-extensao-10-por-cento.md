@@ -12,6 +12,9 @@ fontes:
   - titulo: Resolução CNE/CES 7/2018, arts. 4º e 6º
     url: https://www.icex.ufmg.br/icex_novo/wp-content/uploads/2022/08/DOU_-_Principios_e_Diretrizes_da_Extensao.pdf
     tipo: norma
+  - titulo: Lei 13.005/2014, art. 1º (Anexo, estratégia 12.7, referência histórica)
+    url: https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13005.htm
+    tipo: norma
   - titulo: Parecer CNE/CES 487/2025, consulta sobre a Resolução 7/2018
     url: https://www.gov.br/mec/pt-br/cne/2025/julho-2025/pces487_25.pdf
     tipo: oficial
@@ -31,6 +34,9 @@ conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
     tipo: alteracao
+    descricao: Inclui o PNE 2014 como contexto histórico, sem alterar a fonte vigente da exigência.
+  - data: '2026-12-21'
+    tipo: alteracao
     descricao: Indica a competência da Câmara de Educação Superior para deliberar sobre diretrizes curriculares.
   - data: '2026-12-21'
     tipo: criacao
@@ -39,7 +45,7 @@ historico:
 
 ## O que diz
 
-A Resolução CNE/CES 7/2018 estabelece as diretrizes da extensão na educação superior e torna obrigatório que ela ocupe pelo menos 10% da carga horária curricular de cada curso de graduação, dentro da matriz.
+A Resolução CNE/CES 7/2018 estabelece as diretrizes vigentes da extensão na educação superior. Como contexto histórico, a Lei 13.005/2014, art. 1º, aprovou o PNE 2014-2024, prorrogado até 31/12/2025, e a estratégia 12.7 do Anexo previa ao menos 10% dos créditos curriculares em programas e projetos de extensão. A exigência atual desta regra se apoia na Resolução CNE/CES 7/2018, arts. 4º e 6º.
 
 ## Na prática
 
