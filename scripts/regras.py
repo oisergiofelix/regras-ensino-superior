@@ -2,7 +2,8 @@
 """Ferramenta das Regras Abertas do Ensino Superior.
 
     python scripts/regras.py verificar [--base REF] [--resumo ARQUIVO]
-        Valida todas as regras. Com --base, valida também o que mudou em
+        Valida as regras, as normas e os assuntos e gera o site numa pasta temporária para
+        conferir links, tamanho das páginas e cobertura dos índices. Com --base, valida também o que mudou em
         relação a REF (por exemplo origin/main) e descreve as mudanças.
 
     python scripts/regras.py arvore
@@ -23,6 +24,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -427,6 +429,14 @@ ANCORA = re.compile(r'^<a id="(art-\d+(?:-[a-z])?)"></a>$')
 ROTULO_ARTIGO = re.compile(r"^\*\*(Art\. [^*]+?)\.?\*\*")
 TITULOS_FORA_DA_LEI = {"Texto", "Sumário"}
 ARQUIVO_ARVORE = "normas/ARVORE.md"
+ARQUIVO_ASSUNTOS = "assuntos.yaml"
+NOMES_TEMA = {
+    "regulacao": ("Regulação", "papel do Estado, organização acadêmica, extensão"),
+    "avaliacao": ("Avaliação", "avaliação do MEC e do INEP, CPC, NDE"),
+    "docente": ("Corpo docente", "regimes de trabalho e forma de pagamento"),
+    "trabalhista": ("Trabalhista", "hora-aula, janelas, redução de carga, dispensa"),
+    "ead": ("Educação a distância", "formatos de oferta, atividade síncrona, mediador, cursos vedados"),
+}
 
 
 @dataclass(frozen=True)
@@ -979,24 +989,30 @@ def em_partes(blocos: list, limite: int) -> list[list]:
     return partes
 
 
-def _grava_indice(pasta: Path, nome: str, cabecalho: list[str], blocos: list, descreve) -> None:
+def grava_paginado(caminho: str, saida: Path, cabecalho: list[str], blocos: list, descreve) -> None:
     """Grava o índice numa página só ou, se for grande, numa capa com o que há em cada parte."""
-    url = f"{SITE}/normas/{pasta.name}/{nome}"
-    partes = em_partes(blocos, LIMITE_PAGINA - len("\n".join(cabecalho)) - 200)
+    base = caminho.removesuffix(".md")
+    teto = LIMITE_PAGINA - len("\n".join(cabecalho)) - 200
+    total = sum(len(t) + 1 for _, t in blocos)
+    if total > teto:  # partes de tamanho parecido, sem sobrar uma quase vazia
+        teto = min(teto, total // -(-total // teto) + max(len(t) for _, t in blocos))
+    partes = em_partes(blocos, teto)
     if len(partes) == 1:
-        paginas = {f"{nome}.md": cabecalho + [t for _, t in partes[0]]}
+        paginas = {caminho: cabecalho + [t for _, t in partes[0]]}
     else:
         capa = cabecalho + ["Está dividido em partes. Abra só a que interessa:", ""]
-        paginas = {f"{nome}.md": capa}
+        paginas = {caminho: capa}
         for i, parte in enumerate(partes, 1):
-            capa.append(f"- [Parte {i}]({url}-{i}.md): {descreve([c for c, _ in parte])}")
-            paginas[f"{nome}-{i}.md"] = [cabecalho[0] + f" (parte {i} de {len(partes)})", "",
-                                         f"Todas as partes: {url}.md", ""] + [t for _, t in parte]
+            capa.append(f"- [Parte {i}]({SITE}/{base}-{i}.md): {descreve([c for c, _ in parte])}")
+            paginas[f"{base}-{i}.md"] = [cabecalho[0] + f" (parte {i} de {len(partes)})", "",
+                                         f"Todas as partes: {SITE}/{caminho}", ""] + [t for _, t in parte]
     for arquivo, linhas in paginas.items():
-        (pasta / arquivo).write_text("\n".join(linhas) + "\n", encoding="utf-8")
+        destino = saida / arquivo
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text("\n".join(linhas) + "\n", encoding="utf-8")
 
 
-def grava_indices(n: Norma, citado_por: dict, pasta: Path) -> None:
+def grava_indices(n: Norma, citado_por: dict, saida: Path) -> None:
     cabecalho = [
         f"# Índice de artigos: {n.cab['titulo']}",
         "",
@@ -1018,7 +1034,7 @@ def grava_indices(n: Norma, citado_por: dict, pasta: Path) -> None:
         locais = dict.fromkeys(a["localizacao"].split(" > ")[-1].rstrip(".") for a in artigos if a["localizacao"])
         return f"{artigos[0]['rotulo']} a {artigos[-1]['rotulo']}" + (f". {'; '.join(locais)}" if locais else "")
 
-    _grava_indice(pasta, "indice", cabecalho, blocos, artigos_da_parte)
+    grava_paginado(f"normas/{n.id}/indice.md", saida, cabecalho, blocos, artigos_da_parte)
 
     cabecalho = [
         f"# Termos: {n.cab['titulo']}",
@@ -1031,8 +1047,69 @@ def grava_indices(n: Norma, citado_por: dict, pasta: Path) -> None:
     ]
     blocos = [(t, f"{t}: {', '.join(a.removeprefix('art-') for a in arts)}")
               for t, arts in termos_da_norma(n.artigos).items()]
-    _grava_indice(pasta, "termos", cabecalho, blocos,
+    grava_paginado(f"normas/{n.id}/termos.md", saida, cabecalho, blocos,
                   lambda ts: f"de \"{ts[0].split('/')[0]}\" a \"{ts[-1].split('/')[0]}\"")
+
+
+# Assuntos: a ponte entre o que se pergunta e as palavras da lei.
+
+def carregar_assuntos(raiz: Path = RAIZ) -> list[dict]:
+    arquivo = raiz / ARQUIVO_ASSUNTOS
+    return yaml.load(arquivo.read_text(encoding="utf-8"), Loader=Loader) or [] if arquivo.is_file() else []
+
+
+def _padrao(expressao: str) -> str:
+    expressao = expressao.lower().replace("ü", "u")
+    if expressao.endswith("*"):
+        return r"\b" + re.escape(expressao[:-1]) + r"\w*"
+    return r"\b" + re.escape(expressao) + r"\b"
+
+
+# Assunto que casa com mais que isso numa norma não ajuda a escolher o artigo.
+MAXIMO_POR_NORMA = 12
+
+
+def artigos_por_assunto(assuntos: list[dict], normas: list[Norma]) -> list[tuple[dict, list]]:
+    """Para cada assunto, os artigos de cada norma que usam alguma das expressões."""
+    textos = [(n, [(a, texto_limpo(a).lower().replace("ü", "u")) for a in n.artigos])
+              for n in sorted(normas, key=lambda n: (n.degrau or 9, n.id)) if n.cab.get("extracao") != "planejada"]
+    achados = []
+    for assunto in assuntos:
+        padrao = re.compile("|".join(_padrao(e) for e in assunto.get("buscar") or [" "]))
+        por_norma = []
+        for n, artigos in textos:
+            if assunto.get("normas") and n.id not in assunto["normas"]:
+                continue
+            casam = [a for a, texto in artigos if padrao.search(texto)]
+            if casam:
+                por_norma.append((n, casam))
+        achados.append((assunto, por_norma))
+    return achados
+
+
+def validar_assuntos(assuntos: list, normas: list[Norma]) -> list[str]:
+    if not assuntos:
+        return []
+    erros = [f"{ARQUIVO_ASSUNTOS}: cada item precisa de 'assunto' e de uma lista em 'buscar': {a}"
+             for a in assuntos if not (isinstance(a, dict) and a.get("assunto") and a.get("buscar"))]
+    if erros:
+        return erros
+    ids = {n.id for n in normas}
+    cobertas = set()
+    for assunto, por_norma in artigos_por_assunto(assuntos, normas):
+        nome = assunto["assunto"]
+        erros += [f"{ARQUIVO_ASSUNTOS}: '{nome}' cita a norma '{i}', que não está na árvore"
+                  for i in assunto.get("normas") or [] if i not in ids]
+        if not por_norma:
+            erros.append(f"{ARQUIVO_ASSUNTOS}: '{nome}' não casa com nenhum artigo")
+        for n, artigos in por_norma:
+            cobertas.add(n.id)
+            if len(artigos) > MAXIMO_POR_NORMA:
+                erros.append(f"{ARQUIVO_ASSUNTOS}: '{nome}' casa com {len(artigos)} artigos de {n.id}; "
+                             f"use uma expressão mais precisa (máximo {MAXIMO_POR_NORMA})")
+    erros += [f"{ARQUIVO_ASSUNTOS}: {n.id} tem artigos e não aparece em nenhum assunto; acrescente um"
+              for n in normas if n.artigos and n.cab.get("extracao") != "planejada" and n.id not in cobertas]
+    return erros
 
 
 def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
@@ -1062,6 +1139,52 @@ def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
         linhas += [f"- [{r.id}]({SITE}/{r.caminho}): {r.cab['titulo']}" for r in regras_ligadas]
         linhas.append("")
     return "\n".join(linhas)
+
+
+def grava_indices_gerais(regras: list[Regra], normas: list[Norma], assuntos: list, saida: Path) -> None:
+    """Os índices por onde se entra: regras de cada tema, normas com texto e assuntos."""
+    for tema, (nome, _) in NOMES_TEMA.items():
+        do_tema = [r for r in regras if r.cab["tema"] == tema]
+        if not do_tema:
+            continue
+        blocos = [(r.id, f"- [{r.id}]({SITE}/{r.caminho}): {r.cab['titulo']} "
+                         f"(status {r.cab['status']}, confiança {r.cab['confianca']})") for r in do_tema]
+        grava_paginado(f"regras/{tema}/indice.md", saida,
+                       [f"# Regras: {nome}", "", f"Outros temas, assuntos e normas: {SITE}/llms.txt", ""],
+                       blocos, lambda ids: f"{ids[0]} a {ids[-1]}")
+
+    com_texto = [n for n in normas if n.cab.get("extracao") != "planejada"]
+    blocos = []
+    for ramo, nome in [(None, "Constituição"), *RAMOS.items()]:
+        do_ramo = sorted((n for n in com_texto if (None if n.cab["tipo"] == "constituicao" else n.cab["ramo"]) == ramo),
+                         key=lambda n: (n.degrau or 9, n.id))
+        for i, n in enumerate(do_ramo):
+            links = (f"; [artigos]({SITE}/normas/{n.id}/indice.md), [termos]({SITE}/normas/{n.id}/termos.md)"
+                     if n.artigos else "")
+            if n.cab.get("historico"):
+                links += f", [histórico]({SITE}/{n.cab['historico']})"
+            abrangencia = {"completa": "texto completo", "trecho": "trecho"}[n.cab["extracao"]]
+            linha = f"- [{n.cab['titulo']}]({SITE}/{n.caminho}): {abrangencia}{links}"
+            blocos.append((n.id, f"\n## {nome}\n\n{linha}" if i == 0 else linha))
+    grava_paginado("normas/indice.md", saida,
+                   ["# Normas com texto no projeto", "",
+                    f"De onde vem cada uma: {SITE}/normas/README.md. Todas, inclusive as planejadas: {SITE}/{ARQUIVO_ARVORE}", ""],
+                   blocos, lambda ids: f"{ids[0]} a {ids[-1]}")
+
+    blocos = []
+    for assunto, por_norma in artigos_por_assunto(assuntos, normas):
+        linhas = [f"\n## {assunto['assunto']}", ""]
+        if assunto.get("tambem"):
+            linhas += [f"Também: {', '.join(assunto['tambem'])}.", ""]
+        for n, artigos in por_norma:
+            links = ", ".join(f"[{a['rotulo']}]({SITE}/normas/{n.id}/{a['ancora']}.md)" for a in artigos)
+            linhas.append(f"- {n.apelido}: {links}")
+        blocos.append((assunto["assunto"], "\n".join(linhas)))
+    grava_paginado("assuntos.md", saida,
+                   ["# Assuntos", "",
+                    "Do assunto para o artigo de lei. A lista vem da busca de expressões no texto e não é exaustiva. "
+                    f"Se o assunto não está aqui, use o índice de termos de cada norma, em {SITE}/normas/indice.md", ""],
+                   blocos, lambda nomes: "; ".join(nomes))
 
 
 def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
@@ -1159,7 +1282,7 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
             dados["url_indice"] = f"{SITE}/normas/{n.id}/indice.md"
             dados["url_termos"] = f"{SITE}/normas/{n.id}/termos.md"
             dados["url_dados"] = f"{SITE}/normas/{n.id}.json"
-            grava_indices(n, citado_por, saida / "normas" / n.id)
+            grava_indices(n, citado_por, saida)
             _grava_json(saida / "normas" / f"{n.id}.json",
                         {"versao_formato": VERSAO_FORMATO, "site": SITE, **dados, "artigos": artigos})
         lista_normas.append(dados)
@@ -1179,59 +1302,49 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
     for c in copiados:
         _copia(raiz, saida, c)
 
+    grava_indices_gerais(ordenadas, normas, carregar_assuntos(raiz), saida)
     temas = [(p.relative_to(raiz).as_posix(), _titulo_md(p.read_text(encoding="utf-8"), p.stem))
              for p in sorted((raiz / "temas").glob("*.md"))] if (raiz / "temas").is_dir() else []
     agentes = (raiz / "AGENTS.md").read_text(encoding="utf-8") if (raiz / "AGENTS.md").is_file() else ""
-    (saida / "llms.txt").write_text(llms_txt(ordenadas, normas, temas, agentes), encoding="utf-8")
+    (saida / "llms.txt").write_text(llms_txt(ordenadas, temas, agentes), encoding="utf-8")
     (saida / "llms-full.txt").write_text(llms_full(ordenadas, temas, raiz), encoding="utf-8")
     (saida / "index.html").write_text(index_html(ordenadas, normas, temas, ultima), encoding="utf-8")
 
 
-def llms_txt(regras: list[Regra], normas: list[Norma], temas: list, agentes: str) -> str:
+def llms_txt(regras: list[Regra], temas: list, agentes: str) -> str:
+    """Um mapa curto: diz por onde entrar. As listas ficam nos índices, que crescem sem pesar aqui."""
     l = [
         "# Regras Abertas do Ensino Superior",
         "",
-        "> Base pública e estruturada das regras de gestão acadêmica do ensino superior privado brasileiro "
-        "(graduação, sistema federal de ensino): regulação e avaliação do MEC e do INEP, corpo docente, "
-        "regras trabalhistas do professor e educação a distância. Cada regra traz fonte, vigência, escopo, "
-        "status, confiança e histórico. Conteúdo sob CC BY 4.0.",
-        "",
-        "Leia só o que a pergunta pede. Ache a regra pela lista abaixo e abra a página dela. Se a pergunta "
-        "é sobre a lei, abra o índice de artigos ou o índice de termos da norma e depois o artigo. "
-        "Os arquivos JSON e o llms-full.txt são para carga em lote.",
+        "> Base pública das regras de gestão acadêmica do ensino superior privado brasileiro (graduação, sistema "
+        "federal de ensino): regulação e avaliação, corpo docente, regras trabalhistas do professor e educação a "
+        "distância. Cada regra traz fonte, vigência, escopo, status, confiança e histórico. Conteúdo sob CC BY 4.0.",
         "",
     ]
     consulta = _secao(agentes, "Consulta")
     if consulta:
         l += ["## Como responder com esta base", "", consulta, ""]
-    l += ["## Regras", ""]
-    for r in regras:
-        l.append(f"- [{r.id}]({SITE}/{r.caminho}): {r.cab['titulo']} (status {r.cab['status']}, confiança {r.cab['confianca']})")
+    l += ["## Regras por tema", "", "Cada índice traz uma frase com a resposta de cada regra.", ""]
+    for tema, (nome, assunto) in NOMES_TEMA.items():
+        total = sum(1 for r in regras if r.cab["tema"] == tema)
+        if total:
+            l.append(f"- [{nome}]({SITE}/regras/{tema}/indice.md): {assunto} ({total})")
     l += [
         "",
-        "## Normas com texto no projeto",
+        "## Lei",
         "",
-        f"- [Escada de normas]({SITE}/normas/README.md): da Constituição aos documentos do INEP, com as regras de cada degrau",
-        f"- [Árvore de normas]({SITE}/{ARQUIVO_ARVORE}): todas as normas cobertas ou planejadas, cada uma embaixo da norma de onde vem",
+        f"- [Assuntos]({SITE}/assuntos.md): do assunto para o artigo (frequência, transferência, anuidade, estágio, dados pessoais)",
+        f"- [Normas com texto]({SITE}/normas/indice.md): cada uma com índice de artigos e de termos",
+        "",
     ]
-    for n in sorted(normas, key=lambda n: (n.degrau or 9, n.id)):
-        if n.cab.get("extracao") == "planejada":
-            continue
-        abrangencia = {"completa": "texto completo", "trecho": "trecho"}[n.cab["extracao"]]
-        links = f"; [artigos]({SITE}/normas/{n.id}/indice.md), [termos]({SITE}/normas/{n.id}/termos.md)" if n.artigos else ""
-        if n.cab.get("historico"):
-            links += f", [histórico]({SITE}/{n.cab['historico']})"
-        l.append(f"- [{n.cab['titulo']}]({SITE}/{n.caminho}): {abrangencia}{links}")
     if temas:
-        l += ["", "## Temas", ""]
-        l += [f"- [{t}]({SITE}/{c})" for c, t in temas]
+        l += ["## Temas, para contexto do setor", ""] + [f"- [{t}]({SITE}/{c})" for c, t in temas] + [""]
     l += [
-        "",
         "## Outros",
         "",
-        f"- [Instruções para agentes]({SITE}/AGENTS.md)",
         f"- [Glossário]({SITE}/glossario.md)",
         f"- [Fontes]({SITE}/fontes.md)",
+        f"- [Instruções completas para agentes]({SITE}/AGENTS.md)",
         f"- [Repositório]({REPOSITORIO})",
         "",
         "## Carga em lote",
@@ -1239,11 +1352,11 @@ def llms_txt(regras: list[Regra], normas: list[Norma], temas: list, agentes: str
         "Para programas que carregam a base. São arquivos grandes: não os abra para responder uma pergunta.",
         "",
         f"- [indice.json]({SITE}/indice.json): as regras sem o corpo",
-        f"- [regras.json]({SITE}/regras.json): todas as regras, com cabeçalho, corpo em markdown, URL e base legal",
+        f"- [regras.json]({SITE}/regras.json): as regras completas, com a base legal",
         f"- [normas.json]({SITE}/normas.json): catálogo das normas, com o link do JSON de cada uma (`url_dados`)",
-        f"- [arvore.json]({SITE}/arvore.json): a árvore de normas aninhada, da Constituição para baixo",
-        f"- [historico.json]({SITE}/historico.json): todas as mudanças nas regras, da mais recente para a mais antiga",
-        f"- [llms-full.txt]({SITE}/llms-full.txt): todas as regras, temas e o glossário num arquivo só",
+        f"- [arvore.json]({SITE}/arvore.json): a árvore de normas",
+        f"- [historico.json]({SITE}/historico.json): mudanças nas regras",
+        f"- [llms-full.txt]({SITE}/llms-full.txt): regras, temas e glossário num arquivo só",
         "",
     ]
     return "\n".join(l)
@@ -1299,6 +1412,34 @@ def index_html(regras: list[Regra], normas: list[Norma], temas: list, ultima) ->
     )
 
 
+# ---------------------------------------------------------------- checagem do site
+
+LIMITE_LLMS = 8_000
+PAGINAS_DE_ENTRADA = ("llms.txt", "assuntos*.md", "normas/indice*.md", "regras/*/indice*.md",
+                      "normas/*/indice*.md", "normas/*/termos*.md")
+
+
+def verificar_site(saida: Path) -> list[str]:
+    """O que o site gerado precisa cumprir para um agente conseguir lê-lo."""
+    erros = []
+    for padrao in PAGINAS_DE_ENTRADA:
+        for p in sorted(saida.glob(padrao)):
+            limite = LIMITE_LLMS if p.name == "llms.txt" else LIMITE_PAGINA
+            tamanho = len(p.read_text(encoding="utf-8"))
+            if tamanho > limite:
+                erros.append(f"site: {p.relative_to(saida).as_posix()} tem {tamanho} caracteres; o limite é {limite}")
+    # Links para páginas geradas. roadmap.html sai de andamento.py e art-N.md é o modelo de endereço.
+    quebrados = set()
+    gerados = [p for padrao in (*PAGINAS_DE_ENTRADA, "normas/*/art-*.md", "*.json", "normas/*.json")
+               for p in saida.glob(padrao)]
+    for p in gerados:
+        for url in re.findall(re.escape(SITE) + r"/[^\s)\"'`<>]+", p.read_text(encoding="utf-8")):
+            alvo = url[len(SITE) + 1:].split("#")[0].rstrip(".,;:")
+            if alvo and alvo != "roadmap.html" and "art-N" not in alvo and not (saida / alvo).is_file():
+                quebrados.add(f"site: link quebrado em {p.relative_to(saida).as_posix()}: {alvo}")
+    return erros + sorted(quebrados)
+
+
 # ---------------------------------------------------------------- linha de comando
 
 def main(argv: list[str] | None = None) -> int:
@@ -1337,7 +1478,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(regras)} regras e {len(normas)} normas publicadas em {args.saida}")
         return 0
 
-    erros = validar_conjunto(regras, hoje) + validar_normas(normas) + verificar_arvore(normas, regras)
+    erros = (validar_conjunto(regras, hoje) + validar_normas(normas) + verificar_arvore(normas, regras)
+             + validar_assuntos(carregar_assuntos(), normas))
+    if not erros:
+        with tempfile.TemporaryDirectory() as pasta:
+            publicar(regras, Path(pasta))
+            erros += verificar_site(Path(pasta))
     mudancas = None
     if args.base:
         e, mudancas = mudancas_desde(args.base)
