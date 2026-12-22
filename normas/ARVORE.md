@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 62 já com texto no projeto e 79 planejadas. 77 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 63 já com texto no projeto e 78 planejadas. 76 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -37,7 +37,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Nota técnica do INEP sobre o cálculo do CPC 2023](instrumentos/NT-INEP-CPC-2023.md) (nota técnica; trecho). Vem de: Lei do Sinaes; Decreto 9.235/2017. Regras: RA-AVA-003
       - [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) (lei; texto completo). Vem de: LDB, art. 9º, art. 46
       - [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) (lei; trecho). Vem de: LDB, art. 82
-      - [Lei 12.871/2013, autorização de cursos de Medicina](leis/LEI-12871-2013.md) (lei; planejada; a conferir). Vem de: LDB
+      - [Lei 12.871/2013, autorização de cursos de Medicina](leis/LEI-12871-2013.md) (lei; texto completo). Vem de: LDB
         - [Portaria MEC 1.771/2023, aumento de vagas em Medicina](portarias/PORT-MEC-1771-2023.md) (portaria; planejada; a conferir). Vem de: Lei 12.871
         - [Portaria SERES 531/2023, novos cursos e vagas de Medicina](portarias/PORT-SERES-531-2023.md) (portaria; planejada; a conferir). Vem de: Lei 12.871
       - [Lei 13.796/2019, prova alternativa por motivo religioso](leis/LEI-13796-2019.md) (lei; texto completo). Vem de: LDB, art. 7º-A
@@ -163,7 +163,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 
 | degrau | norma | tipo | ramo | vem de |
 | --- | --- | --- | --- | --- |
-| 2 | [Lei 12.871/2013, autorização de cursos de Medicina](leis/LEI-12871-2013.md) | lei | Educação | LDB |
 | 2 | [Lei 15.436/2026, altas habilidades ou superdotação](leis/LEI-15436-2026.md) | lei | Educação | LDB |
 | 2 | [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) | lei | Educação | LDB |
 | 2 | [Lei 14.457/2022, prevenção de assédio no trabalho](leis/LEI-14457-2022.md) | lei | Trabalho do professor | CLT |
