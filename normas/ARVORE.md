@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 93 já com texto no projeto e 48 planejadas. 46 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 94 já com texto no projeto e 47 planejadas. 45 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -86,7 +86,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Resolução CNE/CES 1/2023, DCN de Psicologia](resolucoes/RES-CNE-CES-1-2023.md) (resolução; texto completo). Vem de: LDB
       - [Resolução CNE/CES 1/2024, DCN de Ciências Contábeis](resolucoes/RES-CNE-CES-1-2024.md) (resolução; texto completo). Vem de: LDB
       - [Resolução CNE/CP 4/2024, DCN das licenciaturas](resolucoes/RES-CNE-CP-4-2024.md) (resolução; texto completo). Vem de: LDB
-        - [Parecer CNE/CP 10/2026, prazo das licenciaturas](resolucoes/PAR-CNE-CP-10-2026.md) (parecer; planejada; a conferir). Vem de: CNE/CP 4/2024
+        - [Parecer CNE/CP 10/2026, prazo das licenciaturas](resolucoes/PAR-CNE-CP-10-2026.md) (parecer; trecho). Vem de: CNE/CP 4/2024
       - [Resolução CNE/CES 2/2024, revalidação de diplomas estrangeiros](resolucoes/RES-CNE-CES-2-2024.md) (resolução; texto completo). Vem de: LDB
       - [Resolução CNE/CES 1/2025, DCN de Arquitetura e Urbanismo](resolucoes/RES-CNE-CES-1-2025.md) (resolução; texto completo). Vem de: LDB
       - [Resolução CNE/CES 2/2025, DCN de Nutrição](resolucoes/RES-CNE-CES-2-2025.md) (resolução; texto completo). Vem de: LDB
@@ -163,7 +163,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 
 | degrau | norma | tipo | ramo | vem de |
 | --- | --- | --- | --- | --- |
-| 4 | [Parecer CNE/CP 10/2026, prazo das licenciaturas](resolucoes/PAR-CNE-CP-10-2026.md) | parecer | Educação | CNE/CP 4/2024 |
 | 4 | [Resolução CNLGBTQIA+ 2/2023, nome social nas instituições de ensino](resolucoes/RES-CNLGBTQIA-2-2023.md) | resolução | Leis gerais que também valem para a instituição | LDB |
 | 4 | [Resolução CD/ANPD 15/2024, comunicação de incidente de segurança](resolucoes/RES-ANPD-15-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
 | 4 | [Resolução CD/ANPD 18/2024, atuação do encarregado](resolucoes/RES-ANPD-18-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
