@@ -9,9 +9,10 @@
         Regera normas/ARVORE.md a partir do cabeçalho das normas.
 
     python scripts/regras.py publicar --saida PASTA
-        Gera o site em PASTA: regras.json, normas.json, arvore.json, historico.json,
-        llms.txt, llms-full.txt, index.html, uma página por artigo de norma
-        e a cópia dos textos em markdown.
+        Gera o site em PASTA: llms.txt, indice.json, regras.json, normas.json (catálogo),
+        arvore.json, historico.json, llms-full.txt, index.html, a cópia dos textos em
+        markdown e, para cada norma com artigos, uma página por artigo, o índice dos
+        artigos, o índice de termos e o JSON da norma.
 """
 
 from __future__ import annotations
@@ -393,7 +394,7 @@ def _celula(texto: str) -> str:
 SITE = "https://oisergiofelix.github.io/regras-ensino-superior"
 REPOSITORIO = "https://github.com/oisergiofelix/regras-ensino-superior"
 GITHUB_ARQUIVO = f"{REPOSITORIO}/blob/main"
-VERSAO_FORMATO = 3
+VERSAO_FORMATO = 4
 
 # tipo -> (pasta em normas/, degrau na escada, nome para leitura)
 TIPOS_NORMA = {
@@ -476,7 +477,7 @@ def artigos_do_texto(corpo: str) -> list[dict]:
         if cab:
             nivel = len(cab.group(1))
             titulos = {n: t for n, t in titulos.items() if n < nivel}
-            if cab.group(2) not in TITULOS_FORA_DA_LEI:
+            if cab.group(2) not in TITULOS_FORA_DA_LEI and not cab.group(2).startswith("Como ler"):
                 titulos[nivel] = cab.group(2)
         elif m:
             atual = {"ancora": m.group(1), "localizacao": " > ".join(titulos[n] for n in sorted(titulos)),
@@ -879,13 +880,173 @@ def _secao(texto: str, titulo: str) -> str:
     return m.group(1).strip() if m else ""
 
 
+# Índices leves: o agente acha o artigo sem baixar o texto inteiro da norma.
+
+PALAVRAS_COMUNS = set("""
+ainda além antes aquele aquela após assim através cada caput como conforme contra deste desta desse dessa
+dele dela deles delas depois desde dever deverá deverão devem devidamente disposto entre essa esse esta este
+estas estes forma inciso incisos lhes mais mediante menos mesmo mesma nela nele nesta neste nessa nesse onde
+outra outro outras outros para parágrafo parágrafos pela pelas pelo pelos poderá poderão pode podem porque
+qualquer quando quanto quais qual quem respectivo respectiva respectivos respectivas salvo seja sejam sempre
+sendo será serão seus suas sobre também tanto todas todos toda todo termos alínea alíneas artigo artigos
+deve dois duas três quatro cinco seis sete oito nove lei leis decreto decretos portaria resolução redação
+dada incluído incluída revogado revogada vide regulamento vigência nº art arts
+cujo cuja cujos cujas sido tenha tenham dentro fora estar está estejam esteja foram forem fosse ser serem
+apenas somente inclusive exceto caso casos modo meio partir sejam seu sua ainda desta dessa nestes nestas
+referido referida referidos referidas previsto prevista previstos previstas observado observada observados
+respeitado respeitada respeitados dispõe trata trate aquelas aqueles estiver estiverem houver puder
+isso isto aquilo numa numas nunca então cujas quer vezes nestes daquele daquela
+""".split())
+
+NOTA_DE_EDICAO = re.compile(
+    r"\s*\((?:[“\"]?(?:caput|parágrafo|inciso|alínea|artigo)[^()]{0,40})?"
+    r"(?:redação|incluíd|revogad|vide|regulament|vigência|acrescid|renumerad|com redação)[^()]*(?:\([^()]*\)[^()]*)*\)",
+    flags=re.I)
+
+
+def texto_limpo(a: dict) -> str:
+    """O texto do artigo sem marcação, sem o rótulo e sem as notas de quem alterou o quê."""
+    texto = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", a["texto"])
+    texto = re.sub(r"<[^>]+>|[*_`#>]", "", texto)
+    def sem_rotulo(t: str) -> str:
+        return re.sub(r"^Art\.\s*[\d.]+\s*[º°o]?(-[A-Z]+)?(?![a-zà-ú])\s*[.\-–]?\s*", "", " ".join(t.split()))
+
+    # Artigo revogado só tem a nota: nesse caso ela fica.
+    return sem_rotulo(NOTA_DE_EDICAO.sub("", texto)) or sem_rotulo(texto)
+
+
+def resumo_do_artigo(a: dict, limite: int = 160) -> str:
+    texto = texto_limpo(a)
+    if len(texto) <= limite:
+        return texto
+    return texto[:limite].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
+# Página que passa disso é dividida: ferramentas de leitura cortam arquivos grandes.
+LIMITE_PAGINA = 20_000
+
+SUFIXOS = ("amentos", "imentos", "amento", "imento", "adoras", "adores", "adora", "ador", "ações", "ação",
+           "idades", "idade", "mente", "ados", "adas", "idos", "idas", "ado", "ada", "ido", "ida", "ais", "al")
+
+
+def radical(palavra: str) -> str:
+    """Corte grosseiro de terminação, só para juntar variantes como saneador, saneadoras e saneamento."""
+    for sufixo in SUFIXOS:
+        if palavra.endswith(sufixo) and len(palavra) - len(sufixo) >= 4:
+            return palavra.removesuffix(sufixo)
+    base = palavra[:-1] if palavra.endswith("s") else palavra
+    return base[:-1] if base[-1] in "aeo" and len(base) > 4 else base
+
+
+def _palavras(texto: str) -> set[str]:
+    texto = texto.lower().replace("ü", "u")  # textos antigos escrevem "freqüência"
+    return {p for p in re.findall(r"[a-zà-öø-ÿ]+(?:-[a-zà-öø-ÿ]+)*", texto)
+            if len(p) >= 4 and p not in PALAVRAS_COMUNS and not re.fullmatch(r"[ivxl]+", p)}
+
+
+def termos_da_norma(artigos: list[dict]) -> dict[str, list[str]]:
+    """Índice remissivo: das palavras para os artigos onde aparecem. Variantes dividem a linha
+    ("saneador/saneamento"). Termo que está em mais de um quinto dos artigos não ajuda a escolher
+    e fica de fora."""
+    onde = {}
+    for i, a in enumerate(artigos):
+        for p in _palavras(texto_limpo(a)):
+            onde.setdefault(p, set()).add(i)
+    grupos = {}
+    for p in sorted(onde):
+        grupos.setdefault(radical(p), []).append(p)
+    teto = max(10, len(artigos) // 5)
+    termos = {}
+    for palavras in grupos.values():
+        juntos = set().union(*(onde[p] for p in palavras))
+        # Grupo comum demais: cada variante volta a valer sozinha.
+        linhas = [(palavras, juntos)] if len(juntos) <= teto else [([p], onde[p]) for p in palavras]
+        for nomes, indices in linhas:
+            if len(indices) <= teto:
+                termos["/".join(nomes)] = [artigos[i]["ancora"] for i in sorted(indices)]
+    return dict(sorted(termos.items()))
+
+
+def em_partes(blocos: list, limite: int) -> list[list]:
+    """Agrupa blocos (chave, texto) sem passar do limite de caracteres por grupo."""
+    partes, tamanho = [[]], 0
+    for bloco in blocos:
+        if partes[-1] and tamanho + len(bloco[1]) > limite:
+            partes.append([])
+            tamanho = 0
+        partes[-1].append(bloco)
+        tamanho += len(bloco[1]) + 1
+    return partes
+
+
+def _grava_indice(pasta: Path, nome: str, cabecalho: list[str], blocos: list, descreve) -> None:
+    """Grava o índice numa página só ou, se for grande, numa capa com o que há em cada parte."""
+    url = f"{SITE}/normas/{pasta.name}/{nome}"
+    partes = em_partes(blocos, LIMITE_PAGINA - len("\n".join(cabecalho)) - 200)
+    if len(partes) == 1:
+        paginas = {f"{nome}.md": cabecalho + [t for _, t in partes[0]]}
+    else:
+        capa = cabecalho + ["Está dividido em partes. Abra só a que interessa:", ""]
+        paginas = {f"{nome}.md": capa}
+        for i, parte in enumerate(partes, 1):
+            capa.append(f"- [Parte {i}]({url}-{i}.md): {descreve([c for c, _ in parte])}")
+            paginas[f"{nome}-{i}.md"] = [cabecalho[0] + f" (parte {i} de {len(partes)})", "",
+                                         f"Todas as partes: {url}.md", ""] + [t for _, t in parte]
+    for arquivo, linhas in paginas.items():
+        (pasta / arquivo).write_text("\n".join(linhas) + "\n", encoding="utf-8")
+
+
+def grava_indices(n: Norma, citado_por: dict, pasta: Path) -> None:
+    cabecalho = [
+        f"# Índice de artigos: {n.cab['titulo']}",
+        "",
+        "Uma linha por artigo, com o começo da redação. Abra o link para ler o texto. "
+        f"Para procurar por assunto: {SITE}/normas/{n.id}/termos.md",
+        "",
+    ]
+    blocos, local = [], object()
+    for a in n.artigos:
+        regras = citado_por.get((n.id, a["ancora"]))
+        sufixo = f" (regras: {', '.join(regras)})" if regras else ""
+        linha = f"- [{a['rotulo']}]({SITE}/normas/{n.id}/{a['ancora']}.md): {resumo_do_artigo(a)}{sufixo}"
+        if a["localizacao"] != local:
+            local = a["localizacao"]
+            linha = f"\n## {local or 'Sem divisão'}\n\n{linha}"
+        blocos.append((a, linha))
+
+    def artigos_da_parte(artigos):
+        locais = dict.fromkeys(a["localizacao"].split(" > ")[-1].rstrip(".") for a in artigos if a["localizacao"])
+        return f"{artigos[0]['rotulo']} a {artigos[-1]['rotulo']}" + (f". {'; '.join(locais)}" if locais else "")
+
+    _grava_indice(pasta, "indice", cabecalho, blocos, artigos_da_parte)
+
+    cabecalho = [
+        f"# Termos: {n.cab['titulo']}",
+        "",
+        "Índice remissivo: em que artigos cada palavra aparece, com as variantes na mesma linha. "
+        "Palavras presentes em boa parte da norma ficam de fora. "
+        f"Para ler um artigo, troque N em {SITE}/normas/{n.id}/art-N.md pelo número da lista, como 1 ou 2-a. "
+        f"Se vierem vários números, veja do que trata cada um no índice dos artigos: {SITE}/normas/{n.id}/indice.md",
+        "",
+    ]
+    blocos = [(t, f"{t}: {', '.join(a.removeprefix('art-') for a in arts)}")
+              for t, arts in termos_da_norma(n.artigos).items()]
+    _grava_indice(pasta, "termos", cabecalho, blocos,
+                  lambda ts: f"de \"{ts[0].split('/')[0]}\" a \"{ts[-1].split('/')[0]}\"")
+
+
 def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
+    i = n.artigos.index(a)
+    vizinhos = [f"Artigo {nome}: {SITE}/normas/{n.id}/{n.artigos[j]['ancora']}.md"
+                for nome, j in (("anterior", i - 1), ("seguinte", i + 1)) if 0 <= j < len(n.artigos)]
     linhas = [
         f"# {a['rotulo']}: {n.cab['titulo']}",
         "",
         f"Localização na norma: {a['localizacao'] or 'não indicada'}.",
         f"Texto oficial: {n.cab['url_oficial']}. Conferido em {n.cab['conferido_em']}.",
         f"Norma completa: {SITE}/{n.caminho}#{a['ancora']}",
+        f"Outros artigos: {SITE}/normas/{n.id}/indice.md",
+        *vizinhos,
         "",
         "## Texto vigente",
         "",
@@ -940,6 +1101,12 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
         "total": len(itens),
         "regras": itens,
     })
+    _grava_json(saida / "indice.json", {
+        "versao_formato": VERSAO_FORMATO, "site": SITE, "total": len(ordenadas),
+        "regras": [{**{c: r.cab.get(c) for c in ("id", "titulo", "tema", "status", "confianca", "escopo",
+                                                  "vigente_ate", "conferido_em")},
+                    "url": f"{SITE}/{r.caminho}"} for r in ordenadas],
+    })
     eventos = sorted(
         ({"data": str(l["data"]), "id": r.id, "titulo": r.cab["titulo"], "tipo": l["tipo"],
           "descricao": l["descricao"]} for r in ordenadas for l in r.cab["historico"]),
@@ -947,7 +1114,7 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
     )
     _grava_json(saida / "historico.json", {"versao_formato": VERSAO_FORMATO, "total": len(eventos), "eventos": eventos})
 
-    # normas.json e uma página por artigo
+    # normas.json (catálogo) e, por norma, o JSON, os índices e uma página por artigo
     citado_por, regras_da_norma = {}, {}
     for rid, ligs in ligacoes.items():
         for nid, anc in ligs:
@@ -972,7 +1139,7 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
                 "regras": [r.id for r in regras_ligadas],
                 "url": url_artigo(n.id, a["ancora"]),
             })
-        lista_normas.append({
+        dados = {
             **{c: n.cab[c] for c in CAMPOS_NORMA},
             "apelido": n.cab.get("apelido"),
             "outras_urls": n.cab.get("outras_urls") or [],
@@ -984,8 +1151,18 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
             "url_github": f"{GITHUB_ARQUIVO}/{n.caminho}",
             "url_historico": f"{SITE}/{n.cab['historico']}" if n.cab.get("historico") else None,
             "total_artigos": len(artigos),
-            "artigos": artigos,
-        })
+            "url_indice": None,
+            "url_termos": None,
+            "url_dados": None,
+        }
+        if artigos:
+            dados["url_indice"] = f"{SITE}/normas/{n.id}/indice.md"
+            dados["url_termos"] = f"{SITE}/normas/{n.id}/termos.md"
+            dados["url_dados"] = f"{SITE}/normas/{n.id}.json"
+            grava_indices(n, citado_por, saida / "normas" / n.id)
+            _grava_json(saida / "normas" / f"{n.id}.json",
+                        {"versao_formato": VERSAO_FORMATO, "site": SITE, **dados, "artigos": artigos})
+        lista_normas.append(dados)
     _grava_json(saida / "normas.json", {"versao_formato": VERSAO_FORMATO, "site": SITE, "total": len(lista_normas),
                                         "normas": lista_normas})
     _grava_json(saida / "arvore.json", arvore_json(normas, regras_da_norma, pendencias(normas, ordenadas)))
@@ -1019,38 +1196,32 @@ def llms_txt(regras: list[Regra], normas: list[Norma], temas: list, agentes: str
         "regras trabalhistas do professor e educação a distância. Cada regra traz fonte, vigência, escopo, "
         "status, confiança e histórico. Conteúdo sob CC BY 4.0.",
         "",
-        "Comece pela escada de normas, que mostra de onde vem cada regra, da Constituição aos documentos do INEP. "
-        "Para consultar por sistema, use os índices em JSON. Todos os textos estão publicados em markdown "
-        "nos mesmos caminhos do repositório.",
+        "Leia só o que a pergunta pede. Ache a regra pela lista abaixo e abra a página dela. Se a pergunta "
+        "é sobre a lei, abra o índice de artigos ou o índice de termos da norma e depois o artigo. "
+        "Os arquivos JSON e o llms-full.txt são para carga em lote.",
         "",
     ]
     consulta = _secao(agentes, "Consulta")
     if consulta:
         l += ["## Como responder com esta base", "", consulta, ""]
+    l += ["## Regras", ""]
+    for r in regras:
+        l.append(f"- [{r.id}]({SITE}/{r.caminho}): {r.cab['titulo']} (status {r.cab['status']}, confiança {r.cab['confianca']})")
     l += [
-        "## Índices",
         "",
-        f"- [regras.json]({SITE}/regras.json): todas as regras, com cabeçalho, corpo em markdown, URL e base legal",
-        f"- [normas.json]({SITE}/normas.json): normas da base artigo por artigo, com texto vigente, histórico e regras que citam cada artigo",
-        f"- [arvore.json]({SITE}/arvore.json): a árvore de normas aninhada, da Constituição para baixo, com o estado de extração de cada uma",
-        f"- [historico.json]({SITE}/historico.json): todas as mudanças nas regras, da mais recente para a mais antiga",
-        f"- [llms-full.txt]({SITE}/llms-full.txt): todas as regras, temas e o glossário num arquivo só",
-        "",
-        "## Normas",
+        "## Normas com texto no projeto",
         "",
         f"- [Escada de normas]({SITE}/normas/README.md): da Constituição aos documentos do INEP, com as regras de cada degrau",
+        f"- [Árvore de normas]({SITE}/{ARQUIVO_ARVORE}): todas as normas cobertas ou planejadas, cada uma embaixo da norma de onde vem",
     ]
-    l.append(f"- [Árvore de normas]({SITE}/{ARQUIVO_ARVORE}): todas as normas cobertas ou planejadas, cada uma embaixo da norma de onde vem")
     for n in sorted(normas, key=lambda n: (n.degrau or 9, n.id)):
         if n.cab.get("extracao") == "planejada":
             continue
-        extra = f"; histórico em {SITE}/{n.cab['historico']}" if n.cab.get("historico") else ""
         abrangencia = {"completa": "texto completo", "trecho": "trecho"}[n.cab["extracao"]]
-        l.append(f"- [{n.cab['titulo']}]({SITE}/{n.caminho}): {abrangencia}; "
-                 f"um artigo por página em {SITE}/normas/{n.id}/art-N.md{extra}")
-    l += ["", "## Regras", ""]
-    for r in regras:
-        l.append(f"- [{r.id}]({SITE}/{r.caminho}): {r.cab['titulo']} (status {r.cab['status']}, confiança {r.cab['confianca']})")
+        links = f"; [artigos]({SITE}/normas/{n.id}/indice.md), [termos]({SITE}/normas/{n.id}/termos.md)" if n.artigos else ""
+        if n.cab.get("historico"):
+            links += f", [histórico]({SITE}/{n.cab['historico']})"
+        l.append(f"- [{n.cab['titulo']}]({SITE}/{n.caminho}): {abrangencia}{links}")
     if temas:
         l += ["", "## Temas", ""]
         l += [f"- [{t}]({SITE}/{c})" for c, t in temas]
@@ -1063,6 +1234,17 @@ def llms_txt(regras: list[Regra], normas: list[Norma], temas: list, agentes: str
         f"- [Fontes]({SITE}/fontes.md)",
         f"- [Repositório]({REPOSITORIO})",
         "",
+        "## Carga em lote",
+        "",
+        "Para programas que carregam a base. São arquivos grandes: não os abra para responder uma pergunta.",
+        "",
+        f"- [indice.json]({SITE}/indice.json): as regras sem o corpo",
+        f"- [regras.json]({SITE}/regras.json): todas as regras, com cabeçalho, corpo em markdown, URL e base legal",
+        f"- [normas.json]({SITE}/normas.json): catálogo das normas, com o link do JSON de cada uma (`url_dados`)",
+        f"- [arvore.json]({SITE}/arvore.json): a árvore de normas aninhada, da Constituição para baixo",
+        f"- [historico.json]({SITE}/historico.json): todas as mudanças nas regras, da mais recente para a mais antiga",
+        f"- [llms-full.txt]({SITE}/llms-full.txt): todas as regras, temas e o glossário num arquivo só",
+        "",
     ]
     return "\n".join(l)
 
@@ -1071,7 +1253,7 @@ def llms_full(regras: list[Regra], temas: list, raiz: Path) -> str:
     partes = ["# Regras Abertas do Ensino Superior: texto completo",
               "",
               f"Todas as regras, temas e o glossário. Índice e instruções em {SITE}/llms.txt. "
-              f"A Constituição e a LDB, por serem longas, ficam em {SITE}/normas.json e em {SITE}/normas/README.md.",
+              f"As leis ficam fora deste arquivo: comece pelas normas listadas no llms.txt.",
               ""]
     for r in regras:
         partes += [f"\n---\nfonte: {SITE}/{r.caminho}\n---\n", (raiz / r.caminho).read_text(encoding="utf-8").strip()]
@@ -1101,8 +1283,9 @@ def index_html(regras: list[Regra], normas: list[Norma], temas: list, ultima) ->
         "<h2>Para agentes e sistemas</h2>"
         + lista([("llms.txt", "llms.txt", ": resumo, instruções de uso e lista de tudo o que está publicado"),
                  ("AGENTS.md", "AGENTS.md", ": instruções para agentes"),
+                 ("indice.json", "indice.json", ": lista curta das regras"),
                  ("regras.json", "regras.json", ": todas as regras"),
-                 ("normas.json", "normas.json", ": normas artigo por artigo"),
+                 ("normas.json", "normas.json", ": catálogo das normas"),
                  ("arvore.json", "arvore.json", ": árvore de normas"),
                  ("historico.json", "historico.json", ": mudanças nas regras"),
                  ("llms-full.txt", "llms-full.txt", ": regras, temas e glossário num arquivo só")])
