@@ -439,3 +439,7 @@
   tambem: [conceito mínimo para credenciamento, critérios para autorizar curso, aumento de vagas]
   buscar: [análise dos pedidos de credenciamento e recredenciamento terá como referencial, análise dos pedidos de autorização terá como referencial, pedido de aumento de vagas deverá considerar, admissibilidade do pedido de autorização]
   normas: [PORT-MEC-20-2017]
+- assunto: Sistema e-MEC
+  tambem: [Cadastro e-MEC, procurador institucional, PI]
+  buscar: [Cadastro e-MEC é a base de dados oficial, indicar um PI, acessível pela Internet e deverá garantir]
+  normas: [PORT-MEC-21-2017]
