@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 103 já com texto no projeto e 38 planejadas. 36 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 104 já com texto no projeto e 37 planejadas. 35 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -39,7 +39,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) (lei; trecho). Vem de: LDB, art. 82
       - [Lei 12.871/2013, autorização de cursos de Medicina](leis/LEI-12871-2013.md) (lei; texto completo). Vem de: LDB
         - [Portaria MEC 1.771/2023, aumento de vagas em Medicina](portarias/PORT-MEC-1771-2023.md) (portaria; texto completo). Vem de: Lei 12.871
-        - [Portaria SERES 531/2023, novos cursos e vagas de Medicina](portarias/PORT-SERES-531-2023.md) (portaria; planejada; a conferir). Vem de: Lei 12.871
+        - [Portaria SERES 531/2023, novos cursos e vagas de Medicina](portarias/PORT-SERES-531-2023.md) (portaria; texto completo). Vem de: Lei 12.871
       - [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) (lei; texto completo). Vem de: LDB
         - [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) (decreto; texto completo). Vem de: Lei 12.881
           - [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) (portaria; planejada; a conferir). Vem de: Decreto 12.817
@@ -173,7 +173,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 5 | [Portaria Normativa MEC 840/2018, avaliação pelo INEP](portarias/PORT-MEC-840-2018.md) | portaria | Educação | Lei do Sinaes; LDB; Lei da taxa de avaliação |
 | 5 | [Portaria MEC 1.095/2018, expedição e registro de diplomas](portarias/PORT-MEC-1095-2018.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria MEC 554/2019, diploma digital](portarias/PORT-MEC-554-2019.md) | portaria | Educação | Portaria MEC 1.095/2018 |
-| 5 | [Portaria SERES 531/2023, novos cursos e vagas de Medicina](portarias/PORT-SERES-531-2023.md) | portaria | Educação | Lei 12.871 |
 | 5 | [Portaria MEC 224/2025, calendário regulatório de 2026](portarias/PORT-MEC-224-2025.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) | portaria | Educação | Decreto 12.817 |
 | 5 | [Portaria SERES 644/2026, cautelares na supervisão do Enamed](portarias/PORT-SERES-644-2026.md) | portaria | Educação | Portaria MEC 836/2026 |
