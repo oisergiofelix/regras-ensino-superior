@@ -7,6 +7,9 @@ enunciado: >-
   proporção de docentes em regime parcial ou integral, tiradas do Censo da Educação
   Superior. Juntos, esses componentes respondem por 30% da nota.
 fontes:
+  - titulo: Lei 10.861/2004, arts. 4º e 8º
+    url: https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm
+    tipo: norma
   - titulo: Nota técnica do INEP sobre o cálculo do CPC (2019)
     url: https://Abmes.Org.Br/arquivos/documentos/nota-tecnica-cpc-2019.pdf
     tipo: oficial
@@ -27,6 +30,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Identifica o fundamento da avaliação na Lei do Sinaes e preserva a fonte específica da regra.
   - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
@@ -53,3 +59,7 @@ O docente que a instituição informa no Censo como vinculado ao curso entra no 
 ## Em aberto
 
 Os componentes estão na nota técnica oficial. Os pesos foram tirados de publicação da ABMES sobre o ciclo de 2016 e precisam ser conferidos na nota técnica mais recente do INEP.
+
+## Base legal
+
+O art. 4º da Lei 10.861/2004 inclui o perfil do corpo docente na avaliação de cursos. O cálculo do CPC e as variáveis do Censo vêm da nota técnica do INEP.

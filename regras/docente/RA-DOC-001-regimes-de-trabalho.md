@@ -3,10 +3,13 @@ id: RA-DOC-001
 titulo: Regime de trabalho do docente depende da jornada semanal e da parte extraclasse
 tema: docente
 enunciado: >-
-  Tempo integral é a jornada de 40 horas semanais com ao menos 20 horas fora da sala de
+  Tempo integral é a jornada de 40 horas semanais na mesma instituição com ao menos 20 horas fora da sala de
   aula. Tempo parcial é a jornada de 12 horas ou mais com ao menos 25% fora da sala.
   Horista é o docente que não se enquadra em nenhum dos dois.
 fontes:
+  - titulo: Decreto 9.235/2017, art. 93, parágrafo único
+    url: https://planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm
+    tipo: norma
   - titulo: Coluna Educação Superior Comentada, ABMES (Gustavo Fagundes, 2013)
     url: https://abmes.org.br/colunas/detalhe/797/educacao-superior-comentada-politicas-diretrizes-legislacao-e-normas-do-ensino-superior
     tipo: secundaria
@@ -25,6 +28,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Confirma o tempo integral na mesma instituição e separa os critérios ainda pendentes.
+  - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
 ---
@@ -41,7 +47,7 @@ O regime de trabalho é definido pela quantidade de horas semanais e pela parte 
 
 ## Detalhes
 
-Segundo a mesma fonte, acordo coletivo pode fixar outra carga semanal para o tempo integral, desde que ao menos metade seja extraclasse.
+O art. 93, parágrafo único, reserva pelo menos 20 das 40 horas para estudos, pesquisa, extensão, planejamento, gestão e avaliação. Os critérios de tempo parcial e horista na tabela vêm da coluna da ABMES.
 
 ## Na prática
 
@@ -49,4 +55,4 @@ O regime entra nos pisos de universidade e centro universitário, na composiçã
 
 ## Em aberto
 
-A coluna não cita a norma de origem das definições. Conferir no manual de preenchimento do módulo docente do Censo da Educação Superior do ano corrente e, se possível, na norma do MEC que o fundamenta.
+Conferir os critérios de tempo parcial e horista no manual do Censo. O art. 93 não prevê a exceção de jornada por acordo coletivo mencionada pela coluna.

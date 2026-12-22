@@ -7,6 +7,9 @@ enunciado: >-
   graduação, com dimensões comuns e dimensões específicas por área, análise documental
   antes da visita e um olhar mais direto sobre a aderência dos docentes ao currículo.
 fontes:
+  - titulo: Lei 10.861/2004, arts. 4º, 6º e 8º
+    url: https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm
+    tipo: norma
   - titulo: Consulta pública das dimensões comuns (INEP, 2025)
     url: https://www.gov.br/participamaisbrasil/instrumento-de-avaliacao-in-loco-de-cursos-de-graduacao-dimensoes-comuns
     tipo: oficial
@@ -34,6 +37,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Identifica o fundamento da avaliação na Lei do Sinaes e preserva a fonte específica da regra.
+  - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
 ---
@@ -53,3 +59,7 @@ Aderência entre a formação do docente e a unidade curricular tende a deixar d
 ## Em aberto
 
 Até 21/12/2026 não foi encontrada a publicação oficial dos novos instrumentos nem a regra de transição. Quando saírem, as regras RA-AVA-001 e RA-AVA-002 viram históricas e ganham sucessoras.
+
+## Base legal
+
+O art. 4º da Lei 10.861/2004 inclui o perfil do corpo docente na avaliação de cursos. O art. 6º trata da coordenação pela CONAES e o art. 8º atribui a execução ao INEP. A revisão dos instrumentos está documentada nas consultas e nos atos citados acima.
