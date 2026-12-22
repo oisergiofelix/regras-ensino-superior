@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 115 já com texto no projeto e 26 planejadas. 26 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 116 já com texto no projeto e 25 planejadas. 25 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -137,7 +137,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
     - [Convenção coletiva Sinpes e Sinepe/PR 2025](convencoes/PR/CCT-PR-SINPES-SINEPE-2025.md) (convenção coletiva; planejada; a conferir). Vem de: Constituição, art. 7º; CLT, art. 611
   - **Acesso e financiamento do aluno**
     - [Lei 10.260/2001, Fundo de Financiamento Estudantil](leis/LEI-10260-2001.md) (lei; texto completo). Vem de: Constituição
-      - [Portaria MEC 209/2018, regras do FIES](portarias/PORT-MEC-209-2018.md) (portaria; planejada; a conferir). Vem de: Lei do FIES
+      - [Portaria MEC 209/2018, regras do FIES](portarias/PORT-MEC-209-2018.md) (portaria; texto completo). Vem de: Lei do FIES
     - [Lei 11.096/2005, Programa Universidade para Todos](leis/LEI-11096-2005.md) (lei; texto completo). Vem de: Constituição
       - [Decreto 5.493/2005, regulamento do ProUni](decretos/DEC-5493-2005.md) (decreto; texto completo). Vem de: Lei do ProUni
       - [Portaria Normativa MEC 1/2015, processo seletivo do ProUni](portarias/PORT-MEC-1-2015.md) (portaria; planejada; a conferir). Vem de: Lei do ProUni
@@ -170,7 +170,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 5 | [Portaria SERES 642/2026, arquivamento de supervisões do Enamed 2025](portarias/PORT-SERES-642-2026.md) | portaria | Educação | Portaria MEC 836/2026 |
 | 5 | [Portaria MTE 2.041/2026, transição da nova jornada](portarias/PORT-MTE-2041-2026.md) | portaria | Trabalho do professor | Decreto 13.173 |
 | 5 | [Portaria Normativa MEC 1/2015, processo seletivo do ProUni](portarias/PORT-MEC-1-2015.md) | portaria | Acesso e financiamento do aluno | Lei do ProUni |
-| 5 | [Portaria MEC 209/2018, regras do FIES](portarias/PORT-MEC-209-2018.md) | portaria | Acesso e financiamento do aluno | Lei do FIES |
 | ao lado | [Convenção coletiva SinproCE e Sinepe-CE 2026](convencoes/CE/CCT-CE-SINPRO-SINEPE-2026.md) | convenção coletiva | Trabalho do professor | Constituição, art. 7º; CLT, art. 611 |
 | ao lado | [Convenção coletiva Sinpro-ES e Sinepe-ES 2026](convencoes/ES/CCT-ES-SINPRO-SINEPE-2026.md) | convenção coletiva | Trabalho do professor | Constituição, art. 7º; CLT, art. 611 |
 | ao lado | [Convenção coletiva Sinpro-PA e Sinepe-PA 2026](convencoes/PA/CCT-PA-SINPRO-SINEPE-2026.md) | convenção coletiva | Trabalho do professor | Constituição, art. 7º; CLT, art. 611 |
