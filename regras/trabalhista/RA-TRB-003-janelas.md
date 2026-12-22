@@ -58,4 +58,4 @@ O art. 611 da CLT delimita a aplicação da convenção às categorias represent
 Texto no projeto:
 
 - [CLT](../../normas/leis/DEL-5452-1943.md), arts. [611](../../normas/leis/DEL-5452-1943.md#art-611), [613](../../normas/leis/DEL-5452-1943.md#art-613) e [614](../../normas/leis/DEL-5452-1943.md#art-614)
-- [Convenção coletiva SinproSP, Fepesp e Semesp 2024](../../normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): só a ficha, o texto ainda não está no projeto.
+- [Convenção coletiva SinproSP, Fepesp e Semesp 2024](../../normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): cláusulas por tema; o texto é de terceiros e não é reproduzido.
