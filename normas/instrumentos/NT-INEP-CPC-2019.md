@@ -48,4 +48,4 @@ Fonte primária: [PDF do INEP](https://download.inep.gov.br/educacao_superior/en
 
 ## Limite da extração
 
-Este registro é uma síntese dos componentes e pesos, não a transcrição integral da nota. Na busca feita em 21/12/2026, a nota posterior localizada para cálculo do CPC foi a NT 19/2024, referente a 2023; ela entra em registro próprio planejado.
+Este registro é uma síntese dos componentes e pesos, não a transcrição integral da nota. Na busca feita em 21/12/2026, a nota posterior localizada para cálculo do CPC foi a NT 19/2024, referente a 2023; ela tem [registro próprio](NT-INEP-CPC-2023.md).

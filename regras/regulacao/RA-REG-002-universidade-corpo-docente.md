@@ -15,6 +15,15 @@ fontes:
   - titulo: Coluna da ABMES sobre exigências de regime por tipo de instituição
     url: https://abmes.org.br/colunas/detalhe/797/educacao-superior-comentada-politicas-diretrizes-legislacao-e-normas-do-ensino-superior
     tipo: secundaria
+  - titulo: Resolução CNE/CES 3/2010, arts. 3º e 8º
+    url: https://www.gov.br/mec/pt-br/cne/pdf/normas-classificadas-por-assunto/credenciamento-recredenciamento/rces003_10.pdf
+    tipo: norma
+  - titulo: Portaria Normativa MEC 20/2017, art. 6º
+    url: https://daffy.ufs.br/uploads/page_attach/path/20545/Republicada-Port-Normativa-020-2017.pdf
+    tipo: norma
+  - titulo: Parecer CNE/CES 646/2024, exemplo de apuração
+    url: https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ces/2024/pces646_24.pdf
+    tipo: oficial
 vigente_desde: '1996-12-20'
 vigente_ate: null
 escopo:
@@ -29,6 +38,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Descreve como o percentual é apurado nos processos consultados.
   - data: '2026-12-21'
     tipo: texto
     descricao: Ponto em aberto escrito como tarefa.
@@ -47,13 +59,17 @@ historico:
 
 A LDB define a universidade como instituição pluridisciplinar com produção intelectual institucionalizada e fixa dois pisos para o corpo docente: um terço com titulação de mestrado ou doutorado e um terço em tempo integral.
 
+## Como se apura
+
+A base não localizou norma que diga se o percentual se calcula por pessoa ou por vínculo, nem que fixe uma data de referência. Nos processos de recredenciamento consultados, a SERES e o CNE usam o número de docentes e o percentual informados no relatório de avaliação in loco do INEP (Parecer CNE/CES 646/2024). No recredenciamento, o descumprimento de requisito da organização acadêmica leva a protocolo de compromisso (Portaria Normativa MEC 20/2017, art. 6º, § 1º).
+
 ## Na prática
 
 Universidades particulares precisam manter esses percentuais para não perder a condição de universidade no recredenciamento. Contratar horistas sem mestrado para cobrir disciplinas isoladas reduz os dois percentuais ao mesmo tempo. Ampliar a carga de quem já está na casa pode ajudar a cumprir o piso de tempo integral.
 
 ## Em aberto
 
-Conferir nas normas de supervisão da SERES como o percentual é calculado: por pessoa ou por vínculo, e em qual data de referência.
+Localizar norma que fixe o método de cálculo dos percentuais (por pessoa ou por vínculo, e em qual data). Não foi encontrada na busca de 21/12/2026.
 
 ## Base legal
 

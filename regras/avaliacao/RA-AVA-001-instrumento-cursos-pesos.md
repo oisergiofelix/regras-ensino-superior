@@ -12,7 +12,7 @@ fontes:
     url: https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm
     tipo: norma
   - titulo: Instrumento de Avaliação de Cursos de Graduação, reconhecimento e renovação (INEP, 2017)
-    url: https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf
+    url: https://download.inep.gov.br/educacao_superior/avaliacao_cursos_graduacao/instrumentos/2017/curso_reconhecimento.pdf
     tipo: oficial
   - titulo: Portaria MEC 1.383/2017, indicadores de autorização e de reconhecimento
     url: https://abmes.org.br/public/arquivos/legislacoes/Port-MEC-1383-2017-10-31.pdf
@@ -31,6 +31,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Instrumento conferido no PDF oficial do INEP.
   - data: '2026-12-21'
     tipo: alteracao
     descricao: Vigência passa à data de publicação da Portaria 1.383/2017, e o título da fonte cobre os dois anexos.
@@ -58,9 +61,7 @@ A avaliação in loco de um curso gera o Conceito de Curso (CC), de 1 a 5, a par
 
 Na autorização, o curso ainda não tem docentes atuando, e o peso do corpo docente é menor. A partir do reconhecimento, o corpo docente passa a ser a dimensão mais pesada da nota. A composição do quadro de professores de um curso já em funcionamento é, portanto, a variável que mais pesa na visita.
 
-## Em aberto
-
-Acompanhar a publicação dos novos instrumentos do INEP (ver RA-AVA-005) e revisar os pesos.
+Os instrumentos estão em revisão (ver RA-AVA-005); até a publicação dos novos, valem os de 2017.
 
 ## Base legal
 

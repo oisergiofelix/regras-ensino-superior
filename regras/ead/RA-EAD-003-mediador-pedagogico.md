@@ -16,6 +16,15 @@ fontes:
   - titulo: Aspectos trabalhistas do marco regulatório do EAD (Mattos Filho)
     url: https://www.mattosfilho.com.br/unico/aspectos-trabalhistas-marco-ead/
     tipo: secundaria
+  - titulo: Portaria MEC 506/2025, arts. 4º, 5º e 7º
+    url: https://mecnormas.mec.gov.br/pesquisa/detalhar/5186
+    tipo: norma
+  - titulo: TST, tutora reconhecida como professora (2017)
+    url: https://www.tst.jus.br/-/tutora-recebera-por-atividades-de-ensino-a-distancia-salario-igual-ao-de-aulas-presenciais
+    tipo: oficial
+  - titulo: TST, enquadramento de tutora como professora negado (2021)
+    url: https://www.tst.jus.br/-/tutora-que-ensinava-no-sistema-ead-n%C3%A3o-ser%C3%A1-reconhecida-como-professora
+    tipo: oficial
 vigente_desde: '2025-05-20'
 vigente_ate: null
 escopo:
@@ -25,11 +34,14 @@ escopo:
   nivel: [graduacao]
 status: vigente
 confianca: alta
-relacionadas: [RA-EAD-002, RA-AVA-005]
+relacionadas: [RA-EAD-002, RA-AVA-005, RA-EAD-005]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Acrescenta formação e limites do mediador e do tutor pela Portaria MEC 506/2025 e o quadro da jurisprudência.
   - data: '2026-12-21'
     tipo: texto
     descricao: O ponto em aberto passa a dizer qual portaria falta extrair e que regra falta criar.
@@ -49,22 +61,23 @@ historico:
 
 ## O que diz
 
-O marco separa duas funções que antes se confundiam na figura do tutor. O mediador pedagógico atua na parte acadêmica, conduzindo atividades com os estudantes. O tutor cuida de assessoramento administrativo. O art. 19 exige formação acadêmica compatível e o art. 20 relaciona a composição da equipe ao número de estudantes da unidade curricular.
+O marco separa duas funções que antes se confundiam na figura do tutor. O mediador pedagógico apoia o corpo docente na parte acadêmica, sob supervisão do professor regente: tira dúvidas, conduz interações e acompanha os estudantes. Precisa de graduação em área correlata, de preferência com pós-graduação (Portaria MEC 506/2025, art. 4º). O tutor cuida só do apoio administrativo, e a mediação pedagógica é vedada a ele (art. 5º).
+
+A composição da equipe acompanha o número de estudantes da unidade curricular (art. 20 do decreto) e dos estudantes do polo (art. 7º da portaria).
 
 ## Detalhes
 
 O escritório Mattos Filho observa que, mesmo com a regulação separando mediador e docente, isso não impede que o mediador seja considerado docente para fins trabalhistas, o que pode gerar disputa sobre a convenção coletiva aplicável.
 
+Não localizamos decisão judicial sobre o mediador pedagógico. Sobre o tutor de EaD, há decisões do TST nos dois sentidos, anteriores ao marco de 2025, conforme as atividades provadas. O nome do cargo, sozinho, não resolve; este ponto tem confiança média.
+
 ## Na prática
 
 Instituições precisam decidir como contratam mediadores e em qual categoria os informam. Para recrutamento, uma vaga de mediador e uma vaga de docente têm requisitos e custos diferentes.
-
-## Em aberto
-
-Extrair a Portaria MEC 506/2025, alterada pela 794/2025, para registrar a formação e as atribuições do mediador e do corpo docente. Conferir na jurisprudência o enquadramento trabalhista do mediador. Criar a regra sobre professor regente e coordenador de curso (Decreto 12.456/2025, art. 18).
 
 ## Base legal
 
 Texto no projeto:
 
+- [Portaria MEC 506/2025](../../normas/portarias/PORT-MEC-506-2025.md), arts. [4º](../../normas/portarias/PORT-MEC-506-2025.md#art-4), [5º](../../normas/portarias/PORT-MEC-506-2025.md#art-5) e [7º](../../normas/portarias/PORT-MEC-506-2025.md#art-7)
 - [Decreto 12.456/2025](../../normas/decretos/DEC-12456-2025.md), arts. [19](../../normas/decretos/DEC-12456-2025.md#art-19), [20](../../normas/decretos/DEC-12456-2025.md#art-20), [21](../../normas/decretos/DEC-12456-2025.md#art-21), [22](../../normas/decretos/DEC-12456-2025.md#art-22) e [45](../../normas/decretos/DEC-12456-2025.md#art-45)

@@ -18,6 +18,9 @@ fontes:
   - titulo: Parecer CNE/CES 487/2025, consulta sobre a Resolução 7/2018
     url: https://www.gov.br/mec/pt-br/cne/2025/julho-2025/pces487_25.pdf
     tipo: oficial
+  - titulo: Resolução CNE/CES 1/2020, arts. 1º e 2º e anexo
+    url: https://www.gov.br/mec/pt-br/cne/pdf/resolucoes-do-cne/ces/2020/rces001_20.pdf
+    tipo: norma
 vigente_desde: '2018-12-19'
 vigente_ate: null
 escopo:
@@ -32,6 +35,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Registra a prorrogação do prazo de implantação pela Resolução CNE/CES 1/2020.
   - data: '2026-12-21'
     tipo: alteracao
     descricao: Vigência passa à data de publicação; cita o prazo do art. 19 no lugar do art. 6º, que trata de princípios.
@@ -51,15 +57,11 @@ historico:
 
 ## O que diz
 
-A Resolução CNE/CES 7/2018 estabelece as diretrizes vigentes da extensão na educação superior. Como contexto histórico, a Lei 13.005/2014, art. 1º, aprovou o PNE 2014-2024, prorrogado até 31/12/2025, e a estratégia 12.7 do Anexo previa ao menos 10% dos créditos curriculares em programas e projetos de extensão. A exigência atual desta regra se apoia na Resolução CNE/CES 7/2018, art. 4º. O art. 19 deu às instituições prazo de até três anos, contados da homologação, para implantar as diretrizes.
+A Resolução CNE/CES 7/2018 estabelece as diretrizes vigentes da extensão na educação superior. Como contexto histórico, a Lei 13.005/2014, art. 1º, aprovou o PNE 2014-2024, prorrogado até 31/12/2025, e a estratégia 12.7 do Anexo previa ao menos 10% dos créditos curriculares em programas e projetos de extensão. A exigência atual desta regra se apoia na Resolução CNE/CES 7/2018, art. 4º. O art. 19 deu às instituições prazo de até três anos, contados da homologação, para implantar as diretrizes. A Resolução CNE/CES 1/2020 acrescentou um ano a esse prazo, por causa da pandemia: pelo anexo dela, a data-limite era 19/12/2021, o que leva o fim do prazo a 19/12/2022.
 
 ## Na prática
 
 A extensão passa a ser parte da carga do curso, e não atividade complementar. Isso entra no planejamento da oferta e na carga dos docentes que conduzem os projetos com a comunidade. O cálculo dos 10% é sobre a carga total do curso, e não se soma a ela.
-
-## Em aberto
-
-Conferir se o prazo de implantação do art. 19 da Resolução CNE/CES 7/2018 foi prorrogado.
 
 ## Base legal
 

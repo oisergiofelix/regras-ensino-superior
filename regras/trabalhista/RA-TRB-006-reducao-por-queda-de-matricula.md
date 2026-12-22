@@ -22,11 +22,14 @@ escopo:
   nivel: [graduacao]
 status: historica
 confianca: media
-relacionadas: [RA-TRB-004, RA-TRB-005]
+relacionadas: [RA-TRB-004, RA-TRB-005, RA-TRB-013]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Confere o texto da convenção de 2024, corrige o resumo onde preciso e aponta a sucessora RA-TRB-013.
   - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
@@ -40,7 +43,7 @@ historico:
 
 ## O que diz
 
-A redução por queda de matrícula tem janela curta: do primeiro dia de aula até o fim da segunda semana. O professor tem cinco dias para responder, e o silêncio conta como recusa. Com a recusa, resta à instituição a dispensa sem justa causa.
+Vale quando a queda de matrícula leva à supressão de turma, curso ou disciplina. A instituição comunica a redução entre o primeiro dia de aula e o fim da segunda semana. O professor tem cinco dias para responder, e o silêncio conta como recusa. Com a recusa, resta a dispensa sem justa causa, com aviso prévio indenizado e sem a garantia semestral. Sem a supressão, a garantia semestral se aplica (cláusula 36).
 
 ## Na prática
 
@@ -53,4 +56,4 @@ O art. 611 da CLT delimita a aplicação da convenção às categorias represent
 Texto no projeto:
 
 - [CLT](../../normas/leis/DEL-5452-1943.md), arts. [611](../../normas/leis/DEL-5452-1943.md#art-611), [613](../../normas/leis/DEL-5452-1943.md#art-613) e [614](../../normas/leis/DEL-5452-1943.md#art-614)
-- [Convenção coletiva SinproSP, Fepesp e Semesp 2024](../../normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): só a ficha, o texto ainda não está no projeto.
+- [Convenção coletiva SinproSP, Fepesp e Semesp 2024](../../normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): cláusulas por tema; o texto é de terceiros e não é reproduzido.

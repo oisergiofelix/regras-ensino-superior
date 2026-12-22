@@ -3,9 +3,9 @@ id: RA-TRB-007
 titulo: Em São Paulo, o professor dispensado sem justa causa recebe até o fim do semestre
 tema: trabalhista
 enunciado: >-
-  O professor dispensado sem justa causa durante o semestre recebe a remuneração integral
-  até 30 de junho, no primeiro semestre, ou até 31 de dezembro, no segundo. A garantia
-  não vale para quem tem menos de 18 meses na instituição.
+  O professor dispensado sem justa causa durante o semestre, com 18 meses ou mais de casa,
+  recebe a remuneração até 30 de junho ou 31 de dezembro. Nas dispensas a partir de 16 de
+  outubro, recebe até 18 de janeiro, seja qual for o tempo de serviço.
 fontes:
   - titulo: CLT, arts. 611, 613 e 614
     url: https://planalto.gov.br/ccivil_03/decreto-lei/del5452.htm
@@ -22,11 +22,14 @@ escopo:
   nivel: [graduacao]
 status: historica
 confianca: media
-relacionadas: [RA-TRB-004]
+relacionadas: [RA-TRB-004, RA-TRB-014]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Confere o texto da convenção de 2024, corrige o resumo onde preciso e aponta a sucessora RA-TRB-014.
   - data: '2026-12-21'
     tipo: texto
     descricao: Registra um ponto a conferir na cláusula 20.
@@ -43,15 +46,11 @@ historico:
 
 ## O que diz
 
-A garantia semestral protege o professor de ser dispensado no meio do semestre sem receber até o fim dele. A convenção também define prazos para pedido de demissão e dispensa no fim de cada semestre e regras para dispensas a partir de 16 de outubro, com pagamento até 18 de janeiro do ano seguinte.
+A garantia semestral paga o professor dispensado sem justa causa até 30 de junho ou 31 de dezembro e exige 18 meses de casa. Nas dispensas a partir de 16 de outubro a regra é outra: paga-se a remuneração até 18 de janeiro do ano seguinte, com mínimo de 30 dias, seja qual for o tempo de serviço, ressalvados os contratos de experiência e os temporários de substituição (cláusula 20). O pedido de demissão no fim do segundo semestre, comunicado até a véspera do recesso, também dá direito à remuneração até 18 de janeiro (cláusula 22).
 
 ## Na prática
 
-O custo de desligar um professor no meio do semestre é o restante do semestre inteiro. A atribuição de carga no início do período praticamente fixa a folha até o fim dele.
-
-## Em aberto
-
-Conferir na cláusula 20 como a garantia até 31 de dezembro se combina com o pagamento até 18 de janeiro nas dispensas a partir de 16 de outubro.
+O custo de desligar um professor no meio do semestre é o restante do semestre inteiro. Para não dever o semestre seguinte, a dispensa precisa ser formalizada antes das férias de julho ou do recesso, com 30 dias de antecedência quando o aviso é trabalhado.
 
 ## Base legal
 
@@ -60,4 +59,4 @@ O art. 611 da CLT delimita a aplicação da convenção às categorias represent
 Texto no projeto:
 
 - [CLT](../../normas/leis/DEL-5452-1943.md), arts. [611](../../normas/leis/DEL-5452-1943.md#art-611), [613](../../normas/leis/DEL-5452-1943.md#art-613) e [614](../../normas/leis/DEL-5452-1943.md#art-614)
-- [Convenção coletiva SinproSP, Fepesp e Semesp 2024](../../normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): só a ficha, o texto ainda não está no projeto.
+- [Convenção coletiva SinproSP, Fepesp e Semesp 2024](../../normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): cláusulas por tema; o texto é de terceiros e não é reproduzido.

@@ -1,6 +1,6 @@
 # EAD e semipresencial
 
-O Decreto 12.456/2025 e as Portarias MEC 378 e 381/2025 reorganizaram a oferta a distância. As mudanças que mais afetam o corpo docente são o formato semipresencial com carga presencial mínima, o limite de alunos por docente ou mediador nas atividades síncronas mediadas, a criação do mediador pedagógico e a exigência de professor regente e coordenador de curso (art. 18 do decreto). A Portaria MEC 506/2025 detalha o corpo docente e ainda não tem texto no projeto.
+O Decreto 12.456/2025 e as Portarias MEC 378 e 381/2025 reorganizaram a oferta a distância. As mudanças que mais afetam o corpo docente são o formato semipresencial com carga presencial mínima, o limite de alunos por docente ou mediador nas atividades síncronas mediadas, a criação do mediador pedagógico e a exigência de professor regente e coordenador de curso (art. 18 do decreto). A Portaria MEC 506/2025 detalha o corpo docente, o mediador, a avaliação presencial e os polos (RA-EAD-005).
 
 ## Formatos
 
@@ -20,4 +20,4 @@ O EAD responde por 51,3% das matrículas de graduação e por 66,3% dos ingressa
 
 ## Regras deste tema
 
-RA-EAD-001 a RA-EAD-004.
+RA-EAD-001 a RA-EAD-005.
