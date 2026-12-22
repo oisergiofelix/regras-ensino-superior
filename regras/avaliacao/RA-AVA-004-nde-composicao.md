@@ -7,6 +7,9 @@ enunciado: >-
   docentes do curso, ao menos 60% com titulação stricto sensu, todos em regime de tempo
   parcial ou integral e ao menos 20% em tempo integral.
 fontes:
+  - titulo: Lei 10.861/2004, art. 6º
+    url: https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm
+    tipo: norma
   - titulo: Resolução CONAES 1/2010
     url: https://deg.unb.br/wp-content/uploads/resolucao_conaes_1_2010_nucleo_docente.pdf
     tipo: norma
@@ -27,6 +30,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Identifica o fundamento da avaliação na Lei do Sinaes e preserva a fonte específica da regra.
   - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
@@ -50,3 +56,7 @@ O NDE é avaliado como indicador próprio na avaliação in loco.
 ## Na prática
 
 Para cada curso, a instituição precisa manter um núcleo de docentes titulados e com carga fixa. Esses professores precisam ter carga suficiente no curso para justificar o regime, o que entra no planejamento da oferta.
+
+## Base legal
+
+O art. 6º, I, atribui à CONAES a proposta e a avaliação dos mecanismos de avaliação. A composição do NDE vem da Resolução CONAES 1/2010.
