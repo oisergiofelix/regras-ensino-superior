@@ -7,6 +7,9 @@ enunciado: >-
   superiores de tecnologia podem usar 60 minutos quando o ato de autorização ou de
   reconhecimento prevê isso expressamente.
 fontes:
+  - titulo: CLT, arts. 611, 613 e 614
+    url: https://planalto.gov.br/ccivil_03/decreto-lei/del5452.htm
+    tipo: norma
   - titulo: Convenção Coletiva SinproSP, Fepesp e Semesp 2024, cláusula 32
     url: https://sinprosp.org.br/pdf/137
     tipo: norma
@@ -25,6 +28,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Distingue a base legal da negociação coletiva da condição prevista na convenção de 2024.
+  - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
 ---
@@ -40,3 +46,7 @@ A carga do docente é contada em horas-aula de até 50 minutos, enquanto a carga
 ## Em aberto
 
 A convenção de 2024 teve vigência até fevereiro de 2025. Conferir a convenção vigente e as convenções de outros estados.
+
+## Base legal
+
+O art. 611 da CLT delimita a aplicação da convenção às categorias representadas. O art. 613, II e III, exige a indicação do prazo e das categorias abrangidas. O art. 614, § 3º, veda a ultratividade. A condição descrita nesta regra histórica vem da cláusula da convenção paulista de 2024 citada acima.
