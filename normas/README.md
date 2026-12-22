@@ -35,7 +35,7 @@ Abaixo de tudo isso estão os documentos de cada instituição, como estatuto, r
 
 A escada mostra os degraus. A [árvore de normas](ARVORE.md) mostra as normas uma a uma, cada uma embaixo da norma de onde vem, separadas por ramo: educação, trabalho do professor, acesso e financiamento do aluno, relação com o aluno como consumidor e leis gerais que também valem para a instituição. Ela serve de roteiro: diz o que já tem texto no projeto, o que está planejado e o que falta conferir na fonte oficial.
 
-Todas as normas da árvore já têm texto no projeto, completo ou em trecho. A [LDB](leis/LEI-9394-1996.md), com [histórico desde 1996](leis/LEI-9394-1996-historico.md), é o modelo das demais. Norma nova entra como planejada: um arquivo curto, com o cabeçalho, o que a norma faz e o que extrair dela. Das convenções coletivas, que são texto de terceiros, ficam as cláusulas por tema, sem reprodução.
+A maior parte das normas da árvore já tem texto no projeto, completo ou em trecho. A [LDB](leis/LEI-9394-1996.md), com [histórico desde 1996](leis/LEI-9394-1996-historico.md), é o modelo das demais. Norma nova entra como planejada: um arquivo curto, com o cabeçalho, o que a norma faz e o que extrair dela. Das convenções coletivas, que são texto de terceiros, ficam as cláusulas por tema, sem reprodução.
 
 Cada regra aponta, na seção "Base legal", para os artigos e fichas desta pasta que a sustentam. A regra [RA-DOC-001](../regras/docente/RA-DOC-001-regimes-de-trabalho.md), sobre regime de trabalho do docente, combina o art. 93 do Decreto 9.235/2017 com o manual do Censo, que traz os critérios de tempo parcial e de horista.
 

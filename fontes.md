@@ -36,6 +36,11 @@ Uma linha por norma com arquivo na base, na ordem da escada. O link do título l
 - [Convenção coletiva SinproSP, Fepesp e Semesp 2024](https://sinprosp.org.br/pdf/137), [no projeto](normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): trecho
 - [Convenção coletiva SinproSP, Fepesp e Semesp 2025](https://sinprosp.org.br/pdf/151), [no projeto](normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2025.md): trecho
 - [Convenção coletiva SinproSP, Fepesp e Semesp 2026](https://sinprosp.org.br/pdf/161), [no projeto](normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2026.md): trecho
+- [Resolução CNE/CES 1/2010, credenciamento de centros universitários](https://mecnormas.mec.gov.br/pesquisa/detalhar/5111), [no projeto](normas/resolucoes/RES-CNE-CES-1-2010.md): só a ficha
+- [Resolução CNE/CES 3/2010, credenciamento de universidades](https://mecnormas.mec.gov.br/pesquisa/detalhar/5113), [no projeto](normas/resolucoes/RES-CNE-CES-3-2010.md): só a ficha
+- [Resolução CNE/CES 1/2020, prazo das Diretrizes Curriculares na pandemia](https://mecnormas.mec.gov.br/pesquisa/detalhar/1567), [no projeto](normas/resolucoes/RES-CNE-CES-1-2020.md): só a ficha
+- [Portaria Normativa MEC 20/2017, processos de regulação da educação superior](https://mecnormas.mec.gov.br/pesquisa/detalhar/40), [no projeto](normas/portarias/PORT-MEC-20-2017.md): só a ficha
+- [Portaria Normativa MEC 840/2018, avaliação pelo INEP](https://mecnormas.mec.gov.br/pesquisa/detalhar/743), [no projeto](normas/portarias/PORT-MEC-840-2018.md): só a ficha
 
 Outras cópias citadas nas regras e nos textos:
 
@@ -50,7 +55,6 @@ Outras cópias citadas nas regras e nos textos:
 - [Resolução CNE/CES 1/2020](https://www.gov.br/mec/pt-br/cne/pdf/resolucoes-do-cne/ces/2020/rces001_20.pdf)
 - [Parecer CNE/CES 545/2025, exemplo de apuração](https://www.gov.br/mec/pt-br/cne/2025/setembro-2025/pces545_25.pdf)
 - [Parecer CNE/CES 646/2024, exemplo de apuração](https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ces/2024/pces646_24.pdf)
-- [Portaria Normativa MEC 20/2017](https://daffy.ufs.br/uploads/page_attach/path/20545/Republicada-Port-Normativa-020-2017.pdf)
 - [Resolução CNE/CES 3/2010](https://www.gov.br/mec/pt-br/cne/pdf/normas-classificadas-por-assunto/credenciamento-recredenciamento/rces003_10.pdf)
 - [TST, enquadramento de tutora como professora negado (2021)](https://www.tst.jus.br/-/tutora-que-ensinava-no-sistema-ead-n%C3%A3o-ser%C3%A1-reconhecida-como-professora)
 - [TST, tutora reconhecida como professora (2017)](https://www.tst.jus.br/-/tutora-recebera-por-atividades-de-ensino-a-distancia-salario-igual-ao-de-aulas-presenciais)

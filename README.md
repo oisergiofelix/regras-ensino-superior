@@ -103,6 +103,8 @@ Pull requests são bem-vindos, inclusive feitos direto pelo navegador. Toda muda
 
 - **Revisão e atualização da base.** Ainda não há rotina automática. Falta montar uma estrutura mais robusta do que uma conferência semanal: acompanhar as fontes, detectar norma nova ou alterada, apontar as regras afetadas e registrar cada conferência. Enquanto isso, a conferência é feita sob demanda, pelo passo a passo do [AGENTS.md](AGENTS.md).
 
+- **Diretrizes Curriculares Nacionais.** As DCNs de cada curso ainda não estão na árvore.
+
 As normas e os pontos de regra que faltam estão na [árvore de normas](normas/ARVORE.md).
 
 ## Estrutura do repositório
