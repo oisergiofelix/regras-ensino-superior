@@ -133,3 +133,7 @@
   tambem: [centro universitário virar universidade, mestrado e doutorado exigidos]
   buscar: [credenciamento de universidades, recredenciamento de universidades, credenciamento como universidade]
   normas: [RES-CNE-CES-3-2010, DEC-9235-2017]
+- assunto: Hora-aula e hora de 60 minutos
+  tambem: [duração da aula, carga horária em horas]
+  buscar: [hora-aula]
+  normas: [RES-CNE-CES-3-2007]
