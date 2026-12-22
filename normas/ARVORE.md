@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 110 já com texto no projeto e 31 planejadas. 29 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 111 já com texto no projeto e 30 planejadas. 29 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -49,7 +49,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Lei 15.436/2026, altas habilidades ou superdotação](leis/LEI-15436-2026.md) (lei; texto completo). Vem de: LDB
       - [Decreto 5.626/2005, Libras](decretos/DEC-5626-2005.md) (decreto; texto completo). Vem de: LDB
       - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; texto completo). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-DOC-001, RA-DOC-002, RA-REG-001, RA-REG-002, RA-REG-003
-        - [Portaria Normativa MEC 20/2017, processos de regulação da educação superior](portarias/PORT-MEC-20-2017.md) (portaria; planejada). Vem de: Decreto 9.235/2017; LDB; Lei do Sinaes; Lei da taxa de avaliação
+        - [Portaria Normativa MEC 20/2017, processos de regulação da educação superior](portarias/PORT-MEC-20-2017.md) (portaria; texto completo). Vem de: Decreto 9.235/2017; LDB; Lei do Sinaes; Lei da taxa de avaliação
         - [Portaria Normativa MEC 21/2017, sistema e-MEC](portarias/PORT-MEC-21-2017.md) (portaria; planejada; a conferir). Vem de: Decreto 9.235/2017
         - [Portaria Normativa MEC 23/2017, fluxos dos processos de regulação](portarias/PORT-MEC-23-2017.md) (portaria; planejada; a conferir). Vem de: Decreto 9.235/2017
         - [Portaria MEC 315/2018, supervisão e acervo acadêmico](portarias/PORT-MEC-315-2018.md) (portaria; planejada; a conferir). Vem de: Decreto 9.235/2017
@@ -166,7 +166,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 4 | [Resolução CNLGBTQIA+ 2/2023, nome social nas instituições de ensino](resolucoes/RES-CNLGBTQIA-2-2023.md) | resolução | Leis gerais que também valem para a instituição | LDB |
 | 4 | [Resolução CD/ANPD 15/2024, comunicação de incidente de segurança](resolucoes/RES-ANPD-15-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
 | 4 | [Resolução CD/ANPD 18/2024, atuação do encarregado](resolucoes/RES-ANPD-18-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
-| 5 | [Portaria Normativa MEC 20/2017, processos de regulação da educação superior](portarias/PORT-MEC-20-2017.md) | portaria | Educação | Decreto 9.235/2017; LDB; Lei do Sinaes; Lei da taxa de avaliação |
 | 5 | [Portaria Normativa MEC 21/2017, sistema e-MEC](portarias/PORT-MEC-21-2017.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria Normativa MEC 23/2017, fluxos dos processos de regulação](portarias/PORT-MEC-23-2017.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria MEC 315/2018, supervisão e acervo acadêmico](portarias/PORT-MEC-315-2018.md) | portaria | Educação | Decreto 9.235/2017 |
