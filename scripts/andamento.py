@@ -10,7 +10,7 @@
         Grava a página inicial do site: o projeto, as dores, o escopo e o roadmap.
 
 O workflow Andamento grava a saída na issue com o label `andamento`, e o workflow
-Publicar grava a página inicial do site. Os dois rodam a cada mudança em pull request. O arquivo normas/ARVORE.md não muda: ele
+Publicar grava a página inicial do site. Os dois rodam no push do main e a cada meia hora. O arquivo normas/ARVORE.md não muda: ele
 continua gerado só pelos cabeçalhos das normas.
 
 O agente de um pull request sai, nesta ordem, da linha `Agente:` do corpo, do
@@ -143,7 +143,7 @@ def arvore_com_agentes(normas: list, regras: list, situacao: dict, agora: dateti
         "# Quem está fazendo o quê",
         "",
         f"Atualizado em {agora:%d/%m/%Y às %H:%M} (UTC), a partir dos pull requests. "
-        f"Não edite: o workflow Andamento reescreve esta issue a cada mudança em pull request.",
+        f"Não edite: o workflow Andamento reescreve esta issue a cada meia hora e a cada merge.",
         "",
         f"{legenda}. O logo com o número diz quem extraiu a norma, pelo pull request mesclado. "
         f"Com **fazendo**, o pull request está aberto: outro agente não deve pegar a mesma norma. "
