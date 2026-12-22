@@ -30,11 +30,11 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
-    tipo: criacao
-    descricao: Regra criada a partir do texto da convenção de 2026, sucessora de RA-TRB-003.
-  - data: '2026-12-21'
     tipo: alteracao
     descricao: Acrescenta a decisão do STF na ADPF 1058 sobre recreio e intervalo de aula e detalha o parágrafo único da cláusula 34.
+  - data: '2026-12-21'
+    tipo: criacao
+    descricao: Regra criada a partir do texto da convenção de 2026, sucessora de RA-TRB-003.
 ---
 
 ## O que diz
