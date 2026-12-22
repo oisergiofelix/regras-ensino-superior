@@ -18,7 +18,6 @@ A página [roadmap](https://oisergiofelix.github.io/regras-ensino-superior/roadm
 
 ### Impacto em regras atuais
 
-- **ADPF 1058 (STF, 2025) e os recreios.** O intervalo entre aulas conta, em regra, como jornada, salvo norma coletiva em sentido diverso ou prova de uso pessoal. Revisar a RA-TRB-010.
 - **EC 141/2026 e o professor horista.** Extrair o art. 7º da Constituição e avaliar o efeito da nova jornada e dos dois repousos sobre o descanso semanal remunerado.
 
 ### Jurisprudência
