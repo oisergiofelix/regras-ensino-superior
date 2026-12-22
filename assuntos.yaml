@@ -199,3 +199,7 @@
   tambem: [atestado médico de aluno, abono de faltas]
   buscar: [exercício domiciliares, exercícios domiciliares, tratamento excepcional]
   normas: [DEL-1044-1969]
+- assunto: Transferência ex officio de servidor e militar
+  tambem: [transferência sem vaga]
+  buscar: [transferência ex officio]
+  normas: [LEI-9536-1997]
