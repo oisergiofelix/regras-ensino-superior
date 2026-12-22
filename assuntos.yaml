@@ -423,3 +423,7 @@
   tambem: [expedição e registro de diploma, prazo do diploma]
   buscar: [expedir os seus diplomas no prazo, diploma expedido deverá ser registrado, registrarão os diplomas]
   normas: [PORT-MEC-1095-2018]
+- assunto: Portaria das instituições comunitárias
+  tambem: [requerimento de ICES, renovação da qualificação comunitária]
+  buscar: [qualificação de ICES, qualificação como ICES]
+  normas: [PORT-MEC-71-2026]
