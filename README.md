@@ -28,6 +28,7 @@ Fora do escopo por enquanto: instituições públicas, sistemas estaduais de ens
 | consultar com um agente de IA | [llms.txt](https://oisergiofelix.github.io/regras-ensino-superior/llms.txt), o ponto de entrada para agentes |
 | consumir as regras por sistema | [regras.json](https://oisergiofelix.github.io/regras-ensino-superior/regras.json) |
 | consumir as leis artigo por artigo | [normas.json](https://oisergiofelix.github.io/regras-ensino-superior/normas.json) ou a página de cada artigo, como [LDB, art. 47](https://oisergiofelix.github.io/regras-ensino-superior/normas/LEI-9394-1996/art-47.md) |
+| explorar as normas por ramo e acompanhar o que falta documentar | [Árvore visual](https://oisergiofelix.github.io/regras-ensino-superior/arvore.html) |
 | ver a árvore de normas por sistema | [arvore.json](https://oisergiofelix.github.io/regras-ensino-superior/arvore.json) |
 | ver o que mudou e quando | [historico.json](https://oisergiofelix.github.io/regras-ensino-superior/historico.json) ou o histórico de cada regra |
 | entender um termo | [glossario.md](glossario.md) |

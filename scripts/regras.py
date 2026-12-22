@@ -960,6 +960,8 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
     _grava_json(saida / "normas.json", {"versao_formato": VERSAO_FORMATO, "site": SITE, "total": len(lista_normas),
                                         "normas": lista_normas})
     _grava_json(saida / "arvore.json", arvore_json(normas, regras_da_norma))
+    pagina = Path(__file__).with_name("arvore.html").read_text(encoding="utf-8")
+    (saida / "arvore.html").write_text(pagina.replace("{{repositorio}}", REPOSITORIO), encoding="utf-8")
 
     # Textos em markdown, nos mesmos caminhos do repositório.
     copiados = [r.caminho for r in ordenadas]
@@ -1066,6 +1068,7 @@ def index_html(regras: list[Regra], normas: list[Norma], temas: list, ultima) ->
         "<h1>Regras Abertas do Ensino Superior</h1>"
         "<p>Base pública das regras de gestão acadêmica do ensino superior privado brasileiro. "
         f"{len(regras)} regras. Última atualização: {e(str(ultima))}.</p>"
+        '<p><a href="arvore.html">Explorar a árvore de normas</a> e ver o que falta documentar.</p>'
         "<h2>Para agentes e sistemas</h2>"
         + lista([("llms.txt", "llms.txt", ": resumo, instruções de uso e lista de tudo o que está publicado"),
                  ("AGENTS.md", "AGENTS.md", ": instruções para agentes"),
