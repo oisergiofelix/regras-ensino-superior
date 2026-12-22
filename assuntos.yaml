@@ -299,3 +299,7 @@
 - assunto: Qualificação de instituição comunitária
   buscar: [qualificação como Instituição Comunitária]
   normas: [DEC-12817-2026]
+- assunto: Jornada de 40 horas e repouso semanal
+  tambem: [fim da escala 6x1, divisor do salário-hora]
+  buscar: [divisor 210, repouso semanal remunerado]
+  normas: [DEC-13173-2026]
