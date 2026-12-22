@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 66 já com texto no projeto e 75 planejadas. 73 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 67 já com texto no projeto e 74 planejadas. 72 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -111,9 +111,9 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Decreto 13.173/2026, transição da nova jornada](decretos/DEC-13173-2026.md) (decreto; planejada; a conferir). Vem de: CLT
         - [Portaria MTE 2.041/2026, transição da nova jornada](portarias/PORT-MTE-2041-2026.md) (portaria; planejada; a conferir). Vem de: Decreto 13.173
     - [Lei 9.093/1995, feriados](leis/LEI-9093-1995.md) (lei; texto completo). Vem de: Constituição
+    - [Lei 9.610/1998, direitos autorais](leis/LEI-9610-1998.md) (lei; texto completo). Vem de: Constituição
     - [Lei Complementar 103/2000, piso salarial estadual](leis/LCP-103-2000.md) (lei complementar; texto completo). Vem de: Constituição
     - [Lei 11.738/2008, piso do magistério da educação básica](leis/LEI-11738-2008.md) (lei; texto completo). Vem de: Constituição
-    - [Lei 9.610/1998, direitos autorais](leis/LEI-9610-1998.md) (lei; planejada; a conferir). Vem de: Constituição
     - [Convenção coletiva SinproSP, Fepesp e Semesp 2024](convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md) (convenção coletiva; trecho; histórica, substituída por Convenção coletiva SP 2025). Vem de: Constituição, art. 7º; CLT, art. 611. Regras: RA-TRB-001, RA-TRB-002, RA-TRB-003, RA-TRB-004, RA-TRB-005, RA-TRB-006, RA-TRB-007
     - [Convenção coletiva SinproSP, Fepesp e Semesp 2025](convencoes/SP/CCT-SP-SINPROSP-SEMESP-2025.md) (convenção coletiva; trecho; histórica, substituída por Convenção coletiva SP 2026). Vem de: Constituição, art. 7º; CLT, art. 611
     - [Convenção coletiva SinproCE e Sinepe-CE 2026](convencoes/CE/CCT-CE-SINPRO-SINEPE-2026.md) (convenção coletiva; planejada; a conferir). Vem de: Constituição, art. 7º; CLT, art. 611
@@ -167,7 +167,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) | lei | Educação | LDB |
 | 2 | [Lei 14.457/2022, prevenção de assédio no trabalho](leis/LEI-14457-2022.md) | lei | Trabalho do professor | CLT |
 | 2 | [Lei 14.611/2023, igualdade salarial](leis/LEI-14611-2023.md) | lei | Trabalho do professor | CLT |
-| 2 | [Lei 9.610/1998, direitos autorais](leis/LEI-9610-1998.md) | lei | Trabalho do professor | Constituição |
 | 2 | [Lei 14.540/2023, prevenção ao assédio sexual](leis/LEI-14540-2023.md) | lei | Leis gerais que também valem para a instituição | Constituição |
 | 2 | [Lei 15.211/2025, ECA Digital](leis/LEI-15211-2025.md) | lei | Leis gerais que também valem para a instituição | Constituição |
 | 3 | [Decreto 12.686/2025, educação especial inclusiva](decretos/DEC-12686-2025.md) | decreto | Educação | LDB |
