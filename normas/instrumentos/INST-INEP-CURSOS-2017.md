@@ -18,15 +18,22 @@ substituida_por: null
 extracao: planejada
 url_oficial: null
 outras_urls:
-  - https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf
+  - https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/avaliacao-in-loco/instrumentos-de-avaliacao/2017
+  - https://download.inep.gov.br/educacao_superior/avaliacao_cursos_graduacao/instrumentos/2017/curso_reconhecimento.pdf
 conferido_em: null
 historico: null
 ---
 
 # Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)
 
-Instrumento usado pelos avaliadores do INEP na visita de reconhecimento de cursos. A data exata e a portaria que o aprovou estão por conferir (item 3 do roteiro).
+Instrumento de avaliação externa in loco usado no reconhecimento e na renovação de reconhecimento de cursos. A página oficial do INEP mantém os instrumentos IACG de 2017 identificados como vigentes, incluindo os de autorização e de reconhecimento/renovação.
 
-## O que extrair
+## Escopo do trecho
 
-Os indicadores do corpo docente e os pesos das dimensões, a partir do documento oficial do INEP.
+Este registro sintetiza a estrutura, dimensões e pesos do instrumento de reconhecimento e renovação. O instrumento se organiza em três dimensões: organização didático-pedagógica, corpo docente e tutorial, e infraestrutura. As dimensões têm pesos de 30% para organização didático-pedagógica, 40% para corpo docente e tutorial e 30% para infraestrutura. A avaliação usa indicadores próprios por dimensão e conceitos em escala de 1 a 5.
+
+No corpo docente, os indicadores agrupam atuação e regime do NDE, coordenação do curso, experiência e atuação docente, experiência no exercício da docência superior e produção acadêmica, cultural, artística ou tecnológica. Os critérios dos indicadores devem ser consultados no PDF oficial; este registro não os converte em obrigações gerais fora do processo de avaliação.
+
+## Como ler
+
+É uma síntese, não reprodução do instrumento. A página do INEP também publica versão distinta para autorização. Consulte o instrumento oficial aplicável ao ato regulatório; a permanência da página em 2017 não dispensa conferir a versão indicada como vigente pelo INEP.
