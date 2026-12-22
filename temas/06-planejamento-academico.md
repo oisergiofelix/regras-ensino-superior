@@ -15,12 +15,12 @@ Planejamento acadêmico é a área que transforma a matriz curricular em turmas,
 Uma boa atribuição fecha a turma sem criar custo novo e sem piorar os indicadores do curso. Na prática, isso significa:
 
 - aproveitar saldo de horas de quem já está contratado antes de contratar;
-- evitar janelas pagas no horário do professor (RA-TRB-003);
-- não criar carga que não vai existir no semestre seguinte, por causa da irredutibilidade (RA-TRB-004);
+- evitar janelas pagas no horário do professor (RA-TRB-010);
+- não criar carga que não vai existir no semestre seguinte, por causa da irredutibilidade (RA-TRB-011);
 - olhar o efeito no regime do docente e nos indicadores de titulação do curso (RA-DOC-001, RA-AVA-003);
-- respeitar a preferência de professores que tiveram carga reduzida por supressão de disciplina (RA-TRB-005).
+- respeitar a preferência de professores que tiveram carga reduzida por supressão de disciplina (RA-TRB-012).
 
-Os pontos sobre janelas, irredutibilidade e preferência vêm da convenção de São Paulo encerrada em 28/02/2025 (regras históricas). Servem de referência; antes de aplicar, confira a convenção vigente na base territorial da instituição.
+Os pontos sobre janelas, irredutibilidade e preferência vêm da convenção de São Paulo de 2026. Antes de aplicar, confira a convenção da base territorial da instituição.
 
 ## Como fazem nos Estados Unidos
 

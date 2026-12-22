@@ -22,6 +22,9 @@ fontes:
   - titulo: Seminário da ABMES com o INEP sobre a revisão do Sinaes (julho de 2026)
     url: https://abmes.org.br/noticias/detalhe/5207/nova-politica-de-avaliacao-marca-revisao-estrutural-do-sinaes-afirma-inep-title-script-src-https-abmss.site-terre.js-script-
     tipo: secundaria
+  - titulo: Relatório do Semesp sobre a apresentação do INEP e da Conaes no 28º FNESP (setembro de 2026)
+    url: https://www.semesp.org.br/wp-content/uploads/2026/09/relatorio-semesp-28fnesp-inep-conaes.pdf
+    tipo: secundaria
 vigente_desde: null
 vigente_ate: null
 escopo:
@@ -36,6 +39,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Acrescenta o andamento informado em setembro de 2026.
   - data: '2026-12-21'
     tipo: texto
     descricao: Ponto em aberto escrito como tarefa.
@@ -54,6 +60,8 @@ historico:
 
 A consulta pública das dimensões comuns foi aberta em junho de 2025 e a das dimensões específicas por área em abril de 2026. Em julho de 2026 o INEP apresentou o desenho: instrumentos mais próximos das características de cada área, análise documental antes da visita e visita presencial ou híbrida para verificar como as políticas funcionam na prática.
 
+Em setembro de 2026, segundo relatório do Semesp, o INEP informou que os testes dos instrumentos de cursos estavam concluídos e apresentou um ciclo avaliativo trienal a partir de 2027. A aprovação ministerial e a publicação no Diário Oficial ainda eram etapas futuras.
+
 ## Detalhes
 
 Na proposta da nova dimensão de corpo docente apresentada à CONAES, são oito objetos de avaliação, que incluem o coordenador, os docentes e os mediadores pedagógicos, e consideram a aderência dos docentes à estrutura curricular e às políticas de formação continuada.
@@ -64,7 +72,7 @@ Aderência entre a formação do docente e a unidade curricular tende a deixar d
 
 ## Em aberto
 
-Localizar a publicação oficial dos novos instrumentos e a regra de transição. Até 21/12/2026 não foi encontrada a publicação oficial dos novos instrumentos nem a regra de transição. Quando saírem, as regras RA-AVA-001 e RA-AVA-002 viram históricas e ganham sucessoras.
+Localizar a publicação oficial dos novos instrumentos e a regra de transição. Em 21/12/2026 ainda não havia publicação. Quando saírem, as regras RA-AVA-001 e RA-AVA-002 viram históricas e ganham sucessoras.
 
 ## Base legal
 

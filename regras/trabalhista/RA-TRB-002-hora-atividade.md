@@ -23,11 +23,14 @@ escopo:
   nivel: [graduacao]
 status: historica
 confianca: media
-relacionadas: [RA-TRB-001]
+relacionadas: [RA-TRB-001, RA-TRB-009]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Confere o texto da convenção de 2024, corrige o resumo onde preciso e aponta a sucessora RA-TRB-009.
   - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
@@ -46,10 +49,6 @@ A hora-atividade remunera o tempo que o professor gasta fora da instituição pr
 ## Na prática
 
 O custo de uma hora-aula atribuída é maior que o valor do salário-aula. Cálculos de custo de oferta precisam somar descanso semanal remunerado e hora-atividade.
-
-## Em aberto
-
-Conferir o percentual na convenção vigente e nas de outros estados.
 
 ## Base legal
 

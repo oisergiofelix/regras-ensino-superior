@@ -23,6 +23,9 @@ fontes:
   - titulo: FAQ da ABMES sobre o novo marco do EAD
     url: https://abmes.org.br/arquivos/faq_novo_marco_ead.html
     tipo: secundaria
+  - titulo: Portaria MEC 506/2025, arts. 9º, 10 e 11
+    url: https://mecnormas.mec.gov.br/pesquisa/detalhar/5186
+    tipo: norma
 vigente_desde: '2025-05-20'
 vigente_ate: null
 escopo:
@@ -37,6 +40,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Acrescenta avaliação presencial e extensão pela Portaria MEC 506/2025.
   - data: '2026-12-21'
     tipo: alteracao
     descricao: Acrescenta os percentuais por área da Portaria MEC 378/2025 e o prazo de transição da Portaria 381/2025.
@@ -75,6 +81,8 @@ Os percentuais do decreto são o piso geral. A Portaria MEC 378/2025 é mais exi
 | Educação; Ciências Naturais, Matemática e Estatística | semipresencial com 30% presencial e 20% presencial ou síncrono mediado; sem formato a distância (arts. 7º e 9º) |
 | Saúde e Bem-Estar; Engenharia, Produção e Construção; Agricultura, Silvicultura, Pesca e Veterinária (bacharelado e tecnologia) | semipresencial com 40% presencial e 20% presencial ou síncrono mediado; sem formato a distância (arts. 8º e 9º) |
 
+Nas unidades a distância, a Portaria MEC 506/2025 exige ao menos 10 semanas e uma avaliação presencial, também na substitutiva e na recuperação (art. 10). A avaliação presencial conta na carga presencial até o limite de 5% da carga total (art. 11), e a extensão é obrigatoriamente presencial (art. 9º).
+
 ## Na prática
 
 Para planejar a oferta, confira a área do curso na Portaria 378 e a diretriz curricular. A adequação ao decreto tem prazo máximo de dois anos a partir da publicação, até maio de 2027 (Portaria MEC 381/2025, art. 2º). Os formatos que cada instituição pode ofertar dependem do credenciamento que ela já tinha (arts. 3º a 5º).
@@ -86,3 +94,4 @@ Texto no projeto:
 - [Decreto 12.456/2025](../../normas/decretos/DEC-12456-2025.md), arts. [4º](../../normas/decretos/DEC-12456-2025.md#art-4), [10](../../normas/decretos/DEC-12456-2025.md#art-10), [11](../../normas/decretos/DEC-12456-2025.md#art-11), [12](../../normas/decretos/DEC-12456-2025.md#art-12), [41](../../normas/decretos/DEC-12456-2025.md#art-41) e [45](../../normas/decretos/DEC-12456-2025.md#art-45)
 - [Portaria MEC 378/2025](../../normas/portarias/PORT-MEC-378-2025.md), arts. [5º](../../normas/portarias/PORT-MEC-378-2025.md#art-5), [7º](../../normas/portarias/PORT-MEC-378-2025.md#art-7), [8º](../../normas/portarias/PORT-MEC-378-2025.md#art-8) e [9º](../../normas/portarias/PORT-MEC-378-2025.md#art-9)
 - [Portaria MEC 381/2025](../../normas/portarias/PORT-MEC-381-2025.md), arts. [2º](../../normas/portarias/PORT-MEC-381-2025.md#art-2), [3º](../../normas/portarias/PORT-MEC-381-2025.md#art-3), [4º](../../normas/portarias/PORT-MEC-381-2025.md#art-4) e [5º](../../normas/portarias/PORT-MEC-381-2025.md#art-5)
+- [Portaria MEC 506/2025](../../normas/portarias/PORT-MEC-506-2025.md), arts. [9º](../../normas/portarias/PORT-MEC-506-2025.md#art-9), [10](../../normas/portarias/PORT-MEC-506-2025.md#art-10) e [11](../../normas/portarias/PORT-MEC-506-2025.md#art-11)

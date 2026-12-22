@@ -22,11 +22,14 @@ escopo:
   nivel: [graduacao]
 status: historica
 confianca: media
-relacionadas: [RA-TRB-005, RA-TRB-006]
+relacionadas: [RA-TRB-005, RA-TRB-006, RA-TRB-011]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Confere o texto da convenção de 2024, corrige o resumo onde preciso e aponta a sucessora RA-TRB-011.
   - data: '2026-12-21'
     tipo: texto
     descricao: O título passa a contar as três exceções do enunciado e registra um ponto a conferir.
@@ -43,15 +46,11 @@ historico:
 
 ## O que diz
 
-Qualquer alteração na carga precisa de acordo escrito entre as partes. Fora das exceções previstas, a instituição não pode reduzir a carga nem a remuneração de um semestre para o outro. O valor da hora-aula não pode cair nem quando muda o plano de carreira.
+Qualquer redução de carga ou de remuneração precisa de concordância das duas partes, por escrito. Fora das exceções previstas, a instituição não pode reduzir a carga nem a remuneração. Sem acordo, quem deu origem à redução responde pela rescisão do contrato. O valor da hora-aula não pode cair nem quando muda o plano de carreira (cláusula 34).
 
 ## Na prática
 
 Atribuir carga a um professor cria um compromisso que dura além do semestre. Decisões de atribuição precisam considerar se aquela carga vai existir no semestre seguinte.
-
-## Em aberto
-
-Conferir nas cláusulas 34 a 36 como a exigência de acordo escrito se concilia com o silêncio do professor nas reduções (RA-TRB-005 e RA-TRB-006).
 
 ## Base legal
 

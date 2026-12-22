@@ -22,11 +22,14 @@ escopo:
   nivel: [graduacao]
 status: historica
 confianca: media
-relacionadas: [RA-TRB-004, RA-TRB-006]
+relacionadas: [RA-TRB-004, RA-TRB-006, RA-TRB-012]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Confere o texto da convenção de 2024, corrige o resumo onde preciso e aponta a sucessora RA-TRB-012.
   - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
@@ -40,11 +43,11 @@ historico:
 
 ## O que diz
 
-Na supressão de disciplina, turma ou curso, a instituição comunica a redução por escrito ao menos 30 dias antes do início das aulas. Se o professor não responder em cinco dias, a redução vale como aceita. O professor tem preferência nas vagas abertas em outras disciplinas.
+Na supressão de disciplina, turma ou curso por alteração curricular prevista ou autorizada em lei, ou por dispositivo regimental aprovado em órgão colegiado, a instituição comunica a redução por escrito ao menos 30 dias antes do período letivo. O professor tem prioridade para vaga existente em que tenha habilitação. Se não recusar por escrito em cinco dias, a redução vale como aceita. Se recusar, a instituição mantém a carga ou dispensa sem justa causa (cláusula 35).
 
 ## Na prática
 
-A oferta do semestre precisa estar fechada mais de um mês antes do início das aulas para que a redução seja possível sem custo. A preferência do professor afetado é um critério de atribuição a respeitar.
+A oferta do semestre precisa estar fechada mais de um mês antes do início das aulas para que a redução possa ser comunicada no prazo. A preferência do professor afetado é um critério de atribuição a respeitar.
 
 ## Base legal
 

@@ -13,9 +13,9 @@ fontes:
   - titulo: CLT, art. 320
     url: https://planalto.gov.br/ccivil_03/decreto-lei/del5452.htm
     tipo: norma
-  - titulo: Coluna Educação Superior Comentada, ABMES (Gustavo Fagundes, 2013)
-    url: https://abmes.org.br/colunas/detalhe/797/educacao-superior-comentada-politicas-diretrizes-legislacao-e-normas-do-ensino-superior
-    tipo: secundaria
+  - titulo: Manual do Censo da Educação Superior 2025, módulo Docente (glossário)
+    url: https://download.inep.gov.br/pesquisas_estatisticas_indicadores_educacionais/censo_da_educacao_superior/orientacoes/manuais/manual_docente_2025.pdf
+    tipo: oficial
 vigente_desde: null
 vigente_ate: null
 escopo:
@@ -24,12 +24,15 @@ escopo:
   modalidade: [todas]
   nivel: [graduacao]
 status: vigente
-confianca: media
+confianca: alta
 relacionadas: [RA-DOC-001]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Troca a coluna de opinião pelo manual do Censo como fonte dos regimes.
   - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
@@ -43,7 +46,7 @@ historico:
 
 ## O que diz
 
-O art. 320 da CLT fixa a remuneração pelo número de aulas semanais e prevê pagamento mensal. Para o tempo integral, o art. 93, parágrafo único, do Decreto 9.235/2017 considera a jornada na mesma instituição e o tempo reservado às atividades extraclasse. A classificação do tempo parcial e do horista vem da coluna da ABMES.
+O art. 320 da CLT fixa a remuneração pelo número de aulas semanais e prevê pagamento mensal. Para o tempo integral, o art. 93, parágrafo único, do Decreto 9.235/2017 considera a jornada na mesma instituição e o tempo reservado às atividades extraclasse. A classificação do tempo parcial e do horista vem do manual do Censo 2025: horista é quem é contratado só para ministrar aulas, ou não se enquadra nos outros regimes, e não quem é pago por hora.
 
 ## Na prática
 

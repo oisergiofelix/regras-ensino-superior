@@ -15,7 +15,7 @@ fontes:
     url: https://www.ufmg.br/dai/wp-content/uploads/2021/08/MEC-INEP-Evid%C3%AAncias-poss%C3%ADveis-para-as-3-dimens%C3%B5es-da-avalia%C3%A7%C3%A3o.pdf
     tipo: oficial
   - titulo: Instrumento de Avaliação de Cursos de Graduação, reconhecimento e renovação (INEP, 2017)
-    url: https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf
+    url: https://download.inep.gov.br/educacao_superior/avaliacao_cursos_graduacao/instrumentos/2017/curso_reconhecimento.pdf
     tipo: oficial
   - titulo: Portaria MEC 1.383/2017, Anexo II
     url: https://abmes.org.br/public/arquivos/legislacoes/Port-MEC-1383-2017-10-31.pdf
@@ -34,6 +34,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Corrige o efeito prático dos indicadores 2.5 e 2.6, conferidos no instrumento de 2017.
   - data: '2026-12-21'
     tipo: alteracao
     descricao: Numeração conferida no Anexo II da Portaria 1.383/2017; inclui os indicadores 2.3 e 2.12 e a data de publicação.
@@ -70,7 +73,7 @@ A numeração é a do Anexo II da Portaria MEC 1.383/2017. O instrumento de auto
 
 ## Na prática
 
-Escolher um docente para uma unidade curricular afeta mais de um indicador ao mesmo tempo. Um professor com mestrado, em tempo parcial, com experiência de mercado na área, melhora três indicadores. Um horista sem pós-graduação stricto sensu pode piorar dois.
+Titulação e regime têm exigência numérica no NDE (indicador 2.1; ver RA-AVA-004), e o regime também pesa no coordenador (2.4). Nos indicadores 2.5 e 2.6, os critérios avaliam a atuação do corpo docente e o atendimento à demanda, sem fixar percentual de mestres, doutores ou regimes. A escolha de cada docente precisa vir com registro de como ele atende à disciplina e de que carga tem no curso.
 
 ## Base legal
 

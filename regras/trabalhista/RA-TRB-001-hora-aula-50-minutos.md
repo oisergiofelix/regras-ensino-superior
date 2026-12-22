@@ -22,11 +22,14 @@ escopo:
   nivel: [graduacao]
 status: historica
 confianca: media
-relacionadas: [RA-TRB-002]
+relacionadas: [RA-TRB-002, RA-TRB-008]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Confere o texto da convenção de 2024, corrige o resumo onde preciso e aponta a sucessora RA-TRB-008.
   - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
@@ -40,15 +43,11 @@ historico:
 
 ## O que diz
 
-A duração da hora-aula é definida em convenção coletiva, e não em lei federal. Na convenção paulista de 2024, o limite é de 50 minutos, com exceção para cursos tecnológicos cujo ato regulatório preveja 60 minutos.
+A duração da hora-aula é definida em convenção coletiva, e não em lei federal. Na convenção paulista de 2024, o limite é de 50 minutos. Cursos tecnológicos podem usar 60 minutos quando o ato de autorização ou reconhecimento disser isso expressamente e os professores tiverem sido contratados nessa condição (cláusula 32).
 
 ## Na prática
 
 A carga do docente é contada em horas-aula de até 50 minutos, enquanto a carga do curso é contada em horas-relógio. A conversão entre as duas entra no planejamento da oferta e no custo da folha.
-
-## Em aberto
-
-A convenção de 2024 teve vigência até fevereiro de 2025. Conferir a convenção vigente e as convenções de outros estados.
 
 ## Base legal
 

@@ -609,10 +609,10 @@ def validar_normas(normas: list[Norma], raiz: Path = RAIZ) -> list[str]:
 
         # Extração: texto no projeto exige artigos marcados e conferência.
         if cab["extracao"] != "planejada":
-            if cab["tipo"] in {"instrumento", "nota_tecnica"}:
+            if cab["tipo"] in {"instrumento", "nota_tecnica", "convencao_coletiva"}:
                 conteudo = re.search(r"^## Conteúdo extraído\s*$([\s\S]*?)(?=^## |\Z)", n.corpo, re.M)
                 if not conteudo or not re.sub(r"[\s#*\-]", "", conteudo.group(1)):
-                    erro("instrumento ou nota técnica extraída precisa de conteúdo em '## Conteúdo extraído'")
+                    erro("instrumento, nota técnica ou convenção extraída precisa de conteúdo em '## Conteúdo extraído'")
             elif not n.artigos:
                 erro("norma extraída sem nenhum artigo marcado com <a id=\"art-N\"></a>")
             if not cab["conferido_em"]:
@@ -804,7 +804,7 @@ def arvore_md(normas: list[Norma], regras: list[Regra]) -> str:
         "",
         "Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui como planejados.",
         "",
-        *roadmap,
+        *(roadmap if planejadas else ["Nenhuma norma planejada no momento."]),
         "",
         "## O que falta conferir nas regras",
         "",

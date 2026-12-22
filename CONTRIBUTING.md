@@ -125,7 +125,7 @@ historico: null
 - `tipo` define a pasta e o degrau: constituicao, lei_complementar, lei, decreto_lei, decreto, resolucao, parecer, portaria, instrumento, nota_tecnica ou convencao_coletiva.
 - `ramo` é um de educacao, trabalho, acesso_financiamento, consumidor ou gerais.
 - `fundamento` diz de qual norma esta vem, com os artigos quando a própria norma os cita. Tire isso do preâmbulo ou do primeiro artigo da norma; quando ela não cita, deixe `artigos: []`. O primeiro item define onde a norma aparece na árvore.
-- `extracao` é planejada, trecho ou completa. Norma extraída precisa de `url_oficial`, `conferido_em` e artigos marcados.
+- `extracao` é planejada, trecho ou completa. Norma extraída precisa de `url_oficial`, `conferido_em` e artigos marcados. Instrumentos, notas técnicas e convenções não têm artigos: o conteúdo vai na seção "Conteúdo extraído".
 - `conferido_em` fica null enquanto a norma não foi aberta na fonte oficial. Nesse caso, use `outras_urls` para o link que as regras citam.
 - `territorio` leva `uf: [todas]` ou a lista de estados; uma convenção de município acrescenta `municipios`.
 

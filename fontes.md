@@ -29,11 +29,13 @@ Uma linha por norma com arquivo na base, na ordem da escada. O link do título l
 - [Portaria MEC 1.383/2017, indicadores do instrumento de avaliação de cursos](https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=01%2F11%2F2017&jornal=1&pagina=15), [no projeto](normas/portarias/PORT-MEC-1383-2017.md): texto completo
 - [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](https://mecnormas.mec.gov.br/pesquisa/detalhar/2000), [no projeto](normas/portarias/PORT-MEC-378-2025.md): texto completo
 - [Portaria MEC 381/2025, transição para o marco da educação a distância](https://mecnormas.mec.gov.br/pesquisa/detalhar/4599), [no projeto](normas/portarias/PORT-MEC-381-2025.md): texto completo
-- [Portaria MEC 506/2025, regulamentação da educação a distância na graduação](https://mecnormas.mec.gov.br/pesquisa/detalhar/5186), [no projeto](normas/portarias/PORT-MEC-506-2025.md): só a ficha
-- [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/avaliacao-in-loco/instrumentos-de-avaliacao/2017), [no projeto](normas/instrumentos/INST-INEP-CURSOS-2017.md): só a ficha
-- [Nota técnica do INEP sobre o cálculo do CPC 2023](https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2023/nota_tecnica_n_19_2024_cei_cggi_daes_inep_metodologia_utilizada_no_calculo_do_cpc_referente_ao_ano_de_2023.pdf), [no projeto](normas/instrumentos/NT-INEP-CPC-2023.md): só a ficha
+- [Portaria MEC 506/2025, regulamentação da educação a distância na graduação](https://mecnormas.mec.gov.br/pesquisa/detalhar/5186), [no projeto](normas/portarias/PORT-MEC-506-2025.md): texto completo
+- [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](https://download.inep.gov.br/educacao_superior/avaliacao_cursos_graduacao/instrumentos/2017/curso_reconhecimento.pdf), [no projeto](normas/instrumentos/INST-INEP-CURSOS-2017.md): trecho
 - [Nota técnica do INEP sobre o cálculo do CPC (2019)](https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2019/NOTA_TECNICA_N_58-2020_CGCQES-DAES_Metodologia_de_calculo_do_CPC_2019.pdf), [no projeto](normas/instrumentos/NT-INEP-CPC-2019.md): trecho
-- [Convenção coletiva SinproSP, Fepesp e Semesp 2024](https://sinprosp.org.br/pdf/137), [no projeto](normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): só a ficha
+- [Nota técnica do INEP sobre o cálculo do CPC 2023](https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2023/nota_tecnica_n_19_2024_cei_cggi_daes_inep_metodologia_utilizada_no_calculo_do_cpc_referente_ao_ano_de_2023.pdf), [no projeto](normas/instrumentos/NT-INEP-CPC-2023.md): trecho
+- [Convenção coletiva SinproSP, Fepesp e Semesp 2024](https://sinprosp.org.br/pdf/137), [no projeto](normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): trecho
+- [Convenção coletiva SinproSP, Fepesp e Semesp 2025](https://sinprosp.org.br/pdf/151), [no projeto](normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2025.md): trecho
+- [Convenção coletiva SinproSP, Fepesp e Semesp 2026](https://sinprosp.org.br/pdf/161), [no projeto](normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2026.md): trecho
 
 Outras cópias citadas nas regras e nos textos:
 
@@ -45,6 +47,14 @@ Outras cópias citadas nas regras e nos textos:
 
 ## Documentos oficiais
 
+- [Resolução CNE/CES 1/2020](https://www.gov.br/mec/pt-br/cne/pdf/resolucoes-do-cne/ces/2020/rces001_20.pdf)
+- [Parecer CNE/CES 545/2025, exemplo de apuração](https://www.gov.br/mec/pt-br/cne/2025/setembro-2025/pces545_25.pdf)
+- [Parecer CNE/CES 646/2024, exemplo de apuração](https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ces/2024/pces646_24.pdf)
+- [Portaria Normativa MEC 20/2017](https://daffy.ufs.br/uploads/page_attach/path/20545/Republicada-Port-Normativa-020-2017.pdf)
+- [Resolução CNE/CES 3/2010](https://www.gov.br/mec/pt-br/cne/pdf/normas-classificadas-por-assunto/credenciamento-recredenciamento/rces003_10.pdf)
+- [TST, enquadramento de tutora como professora negado (2021)](https://www.tst.jus.br/-/tutora-que-ensinava-no-sistema-ead-n%C3%A3o-ser%C3%A1-reconhecida-como-professora)
+- [TST, tutora reconhecida como professora (2017)](https://www.tst.jus.br/-/tutora-recebera-por-atividades-de-ensino-a-distancia-salario-igual-ao-de-aulas-presenciais)
+- [Manual do Censo da Educação Superior 2025, módulo Docente (glossário)](https://download.inep.gov.br/pesquisas_estatisticas_indicadores_educacionais/censo_da_educacao_superior/orientacoes/manuais/manual_docente_2025.pdf)
 - [Instrumento de Avaliação de Cursos de Graduação, reconhecimento e renovação (INEP, 2017)](https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf)
 - [Evidências possíveis para as três dimensões da avaliação (MEC/INEP, compilado pela UFMG)](https://www.ufmg.br/dai/wp-content/uploads/2021/08/MEC-INEP-Evid%C3%AAncias-poss%C3%ADveis-para-as-3-dimens%C3%B5es-da-avalia%C3%A7%C3%A3o.pdf)
 - [Parecer CONAES 4/2010, NDE](https://ufr.edu.br/matematica/wp-content/uploads/2021/05/Parecer-CONAES-sobre-NDE.pdf)
@@ -58,6 +68,7 @@ Outras cópias citadas nas regras e nos textos:
 
 ## Fontes secundárias
 
+- [Relatório do Semesp sobre a apresentação do INEP e da Conaes no 28º FNESP (setembro de 2026)](https://www.semesp.org.br/wp-content/uploads/2026/09/relatorio-semesp-28fnesp-inep-conaes.pdf)
 - [ABMES, coluna sobre regimes de trabalho docente (2013)](https://abmes.org.br/colunas/detalhe/797/educacao-superior-comentada-politicas-diretrizes-legislacao-e-normas-do-ensino-superior)
 - [ABMES, pesos do CPC](https://abmes.org.br/blog/detalhe/13205)
 - [ABMES, FAQ do novo marco do EAD](https://abmes.org.br/arquivos/faq_novo_marco_ead.html)
