@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 91 já com texto no projeto e 50 planejadas. 48 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 92 já com texto no projeto e 49 planejadas. 47 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -95,7 +95,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Resolução CNE/CES 2/2026, DCN de Estatística](resolucoes/RES-CNE-CES-2-2026.md) (resolução; texto completo). Vem de: LDB
       - [Resolução CNE/CES 3/2026, DCN de Moda](resolucoes/RES-CNE-CES-3-2026.md) (resolução; texto completo). Vem de: LDB
       - [Resolução CNE/CP 1/2026, uso de inteligência artificial na educação](resolucoes/RES-CNE-CP-1-2026.md) (resolução; texto completo). Vem de: LDB
-      - [Resolução CNE/CP 2/2026, DCN da educação profissional e tecnológica](resolucoes/RES-CNE-CP-2-2026.md) (resolução; planejada; a conferir). Vem de: LDB
+      - [Resolução CNE/CP 2/2026, DCN da educação profissional e tecnológica](resolucoes/RES-CNE-CP-2-2026.md) (resolução; texto completo). Vem de: LDB
       - [Resolução CNE/CES 4/2026, pós-graduação lato sensu](resolucoes/RES-CNE-CES-4-2026.md) (resolução; texto completo). Vem de: LDB
       - [Portaria MEC 3.284/2003, requisitos de acessibilidade](portarias/PORT-MEC-3284-2003.md) (portaria; planejada; a conferir). Vem de: LDB
       - [Portaria MEC 514/2024, catálogo de cursos de tecnologia](portarias/PORT-MEC-514-2024.md) (portaria; planejada; a conferir). Vem de: LDB
@@ -165,7 +165,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | --- | --- | --- | --- | --- |
 | 4 | [Resolução CNE/CES 3/2021, DCN de Odontologia](resolucoes/RES-CNE-CES-3-2021.md) | resolução | Educação | LDB |
 | 4 | [Parecer CNE/CP 10/2026, prazo das licenciaturas](resolucoes/PAR-CNE-CP-10-2026.md) | parecer | Educação | CNE/CP 4/2024 |
-| 4 | [Resolução CNE/CP 2/2026, DCN da educação profissional e tecnológica](resolucoes/RES-CNE-CP-2-2026.md) | resolução | Educação | LDB |
 | 4 | [Resolução CNLGBTQIA+ 2/2023, nome social nas instituições de ensino](resolucoes/RES-CNLGBTQIA-2-2023.md) | resolução | Leis gerais que também valem para a instituição | LDB |
 | 4 | [Resolução CD/ANPD 15/2024, comunicação de incidente de segurança](resolucoes/RES-ANPD-15-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
 | 4 | [Resolução CD/ANPD 18/2024, atuação do encarregado](resolucoes/RES-ANPD-18-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
