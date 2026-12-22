@@ -4,11 +4,11 @@ titulo: O mediador pedagógico tem atribuição acadêmica e é distinto do tuto
 tema: ead
 enunciado: >-
   O novo marco do EAD cria a função de mediador pedagógico, com atribuições acadêmicas,
-  separada da do tutor, que fica com atribuições administrativas. As duas funções são
-  informadas no Censo da Educação Superior.
+  separada da do tutor, que fica com atribuições administrativas. O art. 22 exige informar professores e
+  mediadores no Censo da Educação Superior e nos cadastros obrigatórios do MEC.
 fontes:
-  - titulo: Decreto 12.456/2025
-    url: https://legis.senado.leg.br/norma/40844510/publicacao/40845168
+  - titulo: Decreto 12.456/2025, arts. 19, 20, 21, 22 e 45
+    url: https://planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12456.htm
     tipo: norma
   - titulo: Apresentação da SERES sobre o marco do EAD (ABMES)
     url: https://abmes.org.br/public/arquivos/documentos/PPT_Giovana_SERES.pptx.pdf
@@ -16,7 +16,7 @@ fontes:
   - titulo: Aspectos trabalhistas do marco regulatório do EAD (Mattos Filho)
     url: https://www.mattosfilho.com.br/unico/aspectos-trabalhistas-marco-ead/
     tipo: secundaria
-vigente_desde: '2025-05-19'
+vigente_desde: '2025-05-20'
 vigente_ate: null
 escopo:
   organizacao: [todas]
@@ -24,12 +24,18 @@ escopo:
   modalidade: [semipresencial, a_distancia]
   nivel: [graduacao]
 status: vigente
-confianca: media
+confianca: alta
 relacionadas: [RA-EAD-002, RA-AVA-005]
 criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Corrige os profissionais mencionados na obrigação de informar o Censo. Ajusta a vigência à publicação.
+  - data: '2026-12-21'
+    tipo: conferencia
+    descricao: Conferidos no texto oficial os arts. 18 a 22; tutor tem atribuições administrativas distintas da mediação pedagógica.
   - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
@@ -37,7 +43,7 @@ historico:
 
 ## O que diz
 
-O marco separa duas funções que antes se confundiam na figura do tutor. O mediador pedagógico atua na parte acadêmica, conduzindo atividades com os estudantes. O tutor cuida de assessoramento administrativo. Os cursos também passam a ter um responsável pelo polo.
+O marco separa duas funções que antes se confundiam na figura do tutor. O mediador pedagógico atua na parte acadêmica, conduzindo atividades com os estudantes. O tutor cuida de assessoramento administrativo. O art. 19 exige formação acadêmica compatível e o art. 20 relaciona a composição da equipe ao número de estudantes da unidade curricular.
 
 ## Detalhes
 
