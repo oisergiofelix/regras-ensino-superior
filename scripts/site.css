@@ -123,7 +123,6 @@ html:not(.js) .menu{position:static;visibility:visible;opacity:1;transform:none}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--mute)}
 .legenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--fio)}
 .legenda i.f{background:var(--azul)}.legenda i.a{background:var(--ouro)}
-.legenda img{width:18px;height:18px;border-radius:4px;vertical-align:-4px;margin-right:6px}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}
 .filtros button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border:1px solid var(--fio);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
 .filtros button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
@@ -140,10 +139,9 @@ html:not(.js) .menu{position:static;visibility:visible;opacity:1;transform:none}
 .nome a{color:var(--ink);text-decoration:none;font-weight:600}.nome a:hover{color:var(--azul);text-decoration:underline}
 .nome span{display:block;color:var(--mute);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px 3px 4px;border-radius:999px;text-decoration:none;white-space:nowrap;background:var(--ceu);color:var(--azul2)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;text-decoration:none;white-space:nowrap;background:var(--ceu);color:var(--azul2)}
 .chip.a{background:#fff3c8;color:#6b5000}
-.chip.l{background:transparent;border:1px solid var(--fio);color:var(--mute);padding:3px 10px;font-weight:500}
-.chip img{width:18px;height:18px;border-radius:9px;background:#fff}
+.chip.l{background:transparent;border:1px solid var(--fio);color:var(--mute);font-weight:500}
 .oculto{display:none}
 @media(max-width:600px){.no{grid-template-columns:minmax(0,1fr)}.chips{justify-content:flex-start}}
 
@@ -171,7 +169,6 @@ footer li a{display:inline-block;padding:10px 0;color:var(--ink);text-decoration
 .campo{transition:border-color .2s,box-shadow .2s}.campo:focus-within{box-shadow:0 0 0 4px #123f8c1f}
 .res button.lin,.no{transition:background-color .2s}
 .res button.lin:hover,.no:hover{background:#f6f8fc}
-a.chip:hover{transform:translateY(-2px);box-shadow:0 6px 12px -8px rgba(13,47,107,.6)}
 .card,.uso{transition:transform .25s,box-shadow .25s,border-color .25s,opacity .5s}
 @media(hover:hover){.card:hover,.uso:hover{transform:translateY(-6px);box-shadow:0 22px 36px -24px rgba(18,63,140,.45);border-color:var(--ceu2)}}
 .card .ilu{transition:transform .4s}.card:hover .ilu{transform:scale(1.04)}.card .corpo{position:relative;background:#fff}
