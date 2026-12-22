@@ -24,6 +24,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Inclui o formato presencial na definição de atividade síncrona mediada. Ajusta a vigência à publicação.
   - data: '2026-12-21'
@@ -41,3 +44,9 @@ O decreto define a atividade síncrona mediada como a que acontece ao vivo, com 
 ## Na prática
 
 A quantidade de docentes e mediadores de um curso a distância ou semipresencial passa a depender do número de alunos. Turmas com milhares de alunos e um único professor deixam de ser possíveis nas atividades síncronas.
+
+## Base legal
+
+Texto no projeto:
+
+- [Decreto 12.456/2025](../../normas/decretos/DEC-12456-2025.md), arts. [3º](../../normas/decretos/DEC-12456-2025.md#art-3), [4º](../../normas/decretos/DEC-12456-2025.md#art-4), [6º](../../normas/decretos/DEC-12456-2025.md#art-6) e [45](../../normas/decretos/DEC-12456-2025.md#art-45)

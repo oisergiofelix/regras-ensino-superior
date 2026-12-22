@@ -31,6 +31,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Detalha as parcelas de carga horária por formato e a transição. Ajusta a vigência à publicação.
   - data: '2026-12-21'
@@ -56,3 +59,9 @@ O art. 11, § 1º, admite percentuais maiores por diretriz curricular ou ato do 
 ## Na prática
 
 Para planejar a oferta, confira a diretriz do curso e as regras de transição. O art. 41 prevê dois anos a partir da publicação para a adaptação das instituições credenciadas e dos cursos autorizados e remete a transição a ato do MEC.
+
+## Base legal
+
+Texto no projeto:
+
+- [Decreto 12.456/2025](../../normas/decretos/DEC-12456-2025.md), arts. [4º](../../normas/decretos/DEC-12456-2025.md#art-4), [10](../../normas/decretos/DEC-12456-2025.md#art-10), [11](../../normas/decretos/DEC-12456-2025.md#art-11), [12](../../normas/decretos/DEC-12456-2025.md#art-12), [41](../../normas/decretos/DEC-12456-2025.md#art-41) e [45](../../normas/decretos/DEC-12456-2025.md#art-45)

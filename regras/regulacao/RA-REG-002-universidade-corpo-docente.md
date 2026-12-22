@@ -30,6 +30,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Relaciona os pisos da LDB ao recredenciamento e à definição de tempo integral.
   - data: '2026-12-21'
@@ -52,3 +55,8 @@ Como o percentual é calculado (por pessoa ou por vínculo, e em qual data de re
 ## Base legal
 
 Para o recredenciamento como universidade, o art. 17, I e II, do Decreto 9.235/2017 exige os dois pisos. O art. 93, parágrafo único, define o regime integral na mesma instituição.
+
+Texto no projeto:
+
+- [Decreto 9.235/2017](../../normas/decretos/DEC-9235-2017.md), arts. [17](../../normas/decretos/DEC-9235-2017.md#art-17) e [93](../../normas/decretos/DEC-9235-2017.md#art-93)
+- [Lei 9.394/1996](../../normas/leis/LEI-9394-1996.md), art. [52](../../normas/leis/LEI-9394-1996.md#art-52)

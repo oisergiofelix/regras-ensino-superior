@@ -31,6 +31,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Identifica o fundamento da avaliação na Lei do Sinaes e preserva a fonte específica da regra.
   - data: '2026-12-21'
@@ -63,3 +66,7 @@ Os componentes estão na nota técnica oficial. Os pesos foram tirados de public
 ## Base legal
 
 O art. 4º da Lei 10.861/2004 inclui o perfil do corpo docente na avaliação de cursos. O cálculo do CPC e as variáveis do Censo vêm da nota técnica do INEP.
+
+Texto no projeto:
+
+- [Lei 10.861/2004](../../normas/leis/LEI-10861-2004.md), arts. [4º](../../normas/leis/LEI-10861-2004.md#art-4) e [8º](../../normas/leis/LEI-10861-2004.md#art-8)

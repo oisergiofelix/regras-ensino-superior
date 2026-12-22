@@ -28,6 +28,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Distingue a base legal da negociação coletiva da condição prevista na convenção de 2024.
   - data: '2026-12-21'
@@ -46,3 +49,8 @@ Turmas abertas com matrícula abaixo do ponto de equilíbrio viram custo fixo se
 ## Base legal
 
 O art. 611 da CLT delimita a aplicação da convenção às categorias representadas. O art. 613, II e III, exige a indicação do prazo e das categorias abrangidas. O art. 614, § 3º, veda a ultratividade. A condição descrita nesta regra histórica vem da cláusula da convenção paulista de 2024 citada acima.
+
+Texto no projeto:
+
+- [CLT](../../normas/leis/DEL-5452-1943.md), arts. [611](../../normas/leis/DEL-5452-1943.md#art-611), [613](../../normas/leis/DEL-5452-1943.md#art-613) e [614](../../normas/leis/DEL-5452-1943.md#art-614)
+- [Convenção coletiva SinproSP, Fepesp e Semesp 2024](../../normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): só a ficha, o texto ainda não está no projeto.

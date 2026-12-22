@@ -24,6 +24,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Confirma a exclusividade presencial no art. 8º e corrige o escopo, o status e a confiança. Ajusta a vigência à publicação.
   - data: '2026-12-21'
@@ -37,3 +40,9 @@ historico:
 ## O que diz
 
 O art. 8º exige o formato presencial para os cinco cursos. A restrição também exclui o formato semipresencial. Para ofertas anteriores ao decreto, o art. 41 prevê adaptação e remete as condições de transição a ato do MEC.
+
+## Base legal
+
+Texto no projeto:
+
+- [Decreto 12.456/2025](../../normas/decretos/DEC-12456-2025.md), arts. [8º](../../normas/decretos/DEC-12456-2025.md#art-8), [41](../../normas/decretos/DEC-12456-2025.md#art-41) e [45](../../normas/decretos/DEC-12456-2025.md#art-45)

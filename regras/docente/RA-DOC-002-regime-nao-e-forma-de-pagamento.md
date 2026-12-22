@@ -31,6 +31,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Separa a remuneração por aulas da definição de tempo integral no Decreto 9.235/2017.
   - data: '2026-12-21'
@@ -45,3 +48,10 @@ O art. 320 da CLT fixa a remuneração pelo número de aulas semanais e prevê p
 ## Na prática
 
 Sistemas que guardam dados de docentes precisam separar dois campos: a forma de pagamento do contrato e o regime de trabalho informado ao Censo. Misturar os dois leva a erro de cálculo nos indicadores de corpo docente.
+
+## Base legal
+
+Texto no projeto:
+
+- [Decreto 9.235/2017](../../normas/decretos/DEC-9235-2017.md), art. [93](../../normas/decretos/DEC-9235-2017.md#art-93)
+- [CLT](../../normas/leis/DEL-5452-1943.md), art. [320](../../normas/leis/DEL-5452-1943.md#art-320)

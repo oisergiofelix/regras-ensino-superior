@@ -6,7 +6,7 @@ Cada regra é um arquivo em markdown com fonte, vigência, escopo e histórico p
 
 Serve para quem constrói produto para instituições de ensino, para quem opera coordenação de curso, planejamento acadêmico ou recrutamento docente, e para agentes de IA que precisam responder com base na norma, não na memória.
 
-Para entender de onde vêm as regras, comece por [normas/](normas/README.md): ela mostra a escada que vai da Constituição aos documentos do INEP e traz o texto da Constituição sobre educação e a LDB completa, com o histórico de cada artigo desde 1996. A [árvore de normas](normas/ARVORE.md) põe cada norma embaixo da norma de onde vem e serve de roteiro do que falta extrair.
+Para entender de onde vêm as regras, comece por [normas/](normas/README.md): ela mostra a escada que vai da Constituição aos documentos do INEP e traz o texto das normas, inteiro ou em trecho, como a LDB completa, com o histórico de cada artigo desde 1996. A [árvore de normas](normas/ARVORE.md) põe cada norma embaixo da norma de onde vem e serve de roteiro do que falta extrair.
 
 Não é parecer jurídico e não substitui a leitura da norma. Também não traz opinião sobre política educacional nem dados de nenhuma instituição específica.
 
@@ -23,6 +23,7 @@ Fora do escopo por enquanto: instituições públicas, sistemas estaduais de ens
 | quero | onde |
 | --- | --- |
 | entender de onde vêm as regras | [normas/](normas/README.md), começando pela escada de normas, e a [árvore de normas](normas/ARVORE.md) |
+| ler o texto de uma norma | [normas/](normas/README.md), uma pasta por tipo de norma, com o histórico ao lado quando houver |
 | ler sobre um assunto | [temas/](temas/), na ordem numérica |
 | achar uma regra | [regras/](regras/), uma pasta por tema |
 | consultar com um agente de IA | [llms.txt](https://oisergiofelix.github.io/regras-ensino-superior/llms.txt), o ponto de entrada para agentes |
@@ -105,10 +106,13 @@ A base também é revisada toda semana contra as fontes oficiais, sempre por pul
 ```
 regras/<tema>/RA-*.md   as regras
 regras/_modelo.md       modelo para regra nova
+normas/                 textos e fichas das normas, a escada e a árvore
 temas/                  textos por assunto
 glossario.md, fontes.md
-scripts/regras.py       verificação e publicação
-tests/                  testes da verificação
+scripts/regras.py       verificação, árvore e publicação
+scripts/planalto.py     extração de texto e histórico do Planalto
+scripts/andamento.py    issue e página com o andamento das extrações
+tests/                  testes dos scripts
 .github/                verificação, publicação, modelos de issue e pull request
 ```
 

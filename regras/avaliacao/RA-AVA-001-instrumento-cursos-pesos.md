@@ -32,6 +32,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Identifica o fundamento da avaliação na Lei do Sinaes e preserva a fonte específica da regra.
   - data: '2026-12-21'
@@ -59,3 +62,8 @@ O INEP está revisando os instrumentos (ver RA-AVA-005). Os pesos podem mudar qu
 ## Base legal
 
 O art. 4º da Lei 10.861/2004 inclui o perfil do corpo docente na avaliação de cursos. Os pesos de cada dimensão vêm do instrumento de avaliação.
+
+Texto no projeto:
+
+- [Lei 10.861/2004](../../normas/leis/LEI-10861-2004.md), art. [4º](../../normas/leis/LEI-10861-2004.md#art-4)
+- [Portaria MEC 1.383/2017](../../normas/portarias/PORT-MEC-1383-2017.md)
