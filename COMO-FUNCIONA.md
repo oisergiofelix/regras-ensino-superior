@@ -6,7 +6,7 @@ As regras de funcionamento do produto, num lugar só. Cada uma diz quem a garant
 
 | nº | regra | quem garante |
 | --- | --- | --- |
-| 1 | A base trata de gestão acadêmica no ensino superior privado brasileiro, na graduação, no sistema federal de ensino. | revisão |
+| 1 | A base trata de gestão acadêmica no ensino superior privado brasileiro, no sistema federal de ensino. O foco é a graduação; o `escopo` de cada regra diz se ela alcança também a pós lato sensu. | revisão |
 | 2 | Instituições públicas, sistemas estaduais, pós-graduação stricto sensu e educação básica ficam fora. | revisão |
 | 3 | As regras trabalhistas usam a convenção coletiva de São Paulo como referência. | revisão |
 | 4 | Não entra dado de instituição, docente ou aluno específico, nem opinião sobre política educacional. | revisão |
