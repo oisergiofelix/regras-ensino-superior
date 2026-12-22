@@ -99,7 +99,11 @@ As datas da base saem do `historico` de cada regra, que guarda todas as mudança
 
 Pull requests são bem-vindos, inclusive feitos direto pelo navegador. Toda mudança passa por uma verificação automática, que lista o que mudou em cada regra e barra o que quebra as regras da base, e só entra com aprovação do mantenedor. O passo a passo está em [CONTRIBUTING.md](CONTRIBUTING.md). Para só avisar de um erro, abra uma [issue](https://github.com/oisergiofelix/regras-ensino-superior/issues/new/choose).
 
-A base também é revisada toda semana contra as fontes oficiais, sempre por pull request. O procedimento está em [AGENTS.md](AGENTS.md).
+## A fazer
+
+- **Revisão e atualização da base.** Ainda não há rotina automática. Falta montar uma estrutura mais robusta do que uma conferência semanal: acompanhar as fontes, detectar norma nova ou alterada, apontar as regras afetadas e registrar cada conferência. Enquanto isso, a conferência é feita sob demanda, pelo passo a passo do [AGENTS.md](AGENTS.md).
+
+As normas e os pontos de regra que faltam estão na [árvore de normas](normas/ARVORE.md).
 
 ## Estrutura do repositório
 
