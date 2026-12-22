@@ -141,3 +141,6 @@
   tambem: [duração mínima do curso, quantos anos]
   buscar: [carga horária mínima, integralização]
   normas: [RES-CNE-CES-2-2007]
+- assunto: Carga horária dos cursos da saúde
+  buscar: [cursos de graduação considerados da área de saúde, Biomedicina, Fonoaudiologia]
+  normas: [RES-CNE-CES-4-2009]
