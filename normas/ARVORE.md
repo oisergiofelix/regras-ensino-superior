@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 30 já com texto no projeto e 111 planejadas. 106 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 31 já com texto no projeto e 110 planejadas. 106 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -14,7 +14,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
   - **Educação**
     - [Lei 9.131/1995, Conselho Nacional de Educação](leis/LEI-9131-1995.md) (lei; texto completo). Vem de: Constituição, art. 22. Regras: RA-REG-004
       - [Resolução CNE/CES 7/2018, diretrizes da extensão na educação superior](resolucoes/RES-CNE-CES-7-2018.md) (resolução; texto completo). Vem de: Lei do CNE; LDB; PNE 2014. Regras: RA-REG-004
-      - [Resolução CNE/CES 1/2020, prazo das Diretrizes Curriculares na pandemia](resolucoes/RES-CNE-CES-1-2020.md) (resolução; planejada). Vem de: Lei do CNE; LDB. Regras: RA-REG-004
+      - [Resolução CNE/CES 1/2020, prazo das Diretrizes Curriculares na pandemia](resolucoes/RES-CNE-CES-1-2020.md) (resolução; texto completo). Vem de: Lei do CNE; LDB. Regras: RA-REG-004
     - [Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional](leis/LEI-9394-1996.md) (lei; texto completo). Vem de: Constituição, art. 22, art. 205. Regras: RA-REG-002
       - [Decreto-Lei 715/1969, abono de faltas do reservista](leis/DEL-715-1969.md) (decreto-lei; planejada; a conferir). Vem de: LDB
       - [Decreto-Lei 1.044/1969, exercícios domiciliares por condição de saúde](leis/DEL-1044-1969.md) (decreto-lei; planejada; a conferir). Vem de: LDB
@@ -210,7 +210,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 4 | [Resolução CNE/CES 6/2018, DCN de Educação Física](resolucoes/RES-CNE-CES-6-2018.md) | resolução | Educação | LDB |
 | 4 | [Resolução CNE/CES 2/2019, DCN de Engenharia](resolucoes/RES-CNE-CES-2-2019.md) | resolução | Educação | LDB |
 | 4 | [Resolução CNE/CES 3/2019, DCN de Medicina Veterinária](resolucoes/RES-CNE-CES-3-2019.md) | resolução | Educação | LDB |
-| 4 | [Resolução CNE/CES 1/2020, prazo das Diretrizes Curriculares na pandemia](resolucoes/RES-CNE-CES-1-2020.md) | resolução | Educação | Lei do CNE; LDB |
 | 4 | [Resolução CNE/CES 3/2021, DCN de Odontologia](resolucoes/RES-CNE-CES-3-2021.md) | resolução | Educação | LDB |
 | 4 | [Resolução CNE/CES 5/2021, DCN de Administração](resolucoes/RES-CNE-CES-5-2021.md) | resolução | Educação | LDB |
 | 4 | [Resolução CNE/CES 1/2023, DCN de Psicologia](resolucoes/RES-CNE-CES-1-2023.md) | resolução | Educação | LDB |
