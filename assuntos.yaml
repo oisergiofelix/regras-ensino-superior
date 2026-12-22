@@ -245,3 +245,7 @@
 - assunto: Piso do magistério público da educação básica
   buscar: [piso salarial profissional nacional]
   normas: [LEI-11738-2008]
+- assunto: Autorização de curso de Medicina
+  tambem: [chamamento público, Mais Médicos]
+  buscar: [curso de Medicina precedida de chamamento público, funcionamento de curso de graduação em Medicina, internato médico]
+  normas: [LEI-12871-2013]
