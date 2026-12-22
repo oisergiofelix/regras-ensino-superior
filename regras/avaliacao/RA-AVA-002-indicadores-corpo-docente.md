@@ -8,6 +8,9 @@ enunciado: >-
   de trabalho do corpo docente, a experiência profissional fora da docência, a
   experiência na docência superior e na educação a distância, e a atuação do colegiado.
 fontes:
+  - titulo: Lei 10.861/2004, art. 4º
+    url: https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm
+    tipo: norma
   - titulo: Evidências possíveis para as três dimensões da avaliação (MEC/INEP, compilado pela UFMG)
     url: https://www.ufmg.br/dai/wp-content/uploads/2021/08/MEC-INEP-Evid%C3%AAncias-poss%C3%ADveis-para-as-3-dimens%C3%B5es-da-avalia%C3%A7%C3%A3o.pdf
     tipo: oficial
@@ -28,6 +31,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Identifica o fundamento da avaliação na Lei do Sinaes e preserva a fonte específica da regra.
   - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
@@ -57,3 +63,7 @@ Escolher um docente para uma unidade curricular afeta mais de um indicador ao me
 ## Em aberto
 
 A numeração exata pode variar entre versões do instrumento. Conferir no texto oficial antes de citar o número do indicador.
+
+## Base legal
+
+O art. 4º da Lei 10.861/2004 inclui o perfil do corpo docente na avaliação de cursos. O instrumento detalha os indicadores usados para avaliar os docentes.
