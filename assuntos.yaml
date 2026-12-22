@@ -379,3 +379,7 @@
   tambem: [requisitos de acessibilidade]
   buscar: [requisitos de acessibilidade]
   normas: [PORT-MEC-3284-2003]
+- assunto: Acervo acadêmico digital
+  tambem: [digitalização de documentos de aluno]
+  buscar: [acervo acadêmico físico, suporte físico]
+  normas: [PORT-MEC-360-2022]
