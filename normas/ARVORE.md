@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 108 já com texto no projeto e 33 planejadas. 31 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 109 já com texto no projeto e 32 planejadas. 30 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -24,7 +24,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Resolução CNE/CP 2/2012, educação ambiental](resolucoes/RES-CNE-CP-2-2012.md) (resolução; texto completo). Vem de: Lei 9.795
       - [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) (lei; texto completo). Vem de: LDB, art. 9º. Regras: RA-AVA-001, RA-AVA-002, RA-AVA-003, RA-AVA-004, RA-AVA-005
         - [Lei 15.527/2026, Enamed](leis/LEI-15527-2026.md) (lei; texto completo). Vem de: Lei do Sinaes, art. 5º; LDB, art. 46
-          - [Portaria MEC 836/2026, supervisão de Medicina pelo Enamed](portarias/PORT-MEC-836-2026.md) (portaria; planejada; a conferir). Vem de: Lei 15.527
+          - [Portaria MEC 836/2026, supervisão de Medicina pelo Enamed](portarias/PORT-MEC-836-2026.md) (portaria; texto completo). Vem de: Lei 15.527
             - [Portaria SERES 644/2026, cautelares na supervisão do Enamed](portarias/PORT-SERES-644-2026.md) (portaria; planejada; a conferir). Vem de: Portaria MEC 836/2026
             - [Portaria SERES 642/2026, arquivamento de supervisões do Enamed 2025](portarias/PORT-SERES-642-2026.md) (portaria; planejada; a conferir). Vem de: Portaria MEC 836/2026
         - [Resolução CONAES 1/2010, Núcleo Docente Estruturante](resolucoes/RES-CONAES-1-2010.md) (resolução; texto completo). Vem de: Lei do Sinaes, art. 6º. Regras: RA-AVA-004
@@ -173,7 +173,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 5 | [Portaria Normativa MEC 840/2018, avaliação pelo INEP](portarias/PORT-MEC-840-2018.md) | portaria | Educação | Lei do Sinaes; LDB; Lei da taxa de avaliação |
 | 5 | [Portaria MEC 224/2025, calendário regulatório de 2026](portarias/PORT-MEC-224-2025.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria SERES 644/2026, cautelares na supervisão do Enamed](portarias/PORT-SERES-644-2026.md) | portaria | Educação | Portaria MEC 836/2026 |
-| 5 | [Portaria MEC 836/2026, supervisão de Medicina pelo Enamed](portarias/PORT-MEC-836-2026.md) | portaria | Educação | Lei 15.527 |
 | 5 | [Portaria SERES 642/2026, arquivamento de supervisões do Enamed 2025](portarias/PORT-SERES-642-2026.md) | portaria | Educação | Portaria MEC 836/2026 |
 | 5 | [Portaria MTE 2.041/2026, transição da nova jornada](portarias/PORT-MTE-2041-2026.md) | portaria | Trabalho do professor | Decreto 13.173 |
 | 5 | [Portaria Normativa MEC 1/2015, processo seletivo do ProUni](portarias/PORT-MEC-1-2015.md) | portaria | Acesso e financiamento do aluno | Lei do ProUni |
