@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 26 normas: 9 já com texto no projeto e 17 planejadas. 7 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 26 normas: 11 já com texto no projeto e 15 planejadas. 7 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -21,7 +21,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) (instrumento; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
         - [Nota técnica do INEP sobre o cálculo do CPC (2019)](instrumentos/NT-INEP-CPC-2019.md) (nota técnica; planejada; a conferir). Vem de: Lei do Sinaes. Regras: RA-AVA-003
       - [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) (lei; texto completo). Vem de: LDB, art. 9º, art. 46
-      - [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) (lei; planejada). Vem de: LDB, art. 82
+      - [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) (lei; trecho). Vem de: LDB, art. 82
       - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; planejada). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-REG-001, RA-REG-003
       - [Decreto 12.456/2025, educação a distância na graduação](decretos/DEC-12456-2025.md) (decreto; planejada). Vem de: LDB, art. 80; Lei do Sinaes; PNE 2014. Regras: RA-EAD-001, RA-EAD-002, RA-EAD-003, RA-EAD-004
         - [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](portarias/PORT-MEC-378-2025.md) (portaria; planejada; a conferir). Vem de: Decreto da EAD
@@ -37,7 +37,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
     - [Lei Complementar 187/2021, certificação das entidades beneficentes](leis/LCP-187-2021.md) (lei complementar; trecho). Vem de: Constituição, art. 146, art. 195
   - **Relação com o aluno como consumidor**
     - [Lei 8.078/1990, Código de Defesa do Consumidor](leis/LEI-8078-1990.md) (lei; trecho). Vem de: Constituição, art. 5º, art. 170
-    - [Lei 9.870/1999, valor das anuidades escolares](leis/LEI-9870-1999.md) (lei; planejada). Vem de: Constituição
+    - [Lei 9.870/1999, valor das anuidades escolares](leis/LEI-9870-1999.md) (lei; texto completo). Vem de: Constituição
   - **Leis gerais que também valem para a instituição**
     - [Lei 13.146/2015, Estatuto da Pessoa com Deficiência](leis/LEI-13146-2015.md) (lei; planejada). Vem de: Constituição
     - [Lei 13.709/2018, Lei Geral de Proteção de Dados Pessoais](leis/LEI-13709-2018.md) (lei; planejada). Vem de: Constituição
@@ -52,8 +52,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) | lei | Educação | LDB, art. 9º |
 | 2 | [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) | lei | Educação | Constituição, art. 214 |
 | 2 | [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](leis/DEL-5452-1943.md) | decreto-lei | Trabalho do professor | Constituição, art. 7º |
-| 2 | [Lei 9.870/1999, valor das anuidades escolares](leis/LEI-9870-1999.md) | lei | Relação com o aluno como consumidor | Constituição |
-| 2 | [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) | lei | Leis gerais que também valem para a instituição | LDB, art. 82 |
 | 2 | [Lei 13.146/2015, Estatuto da Pessoa com Deficiência](leis/LEI-13146-2015.md) | lei | Leis gerais que também valem para a instituição | Constituição |
 | 2 | [Lei 13.709/2018, Lei Geral de Proteção de Dados Pessoais](leis/LEI-13709-2018.md) | lei | Leis gerais que também valem para a instituição | Constituição |
 | 3 | [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) | decreto | Educação | LDB, art. 9º, art. 46; Lei do Sinaes |
