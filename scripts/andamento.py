@@ -188,9 +188,6 @@ def dados_roadmap(normas: list, regras: list, situacao: dict, agora: datetime) -
         for nid, _ in ligs:
             regras_da_norma.setdefault(nid, set()).add(rid)
 
-    def prs(item: list) -> list:
-        return [{"agente": a, "pr": n, "url": f"{REPOSITORIO}/pull/{n}"} for a, n in item]
-
     def no(n, vistos: set) -> dict:
         vistos = vistos | {n.id}
         s = situacao.get(n.id, {"feito": [], "fazendo": []})
@@ -199,7 +196,7 @@ def dados_roadmap(normas: list, regras: list, situacao: dict, agora: datetime) -
             "ramo": n.cab["ramo"], "extracao": n.cab["extracao"], "conferida": bool(n.cab.get("conferido_em")),
             "historica": n.cab["situacao"] == "historica", "origem": _origem(n, por_id),
             "url": f"{REPOSITORIO}/blob/main/{n.caminho}", "regras": sorted(regras_da_norma.get(n.id, [])),
-            "feito": prs(s["feito"]), "fazendo": prs(s["fazendo"]),
+            "fazendo": bool(s["fazendo"]),
             "filhos": [no(f, vistos) for f in filhos.get(n.id, []) if f.id not in vistos],
         }
 
@@ -230,7 +227,6 @@ def dados_roadmap(normas: list, regras: list, situacao: dict, agora: datetime) -
     } for r in sorted(regras, key=lambda r: r.id)]
     return {"atualizado_em": agora.isoformat(timespec="minutes"), "repositorio": REPOSITORIO, "site": SITE,
             "total_regras": len(regras), "regras": lista_regras,
-            "agentes": {a: {"nome": nome, "logo": logo} for a, (nome, logo) in AGENTES.items()},
             "raizes": raizes}
 
 
@@ -275,17 +271,19 @@ def a_fazer_html(itens: list[dict], em_aberto: list[dict]) -> str:
     return "".join(linhas) or '<div class="item">Nada pendente.</div>'
 
 
-def _no_html(n: dict, nivel: int, agentes: dict) -> str:
+# O selo de cada norma: o que já dá para ler aqui. Quem fez e em qual pull request fica na issue de andamento.
+def _selo(n: dict) -> str:
+    if n["extracao"] == "completa":
+        return '<span class="chip">documentada</span>'
+    if n["extracao"] == "trecho":
+        return '<span class="chip">documentada em parte</span>'
+    if n["fazendo"]:
+        return '<span class="chip a">em andamento</span>'
+    return '<span class="chip l">a documentar</span>'
+
+
+def _no_html(n: dict, nivel: int) -> str:
     e = html.escape
-
-    def chip(p: dict, classe: str, texto: str) -> str:
-        g = agentes[p["agente"]]
-        return (f'<a class="chip{classe}" href="{e(p["url"])}"><img src="{e(g["logo"])}" alt="{e(g["nome"])}" '
-                f'title="{e(g["nome"])}" width="18" height="18" loading="lazy">{texto}{p["pr"]}</a>')
-
-    chips = [chip(p, "", "#") for p in n["feito"]] + [chip(p, " a", "extraindo #") for p in n["fazendo"]]
-    if not chips:
-        chips = [f'<span class="chip l">{"com texto" if n["extracao"] != "planejada" else "a documentar"}</span>']
     detalhes = [n["tipo"]]
     if n["historica"]:
         detalhes.append("histórica")
@@ -297,7 +295,7 @@ def _no_html(n: dict, nivel: int, agentes: dict) -> str:
     if n["regras"]:
         detalhes.append("1 regra" if len(n["regras"]) == 1 else f'{len(n["regras"])} regras')
     return (f'<div class="no" style="--n:{nivel}" data-e="{_estado(n)}"><div class="nome"><a href="{e(n["url"])}">'
-            f'{e(n["titulo"])}</a><span>{e(" · ".join(detalhes))}</span></div><div class="chips">{"".join(chips)}</div></div>')
+            f'{e(n["titulo"])}</a><span>{e(" · ".join(detalhes))}</span></div><div class="chips">{_selo(n)}</div></div>')
 
 
 def _regra_html(r: dict) -> str:
@@ -324,13 +322,13 @@ def partes_da_pagina(dados: dict) -> dict:
 
     def desce(n: dict, nivel: int, linhas: list) -> None:
         todas.append(n)
-        linhas.append(_no_html(n, nivel, dados["agentes"]))
+        linhas.append(_no_html(n, nivel))
         for f in n["filhos"]:
             desce(f, nivel + 1, linhas)
 
     for r in dados["raizes"]:
         todas.append(r)
-        blocos.append(_no_html(r, 0, dados["agentes"]))
+        blocos.append(_no_html(r, 0))
         for g in r["ramos"]:
             if not g["normas"]:
                 continue
@@ -344,13 +342,10 @@ def partes_da_pagina(dados: dict) -> dict:
     total = len(todas) or 1
     conta = {k: sum(1 for n in todas if _estado(n) == k) for k in ("feita", "fazendo", "livre")}
     numeros = [(dados["total_regras"], "regras publicadas"), (len(todas), "normas mapeadas"),
-               (conta["feita"], "com texto no projeto"), (conta["fazendo"], "sendo extraídas agora")]
+               (conta["feita"], "documentadas"), (conta["fazendo"], "em andamento")]
     quando = datetime.fromisoformat(dados["atualizado_em"])
-    agentes = "".join(
-        f'<span><img src="{e(g["logo"])}" alt="" width="18" height="18" loading="lazy">{e(g["nome"])}</span>'
-        for g in dados["agentes"].values())
     filtros = [("todas", "Todas", len(todas)), ("livre", "A documentar", conta["livre"]),
-               ("fazendo", "Em andamento", conta["fazendo"]), ("feita", "Com texto", conta["feita"])]
+               ("fazendo", "Em andamento", conta["fazendo"]), ("feita", "Documentadas", conta["feita"])]
     return {
         "__ARVORE__": "".join(blocos),
         "__FILTROS__": "".join(f'<button data-f="{f}" aria-pressed="{str(f == "todas").lower()}">{t} · {n}</button>'
@@ -359,8 +354,8 @@ def partes_da_pagina(dados: dict) -> dict:
         "__NUMEROS__": "".join(f"<div><b data-n>{n}</b><span>{t}</span></div>" for n, t in numeros),
         "__FEITAS__": f"{100 * conta['feita'] / total:.1f}%",
         "__FAZENDO__": f"{100 * conta['fazendo'] / total:.1f}%",
-        "__LEGENDA__": f'<span><i class="f"></i>com texto</span><span><i class="a"></i>sendo extraída</span>'
-                       f'<span><i></i>a documentar</span>{agentes}',
+        "__LEGENDA__": '<span><i class="f"></i>documentada</span><span><i class="a"></i>em andamento</span>'
+                       '<span><i></i>a documentar</span>',
         "__QUANDO__": f"{quando.day} de {MESES[quando.month - 1]} de {quando.year}",
     }
 

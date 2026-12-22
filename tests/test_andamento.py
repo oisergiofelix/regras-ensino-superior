@@ -70,7 +70,7 @@ def test_roadmap_html_leva_os_dados_e_escapa_o_fechamento_de_script(tmp_path):
     assert raiz["id"] == "CF-1988"
     educacao = next(r for r in raiz["ramos"] if r["ramo"] == "educacao")
     decreto = educacao["normas"][0]["filhos"][0]
-    assert decreto["id"] == "DEC-1-2001" and decreto["fazendo"][0]["pr"] == 9
+    assert decreto["id"] == "DEC-1-2001" and decreto["fazendo"] is True
     dados["raizes"][0]["titulo"] = "</script><b>"
     pagina = inicial_html(dados)
     assert "__DADOS__" not in pagina and "</script><b>" not in pagina
@@ -82,7 +82,8 @@ def test_pagina_inicial_sai_com_a_arvore_pronta(tmp_path):
     situacao = {"DEC-1-2001": {"feito": [], "fazendo": [("codex", 9)]}}
     pagina = roadmap_html(dados_roadmap(normas, [], situacao, datetime(2026, 12, 21, 18, 0, tzinfo=timezone.utc)))
     antes_do_script = pagina.split('<script id="dados"')[0]
-    assert "Decreto de exemplo" in antes_do_script and "extraindo #9" in antes_do_script
+    assert "Decreto de exemplo" in antes_do_script and "em andamento</span>" in antes_do_script
+    assert "documentada</span>" in antes_do_script and "/pull/9" not in antes_do_script
     assert "21 de dezembro de 2026" in antes_do_script
     assert "<loc>https://oisergiofelix.github.io/regras-ensino-superior/</loc>" in mapa_do_site()
     assert "/regras/x.md</loc>" in mapa_do_site(["regras/x.md"])
@@ -114,7 +115,7 @@ def test_publicacao_grava_inicial_e_roadmap(tmp_path, monkeypatch):
     assert 'class="arvore"' not in destino.read_text()
     roadmap = (tmp_path / "roadmap.html").read_text()
     assert 'class="arvore"' in roadmap
-    assert all(f"extraindo #{i}<" in roadmap for i in range(1, 26))
+    assert "em andamento</span>" in roadmap and "/pull/" not in roadmap.replace("/pulls", "")
 
 
 def test_a_fazer_junta_a_lista_e_o_em_aberto():
