@@ -10,6 +10,7 @@ import json  # noqa: E402
 from regras import (  # noqa: E402
     ARQUIVO_ARVORE, Norma, Regra, arvore_md, artigos_citados, artigos_do_texto, base_legal, carregar_normas,
     comparar, pendencias, publicar, validar_conjunto, validar_datas, validar_normas, validar_regra, verificar_arvore,
+    resumo_do_artigo, termos_da_norma,
 )
 
 HOJE = date(2026, 12, 21)
@@ -364,7 +365,7 @@ def test_publicar_gera_site_para_agentes(tmp_path):
 
     indice = json.loads((saida / "regras.json").read_text(encoding="utf-8"))
     r = indice["regras"][0]
-    assert indice["versao_formato"] == 3
+    assert indice["versao_formato"] == 4
     assert r["url"].endswith("/" + CAMINHO) and r["corpo"].startswith("## O que diz")
     assert r["base_legal"][0]["url"].endswith("/normas/LEI-1-2000/art-1.md")
     assert r["base_legal"][1] == {"norma": "DEC-1-2001", "artigo": None,
@@ -373,7 +374,11 @@ def test_publicar_gera_site_para_agentes(tmp_path):
     normas = json.loads((saida / "normas.json").read_text(encoding="utf-8"))
     lei = next(n for n in normas["normas"] if n["id"] == "LEI-1-2000")
     assert lei["degrau"] == 2 and lei["filhos"] == ["DEC-1-2001"] and lei["regras"] == ["RA-DOC-900"]
-    art1 = lei["artigos"][0]
+    assert "artigos" not in lei and lei["total_artigos"] == 2
+    assert lei["url_dados"].endswith("/normas/LEI-1-2000.json")
+    dec = next(n for n in normas["normas"] if n["id"] == "DEC-1-2001")
+    assert dec["url_dados"] is None and dec["url_indice"] is None
+    art1 = json.loads((saida / "normas/LEI-1-2000.json").read_text(encoding="utf-8"))["artigos"][0]
     assert art1["regras"] == ["RA-DOC-900"] and "texto original" in art1["historico"]
 
     arvore = json.loads((saida / "arvore.json").read_text(encoding="utf-8"))
@@ -384,6 +389,15 @@ def test_publicar_gera_site_para_agentes(tmp_path):
     assert "Nenhuma mudança registrada" in pagina
     llms = (saida / "llms.txt").read_text(encoding="utf-8")
     assert "- Cite o id." in llms and "RA-DOC-900" in llms and "arvore.json" in llms
+    assert "/normas/LEI-1-2000/indice.md" in llms and "/normas/DEC-1-2001/indice.md" not in llms
+    assert llms.index("## Regras") < llms.index("## Carga em lote")
+
+    indice_md = (saida / "normas/LEI-1-2000/indice.md").read_text(encoding="utf-8")
+    assert "## Título I. Das coisas" in indice_md and "/normas/LEI-1-2000/art-2-a.md" in indice_md
+    assert "(regras: RA-DOC-900)" in indice_md
+    assert (saida / "normas/LEI-1-2000/termos.md").is_file()
+    leve = json.loads((saida / "indice.json").read_text(encoding="utf-8"))["regras"][0]
+    assert leve["id"] == "RA-DOC-900" and "corpo" not in leve
 
 
 def test_em_aberto_das_regras_vira_pendencia_na_arvore(tmp_path):
@@ -411,3 +425,19 @@ def test_instrumento_e_nota_extraidos_sem_artigos_exigem_conteudo_real(tmp_path)
         assert any("precisa de conteúdo" in e for e in validar_normas([cf, lei, vazio], raiz))
     lei_sem_artigos = Norma(lei.caminho, lei.cab, lei.corpo, [], lei.historico)
     assert any("sem nenhum artigo" in e for e in validar_normas([cf, lei_sem_artigos, dec], raiz))
+
+
+def test_resumo_do_artigo_tira_rotulo_e_nota_de_alteracao():
+    a = {"texto": "**Art. 2º-A** O [curso](x.md) dura um ano. (Redação dada pela Lei nº 1, de 2/1/2000)"}
+    assert resumo_do_artigo(a) == "O curso dura um ano."
+    assert resumo_do_artigo({"texto": "**Art. 3º** (Revogado pela Lei nº 1)"}) == "(Revogado pela Lei nº 1)"
+    longo = resumo_do_artigo({"texto": "**Art. 4º** " + "palavra " * 60})
+    assert len(longo) <= 161 and longo.endswith("palavra…")
+
+
+def test_termos_ignoram_trema_e_palavras_de_toda_a_norma():
+    artigos = [{"ancora": f"art-{i}", "texto": "**Art. 1º** instituição"} for i in range(1, 13)]
+    artigos[0]["texto"] += " com freqüência"
+    termos = termos_da_norma(artigos)
+    assert termos["frequência"] == ["art-1"]
+    assert "instituição" not in termos
