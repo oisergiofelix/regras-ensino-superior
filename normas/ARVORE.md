@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 99 já com texto no projeto e 42 planejadas. 40 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 100 já com texto no projeto e 41 planejadas. 39 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -32,7 +32,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Portaria MEC 1.383/2017, indicadores do instrumento de avaliação de cursos](portarias/PORT-MEC-1383-2017.md) (portaria; texto completo). Vem de: Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
           - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) (instrumento; trecho). Vem de: Portaria MEC 1.383/2017; Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
         - [Portaria Normativa MEC 840/2018, avaliação pelo INEP](portarias/PORT-MEC-840-2018.md) (portaria; planejada). Vem de: Lei do Sinaes; LDB; Lei da taxa de avaliação
-        - [Portaria MEC 276/2026, Enade 2026](portarias/PORT-MEC-276-2026.md) (portaria; planejada; a conferir). Vem de: Lei do Sinaes
+        - [Portaria MEC 276/2026, Enade 2026](portarias/PORT-MEC-276-2026.md) (portaria; texto completo). Vem de: Lei do Sinaes
         - [Nota técnica do INEP sobre o cálculo do CPC (2019)](instrumentos/NT-INEP-CPC-2019.md) (nota técnica; trecho). Vem de: Lei do Sinaes. Regras: RA-AVA-003
         - [Nota técnica do INEP sobre o cálculo do CPC 2023](instrumentos/NT-INEP-CPC-2023.md) (nota técnica; trecho). Vem de: Lei do Sinaes; Decreto 9.235/2017. Regras: RA-AVA-003
       - [Lei 10.870/2004, Taxa de Avaliação in loco](leis/LEI-10870-2004.md) (lei; texto completo). Vem de: LDB, art. 9º, art. 46
@@ -179,7 +179,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 5 | [Portaria MEC 224/2025, calendário regulatório de 2026](portarias/PORT-MEC-224-2025.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria MEC 921/2025, transição para autorização de Enfermagem](portarias/PORT-MEC-921-2025.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) | portaria | Educação | Decreto 12.817 |
-| 5 | [Portaria MEC 276/2026, Enade 2026](portarias/PORT-MEC-276-2026.md) | portaria | Educação | Lei do Sinaes |
 | 5 | [Portaria SERES 644/2026, cautelares na supervisão do Enamed](portarias/PORT-SERES-644-2026.md) | portaria | Educação | Portaria MEC 836/2026 |
 | 5 | [Portaria Inep 619/2026, Censo da Educação Superior 2026](portarias/PORT-INEP-619-2026.md) | portaria | Educação | LDB |
 | 5 | [Portaria MEC 836/2026, supervisão de Medicina pelo Enamed](portarias/PORT-MEC-836-2026.md) | portaria | Educação | Lei 15.527 |
