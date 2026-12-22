@@ -348,6 +348,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
         args.html.write_text(roadmap_html(dados_roadmap(normas, regras, situacao, agora)), encoding="utf-8")
+        (args.html.parent / "andamento.json").write_text(
+            json.dumps({"atualizado_em": agora.isoformat(), "normas": {
+                nid: [numero for _, numero in item["fazendo"]]
+                for nid, item in situacao.items() if item["fazendo"]
+            }}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         caminhos = [r.caminho for r in regras] + [n.caminho for n in normas]
         (args.html.parent / "sitemap.xml").write_text(mapa_do_site(caminhos), encoding="utf-8")
         shutil.copyfile(Path(__file__).resolve().parent / "compartilhamento.png", args.html.parent / "compartilhamento.png")

@@ -96,3 +96,22 @@ def test_regras_saem_em_texto_no_html():
                          "fontes": [{"titulo": "Lei", "url": "f"}]})
     assert 'id="RA-DOC-900"' in html_ and "A &lt;b&gt;" in html_
     assert "Situação: histórica" in html_ and "LDB, Art. 52" in html_
+
+
+def test_publicacao_grava_todas_as_reservas_para_arvore(tmp_path, monkeypatch):
+    import json
+    import andamento as modulo
+
+    normas = carregar_normas(_raiz_exemplo(tmp_path))
+    ids = [n.id for n in normas]
+    prs = [pr(i, body="Agente: codex\nMexe em: " + ids[i % len(ids)])
+           for i in range(1, 26)]
+    monkeypatch.setattr(modulo, "carregar_normas", lambda: normas)
+    monkeypatch.setattr(modulo, "carregar_todas", lambda: [])
+    monkeypatch.setattr(modulo, "buscar_prs", lambda: prs)
+    destino = tmp_path / "index.html"
+    assert modulo.main(["--html", str(destino)]) == 0
+    dados = json.loads((tmp_path / "andamento.json").read_text())
+    assert sum(map(len, dados["normas"].values())) == 25
+    assert 'href="arvore.html"' in destino.read_text()
+    assert dados["atualizado_em"]
