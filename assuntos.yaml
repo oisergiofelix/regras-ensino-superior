@@ -415,3 +415,7 @@
   tambem: [prazos do Censup, calendário do censo]
   buscar: [processo de realização do Censo da Educação Superior 2026, Censo da Educação Superior 2026 será realizada, conclusão do Censo]
   normas: [PORT-INEP-619-2026]
+- assunto: Diploma digital
+  tambem: [certificado de conclusão digital, XML do diploma]
+  buscar: [diploma digital e o certificado de conclusão digital deverão, cronograma para implementar o diploma digital, primeira via]
+  normas: [PORT-MEC-554-2019]
