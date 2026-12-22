@@ -34,7 +34,7 @@ A revisão roda uma vez por semana e termina sempre em pull request num branch p
 
 ## Trabalho em paralelo entre agentes
 
-Mais de um agente trabalha na base ao mesmo tempo: hoje, o Codex e duas contas do Claude Code. O pull request aberto é o único registro do que cada um está fazendo. Não existe outro quadro, planilha ou arquivo de controle. A issue fixada [Quem está fazendo o quê](https://github.com/oisergiofelix/regras-ensino-superior/issues/19) mostra esse registro na árvore de normas, com o logo do agente ao lado de cada norma, e se atualiza sozinha a cada mudança em pull request.
+Mais de um agente trabalha na base ao mesmo tempo: hoje, o Codex e duas contas do Claude Code. O pull request aberto é o único registro do que cada um está fazendo. Não existe outro quadro, planilha ou arquivo de controle. A issue fixada [Quem está fazendo o quê](https://github.com/oisergiofelix/regras-ensino-superior/issues/19) mostra esse registro na árvore de normas, com o logo do agente ao lado de cada norma, e se atualiza sozinha a cada meia hora e a cada merge. Para ver o estado exato, use o comando do item 2.
 
 1. **Cada agente tem um prefixo de branch**: `codex/`, `claude/` e `claude-pessoal/`. Um agente novo escolhe o seu e o acrescenta aqui no primeiro pull request.
 2. **Antes de começar, veja o que está em andamento.** Liste os pull requests abertos com os arquivos de cada um:

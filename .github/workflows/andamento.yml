@@ -1,17 +1,14 @@
 name: Andamento
 
 # Reescreve a issue "Quem está fazendo o quê" com a árvore de normas e o agente
-# de cada extração. Roda com o código do main (pull_request_target) e só lê os
-# pull requests pela API: nenhum código do pull request é executado.
+# de cada extração. Só lê os pull requests pela API. Roda no push do main e a
+# cada meia hora: o GitHub bloqueia pull_request_target em repositório público.
 
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, closed, edited, synchronize, ready_for_review, converted_to_draft]
   push:
     branches: [main]
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions:
