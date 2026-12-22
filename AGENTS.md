@@ -23,7 +23,7 @@ Quando o pedido for checar uma especificação contra a base:
 
 ## Revisão e atualização
 
-Ainda não há revisão agendada: a estrutura de revisão e atualização é um item [a fazer](README.md#a-fazer). Quando o mantenedor pedir uma revisão, ela termina sempre em pull request num branch próprio. Nunca grave direto no `main`.
+Ainda não há revisão agendada: a estrutura de revisão e atualização é um item [a fazer](ROADMAP.md#a-fazer). Quando o mantenedor pedir uma revisão, ela termina sempre em pull request num branch próprio. Nunca grave direto no `main`.
 
 1. Para cada regra com `status` `vigente`, `em_revisao` ou `a_confirmar`, abra as URLs em `fontes` e confira se o texto ainda sustenta o `enunciado`.
 2. Procure normas novas do MEC, INEP, CNE e CONAES que afetem os temas da base, e atualizações das fontes secundárias citadas. Norma nova entra na árvore como `planejada`, com o `fundamento` tirado do próprio texto dela, e `python scripts/regras.py arvore` regera `normas/ARVORE.md`.

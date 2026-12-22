@@ -989,8 +989,8 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
     _grava_json(saida / "normas.json", {"versao_formato": VERSAO_FORMATO, "site": SITE, "total": len(lista_normas),
                                         "normas": lista_normas})
     _grava_json(saida / "arvore.json", arvore_json(normas, regras_da_norma, pendencias(normas, ordenadas)))
-    pagina = Path(__file__).with_name("arvore.html").read_text(encoding="utf-8")
-    (saida / "arvore.html").write_text(pagina.replace("{{repositorio}}", REPOSITORIO), encoding="utf-8")
+    # Endereço antigo da árvore: só redireciona para o roadmap.
+    (saida / "arvore.html").write_text(Path(__file__).with_name("arvore.html").read_text(encoding="utf-8"), encoding="utf-8")
 
     # Textos em markdown, nos mesmos caminhos do repositório.
     copiados = [r.caminho for r in ordenadas]
@@ -998,7 +998,7 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
         copiados += [p.relative_to(raiz).as_posix() for p in sorted((raiz / "temas").glob("*.md"))]
     if (raiz / "normas").is_dir():
         copiados += [p.relative_to(raiz).as_posix() for p in sorted((raiz / "normas").rglob("*.md"))]
-    copiados += [c for c in ("README.md", "AGENTS.md", "CONTRIBUTING.md", "glossario.md", "fontes.md", "LICENSE") if (raiz / c).is_file()]
+    copiados += [c for c in ("README.md", "ROADMAP.md", "AGENTS.md", "CONTRIBUTING.md", "glossario.md", "fontes.md", "LICENSE") if (raiz / c).is_file()]
     for c in copiados:
         _copia(raiz, saida, c)
 
@@ -1097,7 +1097,7 @@ def index_html(regras: list[Regra], normas: list[Norma], temas: list, ultima) ->
         "<h1>Regras Abertas do Ensino Superior</h1>"
         "<p>Base pública das regras de gestão acadêmica do ensino superior privado brasileiro. "
         f"{len(regras)} regras. Última atualização: {e(str(ultima))}.</p>"
-        '<p><a href="arvore.html">Explorar a árvore de normas</a> e ver o que falta documentar.</p>'
+        '<p><a href="roadmap.html">Ver o roadmap</a>, com a árvore de normas e o que falta documentar.</p>'
         "<h2>Para agentes e sistemas</h2>"
         + lista([("llms.txt", "llms.txt", ": resumo, instruções de uso e lista de tudo o que está publicado"),
                  ("AGENTS.md", "AGENTS.md", ": instruções para agentes"),

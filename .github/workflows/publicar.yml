@@ -9,6 +9,7 @@ on:
       - "temas/**"
       - "scripts/**"
       - "README.md"
+      - "ROADMAP.md"
       - "AGENTS.md"
       - "CONTRIBUTING.md"
       - "glossario.md"
@@ -53,7 +54,7 @@ jobs:
 
       - run: python scripts/regras.py publicar --saida _site
 
-      # A página inicial é o roadmap do projeto; o índice gerado pela base vira indice.html.
+      # andamento.py grava a página inicial e o roadmap.html; o índice gerado pela base vira indice.html.
       - run: |
           mv _site/index.html _site/indice.html
           python scripts/andamento.py --html _site/index.html

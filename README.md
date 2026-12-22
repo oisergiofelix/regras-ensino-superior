@@ -29,7 +29,7 @@ Fora do escopo por enquanto: instituições públicas, sistemas estaduais de ens
 | consultar com um agente de IA | [llms.txt](https://oisergiofelix.github.io/regras-ensino-superior/llms.txt), o ponto de entrada para agentes |
 | consumir as regras por sistema | [regras.json](https://oisergiofelix.github.io/regras-ensino-superior/regras.json) |
 | consumir as leis artigo por artigo | [normas.json](https://oisergiofelix.github.io/regras-ensino-superior/normas.json) ou a página de cada artigo, como [LDB, art. 47](https://oisergiofelix.github.io/regras-ensino-superior/normas/LEI-9394-1996/art-47.md) |
-| explorar as normas por ramo e acompanhar o que falta documentar | [Árvore visual](https://oisergiofelix.github.io/regras-ensino-superior/arvore.html) |
+| explorar as normas por ramo e acompanhar o que falta documentar | [Roadmap](https://oisergiofelix.github.io/regras-ensino-superior/roadmap.html) |
 | ver a árvore de normas por sistema | [arvore.json](https://oisergiofelix.github.io/regras-ensino-superior/arvore.json) |
 | ver o que mudou e quando | [historico.json](https://oisergiofelix.github.io/regras-ensino-superior/historico.json) ou o histórico de cada regra |
 | entender um termo | [glossario.md](glossario.md) |
@@ -99,13 +99,9 @@ As datas da base saem do `historico` de cada regra, que guarda todas as mudança
 
 Pull requests são bem-vindos, inclusive feitos direto pelo navegador. Toda mudança passa por uma verificação automática, que lista o que mudou em cada regra e barra o que quebra as regras da base, e só entra com aprovação do mantenedor. O passo a passo está em [CONTRIBUTING.md](CONTRIBUTING.md). Para só avisar de um erro, abra uma [issue](https://github.com/oisergiofelix/regras-ensino-superior/issues/new/choose).
 
-## A fazer
+## Roadmap
 
-- **Revisão e atualização da base.** Ainda não há rotina automática. Falta montar uma estrutura mais robusta do que uma conferência semanal: acompanhar as fontes, detectar norma nova ou alterada, apontar as regras afetadas e registrar cada conferência. Enquanto isso, a conferência é feita sob demanda, pelo passo a passo do [AGENTS.md](AGENTS.md).
-
-- **Diretrizes Curriculares Nacionais.** As DCNs de cada curso ainda não estão na árvore.
-
-As normas e os pontos de regra que faltam estão na [árvore de normas](normas/ARVORE.md).
+O que já está na base e o que falta fica na [página de roadmap](https://oisergiofelix.github.io/regras-ensino-superior/roadmap.html). Para mudar a lista, veja [ROADMAP.md](ROADMAP.md).
 
 ## Estrutura do repositório
 

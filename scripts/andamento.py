@@ -7,7 +7,8 @@
         mesclado) e quem está extraindo (pull request aberto).
 
     python scripts/andamento.py --html PASTA/index.html
-        Grava a página inicial do site: o projeto, as dores, o escopo e o roadmap.
+        Grava a página inicial do site, com o resumo do andamento, e ao lado dela
+        o roadmap.html, com a árvore de normas e o que falta fazer.
 
 O workflow Andamento grava a saída na issue com o label `andamento`, e o workflow
 Publicar grava a página inicial do site. Os dois rodam no push do main e a cada meia hora. O arquivo normas/ARVORE.md não muda: ele
@@ -32,7 +33,8 @@ from pathlib import Path, PurePosixPath
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from regras import (  # noqa: E402
-    RAMOS, REPOSITORIO, SITE, TIPOS_NORMA, _origem, arvore_md, base_legal, carregar_normas, carregar_todas, filhos_por_norma,
+    RAIZ, RAMOS, REPOSITORIO, SITE, TIPOS_NORMA, _origem, arvore_md, base_legal, carregar_normas, carregar_todas, filhos_por_norma,
+    pendencias,
 )
 
 REPO = REPOSITORIO.removeprefix("https://github.com/")
@@ -242,6 +244,24 @@ def _estado(n: dict) -> str:
     return "fazendo" if n["fazendo"] else "livre"
 
 
+def itens_do_roadmap(texto: str) -> list[dict]:
+    """Os itens de ROADMAP.md: linhas no formato `- **Título.** Descrição`."""
+    return [{"titulo": t.rstrip("."), "texto": d.strip()}
+            for t, d in re.findall(r"^- \*\*(.+?)\*\*(.*)$", texto, re.MULTILINE)]
+
+
+def _sem_links(texto: str) -> str:
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", texto)
+
+
+def a_fazer_html(itens: list[dict], em_aberto: list[dict]) -> str:
+    e = html.escape
+    linhas = [f'<div class="item"><b>{e(i["titulo"])}</b><span>{e(_sem_links(i["texto"]))}</span></div>' for i in itens]
+    linhas += [f'<div class="item"><b><a href="{e(SITE)}/{e(p["caminho"])}">{e(p["regra"])}: {e(p["titulo"])}</a></b>'
+               f'<span>{e(_sem_links(p["texto"]))}</span></div>' for p in em_aberto]
+    return "".join(linhas) or '<div class="item">Nada pendente.</div>'
+
+
 def _no_html(n: dict, nivel: int, agentes: dict) -> str:
     e = html.escape
 
@@ -252,10 +272,15 @@ def _no_html(n: dict, nivel: int, agentes: dict) -> str:
 
     chips = [chip(p, "", "#") for p in n["feito"]] + [chip(p, " a", "extraindo #") for p in n["fazendo"]]
     if not chips:
-        chips = [f'<span class="chip l">{"com texto" if n["extracao"] != "planejada" else "livre"}</span>']
+        chips = [f'<span class="chip l">{"com texto" if n["extracao"] != "planejada" else "a documentar"}</span>']
     detalhes = [n["tipo"]]
     if n["historica"]:
         detalhes.append("histórica")
+    if not n["conferida"]:
+        detalhes.append("fonte a conferir")
+    # O recuo já mostra a norma de origem; só vale escrever quando há mais de uma.
+    if ";" in (n["origem"] or ""):
+        detalhes.append("vem de " + n["origem"])
     if n["regras"]:
         detalhes.append("1 regra" if len(n["regras"]) == 1 else f'{len(n["regras"])} regras')
     return (f'<div class="no" style="--n:{nivel}" data-e="{_estado(n)}"><div class="nome"><a href="{e(n["url"])}">'
@@ -311,30 +336,46 @@ def partes_da_pagina(dados: dict) -> dict:
     agentes = "".join(
         f'<span><img src="{e(g["logo"])}" alt="" width="18" height="18" loading="lazy">{e(g["nome"])}</span>'
         for g in dados["agentes"].values())
+    filtros = [("todas", "Todas", len(todas)), ("livre", "A documentar", conta["livre"]),
+               ("fazendo", "Em andamento", conta["fazendo"]), ("feita", "Com texto", conta["feita"])]
     return {
         "__ARVORE__": "".join(blocos),
+        "__FILTROS__": "".join(f'<button data-f="{f}" aria-pressed="{str(f == "todas").lower()}">{t} · {n}</button>'
+                              for f, t, n in filtros),
         "__REGRAS__": "".join(_regra_html(r) for r in dados["regras"]),
         "__NUMEROS__": "".join(f"<div><b data-n>{n}</b><span>{t}</span></div>" for n, t in numeros),
         "__FEITAS__": f"{100 * conta['feita'] / total:.1f}%",
         "__FAZENDO__": f"{100 * conta['fazendo'] / total:.1f}%",
         "__LEGENDA__": f'<span><i class="f"></i>com texto</span><span><i class="a"></i>sendo extraída</span>'
-                       f'<span><i></i>livre</span>{agentes}',
+                       f'<span><i></i>a documentar</span>{agentes}',
         "__QUANDO__": f"{quando.day} de {MESES[quando.month - 1]} de {quando.year}",
     }
 
 
-def roadmap_html(dados: dict) -> str:
-    modelo = (Path(__file__).resolve().parent / "pagina-inicial.html").read_text(encoding="utf-8")
+def _montar(modelo: str, partes: dict) -> str:
+    pasta = Path(__file__).resolve().parent
+    partes = {**partes, "__CSS__": (pasta / "site.css").read_text(encoding="utf-8")}
+    return re.sub("|".join(partes), lambda m: partes[m.group(0)], (pasta / modelo).read_text(encoding="utf-8"))
+
+
+def inicial_html(dados: dict) -> str:
     partes = partes_da_pagina(dados)
-    # Ao script vai só o que a busca usa; a árvore já sai pronta em HTML.
+    # Ao script vai só o que a busca usa.
     leves = {c: dados[c] for c in ("repositorio", "site", "regras")}
     partes["__DADOS__"] = json.dumps(leves, ensure_ascii=False).replace("</", "<\\/")
-    return re.sub("|".join(partes), lambda m: partes[m.group(0)], modelo)
+    return _montar("pagina-inicial.html", partes)
+
+
+def roadmap_html(dados: dict, itens: list[dict] = (), em_aberto: list[dict] = ()) -> str:
+    partes = partes_da_pagina(dados)
+    partes["__AFAZER__"] = a_fazer_html(list(itens), list(em_aberto))
+    partes["__REPOSITORIO__"] = REPOSITORIO
+    return _montar("roadmap.html", partes)
 
 
 def mapa_do_site(caminhos: list[str] = ()) -> str:
     urls = "".join(f"<url><loc>{html.escape(f'{SITE}/{c}')}</loc></url>"
-                   for c in ("", "indice.html", "llms.txt", "llms-full.txt", *caminhos))
+                   for c in ("", "roadmap.html", "indice.html", "llms.txt", "llms-full.txt", *caminhos))
     return f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
 
 
@@ -347,12 +388,12 @@ def main(argv: list[str] | None = None) -> int:
     agora = datetime.now(timezone.utc)
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
-        args.html.write_text(roadmap_html(dados_roadmap(normas, regras, situacao, agora)), encoding="utf-8")
-        (args.html.parent / "andamento.json").write_text(
-            json.dumps({"atualizado_em": agora.isoformat(), "normas": {
-                nid: [numero for _, numero in item["fazendo"]]
-                for nid, item in situacao.items() if item["fazendo"]
-            }}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        dados = dados_roadmap(normas, regras, situacao, agora)
+        args.html.write_text(inicial_html(dados), encoding="utf-8")
+        lista = RAIZ / "ROADMAP.md"
+        itens = itens_do_roadmap(lista.read_text(encoding="utf-8")) if lista.is_file() else []
+        (args.html.parent / "roadmap.html").write_text(
+            roadmap_html(dados, itens, pendencias(normas, sorted(regras, key=lambda r: r.id))), encoding="utf-8")
         caminhos = [r.caminho for r in regras] + [n.caminho for n in normas]
         (args.html.parent / "sitemap.xml").write_text(mapa_do_site(caminhos), encoding="utf-8")
         shutil.copyfile(Path(__file__).resolve().parent / "compartilhamento.png", args.html.parent / "compartilhamento.png")

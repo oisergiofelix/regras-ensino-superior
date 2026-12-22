@@ -62,7 +62,7 @@ def test_arvore_com_agentes_poe_o_logo_ao_lado_da_norma(tmp_path):
 
 
 def test_roadmap_html_leva_os_dados_e_escapa_o_fechamento_de_script(tmp_path):
-    from andamento import dados_roadmap, roadmap_html
+    from andamento import dados_roadmap, inicial_html
     normas = carregar_normas(_raiz_exemplo(tmp_path))
     situacao = {"DEC-1-2001": {"feito": [], "fazendo": [("claude", 9)]}}
     dados = dados_roadmap(normas, [], situacao, datetime(2026, 12, 21, 18, 0, tzinfo=timezone.utc))
@@ -72,7 +72,7 @@ def test_roadmap_html_leva_os_dados_e_escapa_o_fechamento_de_script(tmp_path):
     decreto = educacao["normas"][0]["filhos"][0]
     assert decreto["id"] == "DEC-1-2001" and decreto["fazendo"][0]["pr"] == 9
     dados["raizes"][0]["titulo"] = "</script><b>"
-    pagina = roadmap_html(dados)
+    pagina = inicial_html(dados)
     assert "__DADOS__" not in pagina and "</script><b>" not in pagina
 
 
@@ -98,8 +98,7 @@ def test_regras_saem_em_texto_no_html():
     assert "Situação: histórica" in html_ and "LDB, Art. 52" in html_
 
 
-def test_publicacao_grava_todas_as_reservas_para_arvore(tmp_path, monkeypatch):
-    import json
+def test_publicacao_grava_inicial_e_roadmap(tmp_path, monkeypatch):
     import andamento as modulo
 
     normas = carregar_normas(_raiz_exemplo(tmp_path))
@@ -111,7 +110,16 @@ def test_publicacao_grava_todas_as_reservas_para_arvore(tmp_path, monkeypatch):
     monkeypatch.setattr(modulo, "buscar_prs", lambda: prs)
     destino = tmp_path / "index.html"
     assert modulo.main(["--html", str(destino)]) == 0
-    dados = json.loads((tmp_path / "andamento.json").read_text())
-    assert sum(map(len, dados["normas"].values())) == 25
-    assert 'href="arvore.html"' in destino.read_text()
-    assert dados["atualizado_em"]
+    assert 'href="roadmap.html"' in destino.read_text()
+    assert 'class="arvore"' not in destino.read_text()
+    roadmap = (tmp_path / "roadmap.html").read_text()
+    assert 'class="arvore"' in roadmap
+    assert all(f"extraindo #{i}<" in roadmap for i in range(1, 26))
+
+
+def test_a_fazer_junta_a_lista_e_o_em_aberto():
+    from andamento import a_fazer_html, itens_do_roadmap
+    itens = itens_do_roadmap("## A fazer\n\n- **Revisão.** Falta [rotina](x.md) <b>.\n- outra linha\n")
+    assert itens == [{"titulo": "Revisão", "texto": "Falta [rotina](x.md) <b>."}]
+    html_ = a_fazer_html(itens, [{"regra": "RA-DOC-900", "titulo": "T", "texto": "Conferir.", "caminho": "regras/x.md"}])
+    assert "Falta rotina &lt;b&gt;." in html_ and "RA-DOC-900: T" in html_ and "/regras/x.md" in html_

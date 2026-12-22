@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Regras Abertas do Ensino Superior</title>
+<meta name="description" content="O que já está na base, o que está sendo feito e o que falta: a árvore de normas do ensino superior privado.">
+<link rel="canonical" href="https://oisergiofelix.github.io/regras-ensino-superior/roadmap.html">
+<meta name="theme-color" content="#123f8c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='6' fill='%23123f8c'/%3E%3Cpath d='M8 26h8v10H8zM18 18h8v18h-8z' fill='%23fff'/%3E%3Cpath d='M28 9h8v27h-8z' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Public+Sans:wght@400..700&display=swap" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Public+Sans:wght@400..700&display=swap"></noscript>
+<style>
+__CSS__</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="cab"><div class="wrap">
+  <a class="brasao" href="./#inicio">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#fff"/><rect x="8" y="26" width="8" height="10" fill="#123f8c"/><rect x="18" y="18" width="8" height="18" fill="#123f8c"/><rect x="28" y="9" width="8" height="27" fill="#f2b705"/></svg>
+    <span><b>Regras Abertas</b><small>do Ensino Superior</small></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="./#quem">Para quem</a>
+    <a href="./#usar">Como usar</a>
+    <a href="roadmap.html" class="ativo" aria-current="page">Roadmap</a>
+    <a href="./#sobre">Sobre</a>
+    <a class="gh" href="https://github.com/oisergiofelix/regras-ensino-superior">GitHub</a>
+  </nav>
+  <button class="abre-menu" id="abre-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
+  <a class="lupa" href="./#inicio" id="ir-busca" aria-label="Buscar uma regra"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+</div></header>
+
+<main id="conteudo">
+<section class="sec" id="normas"><div class="wrap">
+  <div class="cabsec">
+    <h1>Roadmap</h1>
+    <p>O que já está na base e o que falta, da Constituição aos documentos do INEP. Atualizado em __QUANDO__.</p>
+  </div>
+  <div class="numeros">__NUMEROS__</div>
+  <div class="trilho" aria-hidden="true"><div class="f" style="width:__FEITAS__"></div><div class="a" style="width:__FAZENDO__"></div></div>
+  <div class="legenda">__LEGENDA__</div>
+  <div class="filtros" role="group" aria-label="Filtrar normas">__FILTROS__</div>
+  <p class="vazio oculto" role="status">Nenhuma norma neste filtro.</p>
+  <div class="arvore">__ARVORE__</div>
+</div></section>
+
+<section class="sec cinza" id="a-fazer"><div class="wrap">
+  <div class="cabsec">
+    <h2>A fazer</h2>
+    <p>Trabalho que não é extrair uma norma: estrutura da base e pontos em aberto nas regras.</p>
+  </div>
+  <div class="arvore">__AFAZER__</div>
+  <p class="chamada"><a href="normas/ARVORE.md">Árvore em Markdown</a> · <a href="arvore.json">Dados em JSON</a> · <a href="__REPOSITORIO__/pulls">Pull requests</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="grade">
+    <p>Feito por <a href="https://www.linkedin.com/in/oisergiofelix">Sérgio Felix</a>. Conteúdo sob CC BY 4.0.</p>
+    <ul>
+      <li><a href="indice.html">Índice da base</a></li>
+      <li><a href="llms.txt">llms.txt</a></li>
+      <li><a href="regras.json">regras.json</a></li>
+      <li><a href="CONTRIBUTING.md">Como contribuir</a></li>
+      <li><a class="gh" href="https://github.com/oisergiofelix/regras-ensino-superior">GitHub</a></li>
+    </ul>
+  </div>
+</div></footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+// Ao filtrar, os antecedentes de cada resultado continuam visíveis, apagados.
+const botoes = document.querySelectorAll('.filtros button');
+const ramos = document.querySelectorAll('.ramo');
+botoes.forEach(b => b.addEventListener('click', () => {
+  const f = b.dataset.f;
+  botoes.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  let total = 0;
+  ramos.forEach(r => {
+    let nivel = 0, algum = false;
+    [...r.querySelectorAll('.no')].reverse().forEach(n => {
+      const meu = +n.style.getPropertyValue('--n');
+      const bate = f === 'todas' || n.dataset.e === f;
+      const antecede = !bate && meu < nivel;
+      n.classList.toggle('oculto', !bate && !antecede);
+      n.classList.toggle('contexto', antecede);
+      if (bate) { total++; nivel = meu; algum = true; } else if (antecede) nivel = meu;
+      if (meu <= 1) nivel = 0;
+    });
+    r.classList.toggle('oculto', !algum);
+    r.open = true;
+  });
+  document.querySelector('.arvore>.no').classList.toggle('contexto', f !== 'todas' && document.querySelector('.arvore>.no').dataset.e !== f);
+  document.querySelector('.vazio').classList.toggle('oculto', total > 0 || f === 'todas');
+}));
+
+// Menu no celular.
+const menu = $('menu'), abreMenu = $('abre-menu');
+const alterna = v => { menu.classList.toggle('aberto', v); abreMenu.setAttribute('aria-expanded', String(v)); abreMenu.setAttribute('aria-label', v ? 'Fechar menu' : 'Abrir menu'); };
+abreMenu.addEventListener('click', () => alterna(!menu.classList.contains('aberto')));
+menu.addEventListener('click', e => { if (e.target.closest('a')) alterna(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('aberto')) { alterna(false); abreMenu.focus(); } });
+
+}
+</script>
+</body>
+</html>
