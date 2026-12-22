@@ -137,3 +137,7 @@
   tambem: [duração da aula, carga horária em horas]
   buscar: [hora-aula]
   normas: [RES-CNE-CES-3-2007]
+- assunto: Carga horária mínima e integralização dos bacharelados
+  tambem: [duração mínima do curso, quantos anos]
+  buscar: [carga horária mínima, integralização]
+  normas: [RES-CNE-CES-2-2007]
