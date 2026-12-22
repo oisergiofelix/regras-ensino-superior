@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 74 já com texto no projeto e 67 planejadas. 65 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 75 já com texto no projeto e 66 planejadas. 64 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -40,13 +40,13 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Lei 12.871/2013, autorização de cursos de Medicina](leis/LEI-12871-2013.md) (lei; texto completo). Vem de: LDB
         - [Portaria MEC 1.771/2023, aumento de vagas em Medicina](portarias/PORT-MEC-1771-2023.md) (portaria; planejada; a conferir). Vem de: Lei 12.871
         - [Portaria SERES 531/2023, novos cursos e vagas de Medicina](portarias/PORT-SERES-531-2023.md) (portaria; planejada; a conferir). Vem de: Lei 12.871
+      - [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) (lei; texto completo). Vem de: LDB
+        - [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) (decreto; planejada; a conferir). Vem de: Lei 12.881
+          - [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) (portaria; planejada; a conferir). Vem de: Decreto 12.817
       - [Lei 13.796/2019, prova alternativa por motivo religioso](leis/LEI-13796-2019.md) (lei; texto completo). Vem de: LDB, art. 7º-A
       - [Lei 14.925/2024, prorrogação de prazos por parto ou adoção](leis/LEI-14925-2024.md) (lei; texto completo). Vem de: LDB
       - [Lei 14.952/2024, regime especial por saúde e amamentação](leis/LEI-14952-2024.md) (lei; texto completo). Vem de: LDB, art. 81-A
       - [Lei 15.436/2026, altas habilidades ou superdotação](leis/LEI-15436-2026.md) (lei; texto completo). Vem de: LDB
-      - [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) (lei; planejada; a conferir). Vem de: LDB
-        - [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) (decreto; planejada; a conferir). Vem de: Lei 12.881
-          - [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) (portaria; planejada; a conferir). Vem de: Decreto 12.817
       - [Decreto 5.626/2005, Libras](decretos/DEC-5626-2005.md) (decreto; texto completo). Vem de: LDB
       - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; texto completo). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-DOC-001, RA-DOC-002, RA-REG-001, RA-REG-002, RA-REG-003
         - [Portaria Normativa MEC 20/2017, processos de regulação da educação superior](portarias/PORT-MEC-20-2017.md) (portaria; planejada). Vem de: Decreto 9.235/2017; LDB; Lei do Sinaes; Lei da taxa de avaliação
@@ -163,7 +163,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 
 | degrau | norma | tipo | ramo | vem de |
 | --- | --- | --- | --- | --- |
-| 2 | [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) | lei | Educação | LDB |
 | 3 | [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) | decreto | Educação | Lei 12.881 |
 | 3 | [Decreto 13.173/2026, transição da nova jornada](decretos/DEC-13173-2026.md) | decreto | Trabalho do professor | CLT |
 | 4 | [Resolução CNE/CES 4/2002, DCN de Fisioterapia](resolucoes/RES-CNE-CES-4-2002.md) | resolução | Educação | LDB |
