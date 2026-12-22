@@ -4,8 +4,8 @@ As regras sobre quem pode dar aula descem do Estado para a mantenedora, da mante
 
 ```
 Estado
-  CNE ........... normatiza e define as Diretrizes Curriculares Nacionais
-  SERES/MEC ..... concede atos autorizativos e faz a supervisão
+  CNE ........... normatiza, define as diretrizes curriculares e delibera sobre credenciamento
+  SERES/MEC ..... instrui e decide atos autorizativos e faz a supervisão
   INEP .......... avalia: visita in loco, Enade, CPC, IGC e Censo
   CONAES ........ coordena o Sinaes e normatiza o NDE
         |
@@ -30,7 +30,7 @@ No setor privado, a pessoa jurídica que responde pela instituição é a manten
 
 | tipo | autonomia | exigência de corpo docente | regra |
 | --- | --- | --- | --- |
-| faculdade | depende de autorização para cada curso | sem os pisos dos outros dois tipos (a confirmar) | RA-REG-001 |
+| faculdade | depende de autorização para cada curso | o Decreto 9.235/2017 não fixa para ela os pisos dos outros dois tipos | RA-REG-001 |
 | centro universitário | autonomia para cursos na sede | 1/5 em tempo integral e 1/3 mestres ou doutores | RA-REG-003 |
 | universidade | autonomia ampla | 1/3 em tempo integral e 1/3 mestres ou doutores | RA-REG-002 |
 

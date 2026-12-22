@@ -20,6 +20,8 @@ Uma boa atribuição fecha a turma sem criar custo novo e sem piorar os indicado
 - olhar o efeito no regime do docente e nos indicadores de titulação do curso (RA-DOC-001, RA-AVA-003);
 - respeitar a preferência de professores que tiveram carga reduzida por supressão de disciplina (RA-TRB-005).
 
+Os pontos sobre janelas, irredutibilidade e preferência vêm da convenção de São Paulo encerrada em 28/02/2025 (regras históricas). Servem de referência; antes de aplicar, confira a convenção vigente na base territorial da instituição.
+
 ## Como fazem nos Estados Unidos
 
 Lá a função fica com o registrar e os chefes de departamento, com ferramentas como Ad Astra e Coursedog. Segundo a AACRAO, a maioria das instituições monta a grade repetindo a do ano anterior e coletando preferências dos professores, com pouco uso de dados de demanda dos alunos ([AACRAO](https://www.aacrao.org/resources/newsletters-blogs/aacrao-connect/article/3-ways-to-optimize-your-course-schedule-with-actionable-analytics)). Numa pesquisa com 340 instituições, 27% concordaram que sua grade é centrada no estudante ([Coursedog, sobre o estudo da AACRAO](https://coursedog.com/blog/5-insights-on-the-state-of-scheduling-in-higher-education)).

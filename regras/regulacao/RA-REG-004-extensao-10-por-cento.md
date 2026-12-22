@@ -9,7 +9,7 @@ fontes:
   - titulo: Lei 9.131/1995, art. 1º
     url: https://planalto.gov.br/ccivil_03/leis/l9131.htm
     tipo: norma
-  - titulo: Resolução CNE/CES 7/2018, arts. 4º e 6º
+  - titulo: Resolução CNE/CES 7/2018, arts. 4º e 19
     url: https://www.icex.ufmg.br/icex_novo/wp-content/uploads/2022/08/DOU_-_Principios_e_Diretrizes_da_Extensao.pdf
     tipo: norma
   - titulo: Lei 13.005/2014, art. 1º (Anexo, estratégia 12.7, referência histórica)
@@ -18,7 +18,7 @@ fontes:
   - titulo: Parecer CNE/CES 487/2025, consulta sobre a Resolução 7/2018
     url: https://www.gov.br/mec/pt-br/cne/2025/julho-2025/pces487_25.pdf
     tipo: oficial
-vigente_desde: '2018-12-18'
+vigente_desde: '2018-12-19'
 vigente_ate: null
 escopo:
   organizacao: [todas]
@@ -32,6 +32,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Vigência passa à data de publicação; cita o prazo do art. 19 no lugar do art. 6º, que trata de princípios.
   - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
@@ -48,11 +51,15 @@ historico:
 
 ## O que diz
 
-A Resolução CNE/CES 7/2018 estabelece as diretrizes vigentes da extensão na educação superior. Como contexto histórico, a Lei 13.005/2014, art. 1º, aprovou o PNE 2014-2024, prorrogado até 31/12/2025, e a estratégia 12.7 do Anexo previa ao menos 10% dos créditos curriculares em programas e projetos de extensão. A exigência atual desta regra se apoia na Resolução CNE/CES 7/2018, arts. 4º e 6º.
+A Resolução CNE/CES 7/2018 estabelece as diretrizes vigentes da extensão na educação superior. Como contexto histórico, a Lei 13.005/2014, art. 1º, aprovou o PNE 2014-2024, prorrogado até 31/12/2025, e a estratégia 12.7 do Anexo previa ao menos 10% dos créditos curriculares em programas e projetos de extensão. A exigência atual desta regra se apoia na Resolução CNE/CES 7/2018, art. 4º. O art. 19 deu às instituições prazo de até três anos, contados da homologação, para implantar as diretrizes.
 
 ## Na prática
 
 A extensão passa a ser parte da carga do curso, e não atividade complementar. Isso entra no planejamento da oferta e na carga dos docentes que conduzem os projetos com a comunidade. O cálculo dos 10% é sobre a carga total do curso, e não se soma a ela.
+
+## Em aberto
+
+Conferir se o prazo de implantação do art. 19 da Resolução CNE/CES 7/2018 foi prorrogado.
 
 ## Base legal
 
@@ -61,5 +68,5 @@ O art. 1º da Lei 9.131/1995 deu nova redação ao art. 9º, § 2º, alínea c, 
 Texto no projeto:
 
 - [Lei 9.131/1995](../../normas/leis/LEI-9131-1995.md), art. [1º](../../normas/leis/LEI-9131-1995.md#art-1)
-- [Resolução CNE/CES 7/2018](../../normas/resolucoes/RES-CNE-CES-7-2018.md), arts. [4º](../../normas/resolucoes/RES-CNE-CES-7-2018.md#art-4) e [6º](../../normas/resolucoes/RES-CNE-CES-7-2018.md#art-6)
+- [Resolução CNE/CES 7/2018](../../normas/resolucoes/RES-CNE-CES-7-2018.md), arts. [4º](../../normas/resolucoes/RES-CNE-CES-7-2018.md#art-4) e [19](../../normas/resolucoes/RES-CNE-CES-7-2018.md#art-19)
 - [Lei 13.005/2014](../../normas/leis/LEI-13005-2014.md), art. [1º](../../normas/leis/LEI-13005-2014.md#art-1)

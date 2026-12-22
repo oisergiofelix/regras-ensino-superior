@@ -3,7 +3,7 @@
 | termo | significado |
 | --- | --- |
 | Aderência | relação entre a formação e a experiência do docente e o conteúdo da disciplina |
-| Ato autorizativo | autorização, reconhecimento ou renovação de reconhecimento de curso, e credenciamento ou recredenciamento de instituição, concedidos pela SERES/MEC |
+| Ato autorizativo | autorização, reconhecimento ou renovação de reconhecimento de curso, e credenciamento ou recredenciamento de instituição, concedidos pelo MEC. A SERES instrui os processos e decide os de curso; o credenciamento passa pelo CNE e pela homologação do Ministro |
 | CC | Conceito de Curso, nota de 1 a 5 resultante da avaliação in loco |
 | CCT | convenção coletiva de trabalho entre sindicato de professores e sindicato das mantenedoras |
 | Censo da Educação Superior | levantamento anual do INEP; os dados docentes informados nele alimentam o CPC |

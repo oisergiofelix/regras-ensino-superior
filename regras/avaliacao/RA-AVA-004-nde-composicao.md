@@ -16,7 +16,7 @@ fontes:
   - titulo: Parecer CONAES 4/2010, sobre o NDE
     url: https://ufr.edu.br/matematica/wp-content/uploads/2021/05/Parecer-CONAES-sobre-NDE.pdf
     tipo: oficial
-vigente_desde: '2010-06-17'
+vigente_desde: '2010-07-27'
 vigente_ate: null
 escopo:
   organizacao: [todas]
@@ -31,6 +31,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: alteracao
+    descricao: A renovação parcial é exigência, não recomendação; a vigência passa à data de publicação.
+  - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
   - data: '2026-12-21'
@@ -43,7 +46,7 @@ historico:
 
 ## O que diz
 
-O NDE é o grupo de docentes com atribuições de acompanhamento e atuação na concepção, consolidação e atualização contínua do projeto pedagógico do curso. A resolução fixa a composição mínima e recomenda renovação parcial dos membros para garantir continuidade.
+O NDE é o grupo de docentes com atribuições de acompanhamento e atuação na concepção, consolidação e atualização contínua do projeto pedagógico do curso. A resolução fixa a composição mínima e exige uma estratégia de renovação parcial dos membros, para garantir continuidade (art. 3º, IV).
 
 ## Detalhes
 
@@ -53,6 +56,7 @@ O NDE é o grupo de docentes com atribuições de acompanhamento e atuação na 
 | titulação stricto sensu | 60% dos membros |
 | regime de trabalho | todos em tempo parcial ou integral |
 | tempo integral | 20% dos membros |
+| renovação | estratégia de renovação parcial |
 
 O NDE é avaliado como indicador próprio na avaliação in loco.
 

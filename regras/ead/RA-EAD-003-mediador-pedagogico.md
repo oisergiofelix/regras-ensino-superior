@@ -32,6 +32,9 @@ conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
     tipo: texto
+    descricao: O ponto em aberto passa a dizer qual portaria falta extrair e que regra falta criar.
+  - data: '2026-12-21'
+    tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
   - data: '2026-12-21'
     tipo: alteracao
@@ -58,7 +61,7 @@ Instituições precisam decidir como contratam mediadores e em qual categoria os
 
 ## Em aberto
 
-Os requisitos de formação do mediador e o enquadramento trabalhista devem ser conferidos nas portarias e na jurisprudência.
+Extrair a Portaria MEC 506/2025, alterada pela 794/2025, para registrar a formação e as atribuições do mediador e do corpo docente. Conferir na jurisprudência o enquadramento trabalhista do mediador. Criar a regra sobre professor regente e coordenador de curso (Decreto 12.456/2025, art. 18).
 
 ## Base legal
 

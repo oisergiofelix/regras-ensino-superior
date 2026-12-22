@@ -42,6 +42,7 @@
 <nav aria-label="Filtrar por documentação"></nav>
 <p id="aviso" role="status">Carregando a árvore…</p>
 <main></main>
+<section id="pendencias"></section>
 <footer>
   <a href="normas/ARVORE.md">Árvore em Markdown</a>
   <a href="arvore.json">Dados em JSON</a>
@@ -156,6 +157,25 @@ function desenhar(dados, mensagem, comPRs) {
   }
 }
 
+function listarPendencias(itens) {
+  if (!itens?.length) return;
+  const grupo = criar('details');
+  grupo.open = true;
+  const titulo = criar('summary', 'A fazer nas regras');
+  titulo.append(criar('span', ' · ' + itens.length));
+  grupo.append(titulo);
+  for (const p of itens) {
+    const el = criar('div', '', 'linha');
+    const nome = criar('div', '', 'nome');
+    const link = criar('a', p.regra + ': ' + p.titulo);
+    link.href = p.url;
+    nome.append(link, criar('small', p.texto.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')));
+    el.append(nome, criar('span', 'A fazer', 'estado falta'));
+    grupo.append(el);
+  }
+  document.querySelector('#pendencias').replaceChildren(grupo);
+}
+
 async function buscar(url) {
   const r = await fetch(url, { signal: AbortSignal.timeout(12000) });
   if (!r.ok || r.headers.get('Link')?.includes('rel="next"')) throw new Error('Dados incompletos');
@@ -185,6 +205,7 @@ async function iniciar() {
     dados = await buscar('arvore.json');
     dados.raizes.forEach(indexar);
     desenhar(dados, 'Consultando os PRs abertos no GitHub…', false);
+    listarPendencias(dados.pendencias);
   } catch {
     aviso.textContent = 'Não foi possível carregar os dados. Consulte a árvore em Markdown abaixo.';
     return;

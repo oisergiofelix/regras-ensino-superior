@@ -9,7 +9,7 @@ import json  # noqa: E402
 
 from regras import (  # noqa: E402
     ARQUIVO_ARVORE, Norma, Regra, arvore_md, artigos_citados, artigos_do_texto, base_legal, carregar_normas,
-    comparar, publicar, validar_conjunto, validar_datas, validar_normas, validar_regra, verificar_arvore,
+    comparar, pendencias, publicar, validar_conjunto, validar_datas, validar_normas, validar_regra, verificar_arvore,
 )
 
 HOJE = date(2026, 12, 21)
@@ -384,6 +384,17 @@ def test_publicar_gera_site_para_agentes(tmp_path):
     assert "Nenhuma mudança registrada" in pagina
     llms = (saida / "llms.txt").read_text(encoding="utf-8")
     assert "- Cite o id." in llms and "RA-DOC-900" in llms and "arvore.json" in llms
+
+
+def test_em_aberto_das_regras_vira_pendencia_na_arvore(tmp_path):
+    raiz = _raiz_exemplo(tmp_path)
+    normas = carregar_normas(raiz)
+    com = Regra("regras/docente/RA-DOC-900-x.md", {"id": "RA-DOC-900", "titulo": "X", "fontes": []},
+                "## O que diz\n\nX.\n\n## Em aberto\n\nConferir o\nmanual.\n")
+    sem = Regra("regras/docente/RA-DOC-901-y.md", {"id": "RA-DOC-901", "titulo": "Y", "fontes": []},
+                "## O que diz\n\nY.\n")
+    assert [(p["regra"], p["texto"]) for p in pendencias(normas, [sem, com])] == [("RA-DOC-900", "Conferir o manual.")]
+    assert "- [RA-DOC-900](../regras/docente/RA-DOC-900-x.md): Conferir o manual." in arvore_md(normas, [com])
 
 
 def test_instrumento_e_nota_extraidos_sem_artigos_exigem_conteudo_real(tmp_path):

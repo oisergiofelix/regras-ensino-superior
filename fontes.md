@@ -32,7 +32,7 @@ Uma linha por norma com arquivo na base, na ordem da escada. O link do título l
 - [Portaria MEC 506/2025, regulamentação da educação a distância na graduação](https://mecnormas.mec.gov.br/pesquisa/detalhar/5186), [no projeto](normas/portarias/PORT-MEC-506-2025.md): só a ficha
 - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/avaliacao-in-loco/instrumentos-de-avaliacao/2017), [no projeto](normas/instrumentos/INST-INEP-CURSOS-2017.md): só a ficha
 - [Nota técnica do INEP sobre o cálculo do CPC 2023](https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2023/nota_tecnica_n_19_2024_cei_cggi_daes_inep_metodologia_utilizada_no_calculo_do_cpc_referente_ao_ano_de_2023.pdf), [no projeto](normas/instrumentos/NT-INEP-CPC-2023.md): só a ficha
-- [Nota técnica do INEP sobre o cálculo do CPC (2019)](https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2019/NOTA_TECNICA_N_58-2020_CGCQES-DAES_Metodologia_de_calculo_do_CPC_2019.pdf), [no projeto](normas/instrumentos/NT-INEP-CPC-2019.md): só a ficha
+- [Nota técnica do INEP sobre o cálculo do CPC (2019)](https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2019/NOTA_TECNICA_N_58-2020_CGCQES-DAES_Metodologia_de_calculo_do_CPC_2019.pdf), [no projeto](normas/instrumentos/NT-INEP-CPC-2019.md): trecho
 - [Convenção coletiva SinproSP, Fepesp e Semesp 2024](https://sinprosp.org.br/pdf/137), [no projeto](normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): só a ficha
 
 Outras cópias citadas nas regras e nos textos:
@@ -47,7 +47,6 @@ Outras cópias citadas nas regras e nos textos:
 
 - [Instrumento de Avaliação de Cursos de Graduação, reconhecimento e renovação (INEP, 2017)](https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf)
 - [Evidências possíveis para as três dimensões da avaliação (MEC/INEP, compilado pela UFMG)](https://www.ufmg.br/dai/wp-content/uploads/2021/08/MEC-INEP-Evid%C3%AAncias-poss%C3%ADveis-para-as-3-dimens%C3%B5es-da-avalia%C3%A7%C3%A3o.pdf)
-- [Nota técnica do INEP sobre o CPC (2019)](https://Abmes.Org.Br/arquivos/documentos/nota-tecnica-cpc-2019.pdf)
 - [Parecer CONAES 4/2010, NDE](https://ufr.edu.br/matematica/wp-content/uploads/2021/05/Parecer-CONAES-sobre-NDE.pdf)
 - [Parecer CNE/CES 487/2025, extensão](https://www.gov.br/mec/pt-br/cne/2025/julho-2025/pces487_25.pdf)
 - [Consulta pública das dimensões comuns dos novos instrumentos (INEP, 2025)](https://www.gov.br/participamaisbrasil/instrumento-de-avaliacao-in-loco-de-cursos-de-graduacao-dimensoes-comuns)

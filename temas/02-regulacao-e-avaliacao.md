@@ -4,7 +4,7 @@ Quase toda decisão sobre o corpo docente de um curso passa por três instrument
 
 ## O ciclo de um curso
 
-1. Autorização: o curso é avaliado antes de começar. Corpo docente pesa 20 na nota (RA-AVA-001).
+1. Autorização: exigida das faculdades e, nos cursos do art. 41 do Decreto 9.235/2017, de qualquer instituição (RA-REG-001). O corpo docente pesa 20 na nota (RA-AVA-001). A visita pode ser dispensada (art. 42, § 1º).
 2. Reconhecimento: antes de formar a primeira turma. Corpo docente passa a pesar 40, a maior dimensão.
 3. Renovação de reconhecimento: periódica, orientada pelo CPC e pelo Enade.
 

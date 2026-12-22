@@ -38,6 +38,9 @@ conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
     tipo: texto
+    descricao: Ponto em aberto escrito como tarefa.
+  - data: '2026-12-21'
+    tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
   - data: '2026-12-21'
     tipo: alteracao
@@ -61,7 +64,7 @@ Aderência entre a formação do docente e a unidade curricular tende a deixar d
 
 ## Em aberto
 
-Até 21/12/2026 não foi encontrada a publicação oficial dos novos instrumentos nem a regra de transição. Quando saírem, as regras RA-AVA-001 e RA-AVA-002 viram históricas e ganham sucessoras.
+Localizar a publicação oficial dos novos instrumentos e a regra de transição. Até 21/12/2026 não foi encontrada a publicação oficial dos novos instrumentos nem a regra de transição. Quando saírem, as regras RA-AVA-001 e RA-AVA-002 viram históricas e ganham sucessoras.
 
 ## Base legal
 

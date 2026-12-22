@@ -29,6 +29,9 @@ conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
     tipo: texto
+    descricao: Registra um ponto a conferir na cláusula 20.
+  - data: '2026-12-21'
+    tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
   - data: '2026-12-21'
     tipo: alteracao
@@ -45,6 +48,10 @@ A garantia semestral protege o professor de ser dispensado no meio do semestre s
 ## Na prática
 
 O custo de desligar um professor no meio do semestre é o restante do semestre inteiro. A atribuição de carga no início do período praticamente fixa a folha até o fim dele.
+
+## Em aberto
+
+Conferir na cláusula 20 como a garantia até 31 de dezembro se combina com o pagamento até 18 de janeiro nas dispensas a partir de 16 de outubro.
 
 ## Base legal
 

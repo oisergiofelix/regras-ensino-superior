@@ -17,7 +17,10 @@ fontes:
   - titulo: Instrumento de Avaliação de Cursos de Graduação, reconhecimento e renovação (INEP, 2017)
     url: https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf
     tipo: oficial
-vigente_desde: '2017-10-31'
+  - titulo: Portaria MEC 1.383/2017, Anexo II
+    url: https://abmes.org.br/public/arquivos/legislacoes/Port-MEC-1383-2017-10-31.pdf
+    tipo: norma
+vigente_desde: '2017-11-01'
 vigente_ate: null
 escopo:
   organizacao: [todas]
@@ -31,6 +34,9 @@ criado_em: '2026-12-21'
 atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Numeração conferida no Anexo II da Portaria 1.383/2017; inclui os indicadores 2.3 e 2.12 e a data de publicação.
   - data: '2026-12-21'
     tipo: texto
     descricao: Base legal ganhou links para os textos e as fichas em normas/.
@@ -47,25 +53,24 @@ historico:
 Cada indicador recebe conceito de 1 a 5. Os que tocam a escolha do docente para o curso são estes, na numeração do instrumento de reconhecimento:
 
 - 2.1 Núcleo Docente Estruturante
+- 2.3 Atuação do coordenador
 - 2.4 Regime de trabalho do coordenador de curso
 - 2.5 Corpo docente: titulação
 - 2.6 Regime de trabalho do corpo docente do curso
 - 2.7 Experiência profissional do docente, excluída a docência superior
 - 2.9 Experiência no exercício da docência superior
 - 2.10 Experiência no exercício da docência na educação a distância
-- atuação do colegiado de curso
+- 2.12 Atuação do colegiado de curso ou equivalente
 
 ## Detalhes
 
 Para os indicadores de corpo docente, a comissão analisa a vinculação de cada docente ao curso e a carga horária atribuída a ele para desenvolver o projeto pedagógico.
 
+A numeração é a do Anexo II da Portaria MEC 1.383/2017. O instrumento de autorização (Anexo I) numera os indicadores de outro jeito.
+
 ## Na prática
 
 Escolher um docente para uma unidade curricular afeta mais de um indicador ao mesmo tempo. Um professor com mestrado, em tempo parcial, com experiência de mercado na área, melhora três indicadores. Um horista sem pós-graduação stricto sensu pode piorar dois.
-
-## Em aberto
-
-A numeração exata pode variar entre versões do instrumento. Conferir no texto oficial antes de citar o número do indicador.
 
 ## Base legal
 
@@ -74,3 +79,4 @@ O art. 4º da Lei 10.861/2004 inclui o perfil do corpo docente na avaliação de
 Texto no projeto:
 
 - [Lei 10.861/2004](../../normas/leis/LEI-10861-2004.md), art. [4º](../../normas/leis/LEI-10861-2004.md#art-4)
+- [Portaria MEC 1.383/2017](../../normas/portarias/PORT-MEC-1383-2017.md)

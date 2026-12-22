@@ -31,4 +31,4 @@ Convenção entre o sindicato dos professores, a federação dos professores do 
 
 ## O que extrair
 
-A convenção vigente, que substitui esta (item 4 do roteiro).
+A convenção vigente, que substitui esta, e as regras sucessoras das RA-TRB.
