@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 94 já com texto no projeto e 47 planejadas. 45 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 95 já com texto no projeto e 46 planejadas. 44 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -151,7 +151,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
     - [Lei 13.709/2018, Lei Geral de Proteção de Dados Pessoais](leis/LEI-13709-2018.md) (lei; trecho). Vem de: Constituição
       - [Resolução CD/ANPD 15/2024, comunicação de incidente de segurança](resolucoes/RES-ANPD-15-2024.md) (resolução; planejada; a conferir). Vem de: LGPD
       - [Resolução CD/ANPD 18/2024, atuação do encarregado](resolucoes/RES-ANPD-18-2024.md) (resolução; planejada; a conferir). Vem de: LGPD
-      - [Resolução CD/ANPD 19/2024, transferência internacional de dados](resolucoes/RES-ANPD-19-2024.md) (resolução; planejada; a conferir). Vem de: LGPD
+      - [Resolução CD/ANPD 19/2024, transferência internacional de dados](resolucoes/RES-ANPD-19-2024.md) (resolução; trecho). Vem de: LGPD
     - [Lei 14.540/2023, prevenção ao assédio sexual](leis/LEI-14540-2023.md) (lei; texto completo). Vem de: Constituição
     - [Lei 15.211/2025, ECA Digital](leis/LEI-15211-2025.md) (lei; texto completo). Vem de: Constituição
       - [Decreto 12.880/2026, regulamento do ECA Digital](decretos/DEC-12880-2026.md) (decreto; texto completo). Vem de: Lei 15.211
@@ -166,7 +166,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 4 | [Resolução CNLGBTQIA+ 2/2023, nome social nas instituições de ensino](resolucoes/RES-CNLGBTQIA-2-2023.md) | resolução | Leis gerais que também valem para a instituição | LDB |
 | 4 | [Resolução CD/ANPD 15/2024, comunicação de incidente de segurança](resolucoes/RES-ANPD-15-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
 | 4 | [Resolução CD/ANPD 18/2024, atuação do encarregado](resolucoes/RES-ANPD-18-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
-| 4 | [Resolução CD/ANPD 19/2024, transferência internacional de dados](resolucoes/RES-ANPD-19-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
 | 5 | [Portaria MEC 3.284/2003, requisitos de acessibilidade](portarias/PORT-MEC-3284-2003.md) | portaria | Educação | LDB |
 | 5 | [Portaria MEC 1.382/2017, instrumento de avaliação institucional externa](portarias/PORT-MEC-1382-2017.md) | portaria | Educação | Lei do Sinaes |
 | 5 | [Portaria Normativa MEC 20/2017, processos de regulação da educação superior](portarias/PORT-MEC-20-2017.md) | portaria | Educação | Decreto 9.235/2017; LDB; Lei do Sinaes; Lei da taxa de avaliação |
