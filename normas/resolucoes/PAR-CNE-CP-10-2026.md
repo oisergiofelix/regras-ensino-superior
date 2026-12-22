@@ -15,20 +15,38 @@ fundamento:
 situacao: vigente
 vigente_ate: null
 substituida_por: null
-extracao: planejada
-url_oficial: null
-outras_urls:
-  - https://www.gov.br/mec/pt-br/cne/2026/junho-2026/pcp010_26.pdf
-conferido_em: null
+extracao: trecho
+url_oficial: https://www.gov.br/mec/pt-br/cne/2026/junho-2026/pcp010_26.pdf
+outras_urls: []
+conferido_em: '2026-12-22'
 historico: null
 ---
 
 # Parecer CNE/CP 10/2026, prazo das licenciaturas
 
-Propõe adiar o prazo para 31/12/2027. Homologação não localizada.
+Degrau 5. Parecer do Conselho Pleno do CNE, aprovado por unanimidade em 23 de junho de 2026, que propõe alterar a [Resolução CNE/CP 4/2024](RES-CNE-CP-4-2024.md), das licenciaturas. A base não localizou a homologação pelo Ministro da Educação, sem a qual a proposta não vale. Texto conferido em 2026-12-22 no [PDF publicado pelo MEC](https://www.gov.br/mec/pt-br/cne/2026/junho-2026/pcp010_26.pdf).
 
-Ficha criada no levantamento de lacunas de 21/12/2026. A norma ainda não foi conferida: o número, a vigência e o vínculo com a norma de origem são provisórios.
+## O que importa para o ensino superior privado
 
-## O que extrair
+| artigo | o que diz | na base |
+| --- | --- | --- |
+| [1º](#art-1) | Proposta: adiar para 31 de dezembro de 2027 o prazo de adaptação dos cursos em funcionamento, e tratar dos formatos presencial e semipresencial, de extensão e de estágio. |  |
+| [2º](#art-2) | Proposta: vale para turmas que ingressarem após a vigência. |  |
 
-Prioridade alta. Abrir o texto oficial, confirmar a vigência e o fundamento no preâmbulo e extrair os pontos que alcançam a instituição privada.
+## Como ler o texto abaixo
+
+Entram só os trechos sobre prazo e transição. O parecer traz uma minuta extensa sobre formatos de oferta, extensão e estágio das licenciaturas: leia o original antes de planejar o projeto pedagógico. Antes de contar com o novo prazo, confira se houve homologação.
+
+## Texto
+
+## Trechos da minuta de resolução anexa ao parecer
+
+Os trechos abaixo são uma proposta. Só mudam a [Resolução CNE/CP 4/2024](RES-CNE-CP-4-2024.md) se o parecer for homologado e a resolução for publicada.
+
+<a id="art-1"></a>
+
+**Art. 1º** (da minuta) Altera a Resolução CNE/CP 4/2024. Entre as alterações, o art. 17 passaria a ter a redação: "Os cursos de formação de professores que se encontram em funcionamento deverão se adaptar aos termos desta Resolução até o dia 31 de dezembro de 2027."
+
+<a id="art-2"></a>
+
+**Art. 2º** (da minuta) A nova resolução se aplicaria às turmas que ingressarem depois do início da vigência, assegurada aos já matriculados a conclusão pelo currículo do ingresso, salvo trancamento e situações similares, regulados pela instituição.
