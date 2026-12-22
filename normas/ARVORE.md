@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 100 já com texto no projeto e 41 planejadas. 39 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 101 já com texto no projeto e 40 planejadas. 38 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -28,7 +28,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
             - [Portaria SERES 644/2026, cautelares na supervisão do Enamed](portarias/PORT-SERES-644-2026.md) (portaria; planejada; a conferir). Vem de: Portaria MEC 836/2026
             - [Portaria SERES 642/2026, arquivamento de supervisões do Enamed 2025](portarias/PORT-SERES-642-2026.md) (portaria; planejada; a conferir). Vem de: Portaria MEC 836/2026
         - [Resolução CONAES 1/2010, Núcleo Docente Estruturante](resolucoes/RES-CONAES-1-2010.md) (resolução; texto completo). Vem de: Lei do Sinaes, art. 6º. Regras: RA-AVA-004
-        - [Portaria MEC 1.382/2017, instrumento de avaliação institucional externa](portarias/PORT-MEC-1382-2017.md) (portaria; planejada; a conferir). Vem de: Lei do Sinaes
+        - [Portaria MEC 1.382/2017, instrumento de avaliação institucional externa](portarias/PORT-MEC-1382-2017.md) (portaria; texto completo). Vem de: Lei do Sinaes
         - [Portaria MEC 1.383/2017, indicadores do instrumento de avaliação de cursos](portarias/PORT-MEC-1383-2017.md) (portaria; texto completo). Vem de: Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
           - [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) (instrumento; trecho). Vem de: Portaria MEC 1.383/2017; Lei do Sinaes. Regras: RA-AVA-001, RA-AVA-002
         - [Portaria Normativa MEC 840/2018, avaliação pelo INEP](portarias/PORT-MEC-840-2018.md) (portaria; planejada). Vem de: Lei do Sinaes; LDB; Lei da taxa de avaliação
@@ -166,7 +166,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 4 | [Resolução CNLGBTQIA+ 2/2023, nome social nas instituições de ensino](resolucoes/RES-CNLGBTQIA-2-2023.md) | resolução | Leis gerais que também valem para a instituição | LDB |
 | 4 | [Resolução CD/ANPD 15/2024, comunicação de incidente de segurança](resolucoes/RES-ANPD-15-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
 | 4 | [Resolução CD/ANPD 18/2024, atuação do encarregado](resolucoes/RES-ANPD-18-2024.md) | resolução | Leis gerais que também valem para a instituição | LGPD |
-| 5 | [Portaria MEC 1.382/2017, instrumento de avaliação institucional externa](portarias/PORT-MEC-1382-2017.md) | portaria | Educação | Lei do Sinaes |
 | 5 | [Portaria Normativa MEC 20/2017, processos de regulação da educação superior](portarias/PORT-MEC-20-2017.md) | portaria | Educação | Decreto 9.235/2017; LDB; Lei do Sinaes; Lei da taxa de avaliação |
 | 5 | [Portaria Normativa MEC 21/2017, sistema e-MEC](portarias/PORT-MEC-21-2017.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria Normativa MEC 23/2017, fluxos dos processos de regulação](portarias/PORT-MEC-23-2017.md) | portaria | Educação | Decreto 9.235/2017 |

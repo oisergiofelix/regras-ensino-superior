@@ -395,3 +395,7 @@
   tambem: [áreas do Enade, Enamed, Prova Nacional Docente]
   buscar: [Enade 2026 será aplicado, Enade 2026 será regulamentado, Enamed]
   normas: [PORT-MEC-276-2026]
+- assunto: Instrumento de avaliação institucional externa
+  tambem: [recredenciamento, avaliação in loco da instituição, indicadores dos eixos]
+  buscar: [Instrumentos de Avaliação Institucional Externa]
+  normas: [PORT-MEC-1382-2017]
