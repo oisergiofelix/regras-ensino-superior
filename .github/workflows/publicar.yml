@@ -15,6 +15,7 @@ on:
       - "glossario.md"
       - "fontes.md"
       - "assuntos.yaml"
+      - "docs/imagens/**"
       - "COMO-FUNCIONA.md"
       - ".github/workflows/publicar.yml"
   # O roadmap mostra quem está extraindo cada norma. Sem gatilho de pull request
