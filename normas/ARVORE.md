@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 55 já com texto no projeto e 86 planejadas. 84 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 56 já com texto no projeto e 85 planejadas. 83 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -16,7 +16,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Resolução CNE/CES 7/2018, diretrizes da extensão na educação superior](resolucoes/RES-CNE-CES-7-2018.md) (resolução; texto completo). Vem de: Lei do CNE; LDB; PNE 2014. Regras: RA-REG-004
       - [Resolução CNE/CES 1/2020, prazo das Diretrizes Curriculares na pandemia](resolucoes/RES-CNE-CES-1-2020.md) (resolução; texto completo). Vem de: Lei do CNE; LDB. Regras: RA-REG-004
     - [Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional](leis/LEI-9394-1996.md) (lei; texto completo). Vem de: Constituição, art. 22, art. 205. Regras: RA-REG-002
-      - [Decreto-Lei 715/1969, abono de faltas do reservista](leis/DEL-715-1969.md) (decreto-lei; planejada; a conferir). Vem de: LDB
+      - [Decreto-Lei 715/1969, abono de faltas do reservista](leis/DEL-715-1969.md) (decreto-lei; texto completo). Vem de: LDB
       - [Decreto-Lei 1.044/1969, exercícios domiciliares por condição de saúde](leis/DEL-1044-1969.md) (decreto-lei; texto completo). Vem de: LDB
       - [Lei 6.202/1975, exercícios domiciliares da estudante gestante](leis/LEI-6202-1975.md) (lei; texto completo). Vem de: LDB
       - [Lei 9.536/1997, transferência ex officio](leis/LEI-9536-1997.md) (lei; texto completo). Vem de: LDB, art. 49
@@ -163,7 +163,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 
 | degrau | norma | tipo | ramo | vem de |
 | --- | --- | --- | --- | --- |
-| 2 | [Decreto-Lei 715/1969, abono de faltas do reservista](leis/DEL-715-1969.md) | decreto-lei | Educação | LDB |
 | 2 | [Lei 12.871/2013, autorização de cursos de Medicina](leis/LEI-12871-2013.md) | lei | Educação | LDB |
 | 2 | [Lei 15.436/2026, altas habilidades ou superdotação](leis/LEI-15436-2026.md) | lei | Educação | LDB |
 | 2 | [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) | lei | Educação | LDB |
