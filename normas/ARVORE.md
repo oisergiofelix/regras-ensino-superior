@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 26 normas: 14 já com texto no projeto e 12 planejadas. 6 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 27 normas: 15 já com texto no projeto e 12 planejadas. 5 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -24,8 +24,9 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Lei 11.788/2008, estágio de estudantes](leis/LEI-11788-2008.md) (lei; trecho). Vem de: LDB, art. 82
       - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; planejada). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-REG-001, RA-REG-003
       - [Decreto 12.456/2025, educação a distância na graduação](decretos/DEC-12456-2025.md) (decreto; planejada). Vem de: LDB, art. 80; Lei do Sinaes; PNE 2014. Regras: RA-EAD-001, RA-EAD-002, RA-EAD-003, RA-EAD-004
-        - [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](portarias/PORT-MEC-378-2025.md) (portaria; planejada; a conferir). Vem de: Decreto da EAD
+        - [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](portarias/PORT-MEC-378-2025.md) (portaria; texto completo). Vem de: Decreto da EAD
         - [Portaria MEC 381/2025, transição para o marco da educação a distância](portarias/PORT-MEC-381-2025.md) (portaria; planejada; a conferir). Vem de: Decreto da EAD
+        - [Portaria MEC 506/2025, regulamentação da educação a distância na graduação](portarias/PORT-MEC-506-2025.md) (portaria; planejada). Vem de: Decreto da EAD
     - [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) (lei; planejada; histórica, substituída por PNE 2026). Vem de: Constituição, art. 214
     - [Lei 15.388/2026, Plano Nacional de Educação 2026-2036](leis/LEI-15388-2026.md) (lei; trecho). Vem de: Constituição, art. 214
   - **Trabalho do professor**
@@ -55,8 +56,8 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 3 | [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) | decreto | Educação | LDB, art. 9º, art. 46; Lei do Sinaes |
 | 3 | [Decreto 12.456/2025, educação a distância na graduação](decretos/DEC-12456-2025.md) | decreto | Educação | LDB, art. 80; Lei do Sinaes; PNE 2014 |
 | 5 | [Portaria MEC 1.383/2017, indicadores do instrumento de avaliação de cursos](portarias/PORT-MEC-1383-2017.md) | portaria | Educação | Lei do Sinaes |
-| 5 | [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](portarias/PORT-MEC-378-2025.md) | portaria | Educação | Decreto da EAD |
 | 5 | [Portaria MEC 381/2025, transição para o marco da educação a distância](portarias/PORT-MEC-381-2025.md) | portaria | Educação | Decreto da EAD |
+| 5 | [Portaria MEC 506/2025, regulamentação da educação a distância na graduação](portarias/PORT-MEC-506-2025.md) | portaria | Educação | Decreto da EAD |
 | 6 | [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](instrumentos/INST-INEP-CURSOS-2017.md) | instrumento | Educação | Lei do Sinaes |
 | 6 | [Nota técnica do INEP sobre o cálculo do CPC (2019)](instrumentos/NT-INEP-CPC-2019.md) | nota técnica | Educação | Lei do Sinaes |
 | ao lado | [Convenção coletiva SinproSP, Fepesp e Semesp 2024](convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md) | convenção coletiva | Trabalho do professor | Constituição, art. 7º; CLT, art. 611 |
