@@ -41,6 +41,10 @@ historico:
   - data: '2026-12-22'
     tipo: texto
     descricao: >-
+      liga a base legal ao texto da Portaria 20/2017
+  - data: '2026-12-22'
+    tipo: texto
+    descricao: >-
       Base legal passa a apontar os artigos da Resolução CNE/CES 3/2010, com texto no projeto.
   - data: '2026-12-21'
     tipo: alteracao
@@ -87,5 +91,5 @@ Texto no projeto:
 - [Decreto 9.235/2017](../../normas/decretos/DEC-9235-2017.md), arts. [17](../../normas/decretos/DEC-9235-2017.md#art-17) e [93](../../normas/decretos/DEC-9235-2017.md#art-93)
 - [Lei 9.394/1996](../../normas/leis/LEI-9394-1996.md), art. [52](../../normas/leis/LEI-9394-1996.md#art-52)
 - [Resolução CNE/CES 3/2010](../../normas/resolucoes/RES-CNE-CES-3-2010.md), arts. [3º](../../normas/resolucoes/RES-CNE-CES-3-2010.md#art-3) e [8º](../../normas/resolucoes/RES-CNE-CES-3-2010.md#art-8)
-- [Portaria Normativa MEC 20/2017](../../normas/portarias/PORT-MEC-20-2017.md): só a ficha, o texto ainda não está no projeto.
+- [Portaria Normativa MEC 20/2017](../../normas/portarias/PORT-MEC-20-2017.md), art. [6º](../../normas/portarias/PORT-MEC-20-2017.md#art-6)
 - [Portaria MEC 381/2025](../../normas/portarias/PORT-MEC-381-2025.md), art. [31](../../normas/portarias/PORT-MEC-381-2025.md#art-31)
