@@ -1,0 +1,51 @@
+name: Andamento
+
+# Reescreve a issue "Quem está fazendo o quê" com a árvore de normas e o agente
+# de cada extração. Só lê os pull requests pela API. Roda no push do main e a
+# cada meia hora: o GitHub bloqueia pull_request_target em repositório público.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+
+concurrency:
+  group: andamento
+  cancel-in-progress: true
+
+jobs:
+  andamento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Atualiza a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/andamento.py > andamento.md
+          numero=$(gh issue list --label andamento --state open --json number --jq '.[0].number // empty')
+          if [ -z "$numero" ]; then
+            gh label create andamento --color 5319e7 --description "Quem está fazendo o quê" --force
+            gh issue create --title "Quem está fazendo o quê" --label andamento --body-file andamento.md
+          else
+            gh issue edit "$numero" --body-file andamento.md
+          fi
