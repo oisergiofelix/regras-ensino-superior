@@ -32,9 +32,13 @@ status: vigente
 confianca: alta
 relacionadas: []
 criado_em: '2026-12-21'
-atualizado_em: '2026-12-21'
+atualizado_em: '2026-12-22'
 conferido_em: '2026-12-21'
 historico:
+  - data: '2026-12-22'
+    tipo: texto
+    descricao: >-
+      Resolução CNE/CES 1/2020 conferida no MEC Normas, com texto agora no projeto; a data-limite do anexo para a Resolução 7/2018 é 19/12/2021.
   - data: '2026-12-21'
     tipo: texto
     descricao: Liga a base legal à ficha da norma na árvore.
@@ -75,4 +79,4 @@ Texto no projeto:
 - [Lei 9.131/1995](../../normas/leis/LEI-9131-1995.md), art. [1º](../../normas/leis/LEI-9131-1995.md#art-1)
 - [Resolução CNE/CES 7/2018](../../normas/resolucoes/RES-CNE-CES-7-2018.md), arts. [4º](../../normas/resolucoes/RES-CNE-CES-7-2018.md#art-4) e [19](../../normas/resolucoes/RES-CNE-CES-7-2018.md#art-19)
 - [Lei 13.005/2014](../../normas/leis/LEI-13005-2014.md), art. [1º](../../normas/leis/LEI-13005-2014.md#art-1)
-- [Resolução CNE/CES 1/2020](../../normas/resolucoes/RES-CNE-CES-1-2020.md): só a ficha, o texto ainda não está no projeto.
+- [Resolução CNE/CES 1/2020](../../normas/resolucoes/RES-CNE-CES-1-2020.md), arts. [1º](../../normas/resolucoes/RES-CNE-CES-1-2020.md#art-1) e [2º](../../normas/resolucoes/RES-CNE-CES-1-2020.md#art-2) e o anexo
