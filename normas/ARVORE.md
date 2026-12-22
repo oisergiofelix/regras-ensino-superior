@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 54 já com texto no projeto e 87 planejadas. 85 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 55 já com texto no projeto e 86 planejadas. 84 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -21,7 +21,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Lei 6.202/1975, exercícios domiciliares da estudante gestante](leis/LEI-6202-1975.md) (lei; texto completo). Vem de: LDB
       - [Lei 9.536/1997, transferência ex officio](leis/LEI-9536-1997.md) (lei; texto completo). Vem de: LDB, art. 49
       - [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) (lei; texto completo). Vem de: LDB, art. 9º. Regras: RA-AVA-001, RA-AVA-002, RA-AVA-003, RA-AVA-004, RA-AVA-005
-        - [Lei 15.527/2026, Enamed](leis/LEI-15527-2026.md) (lei; planejada; a conferir). Vem de: Lei do Sinaes
+        - [Lei 15.527/2026, Enamed](leis/LEI-15527-2026.md) (lei; texto completo). Vem de: Lei do Sinaes, art. 5º; LDB, art. 46
           - [Portaria MEC 836/2026, supervisão de Medicina pelo Enamed](portarias/PORT-MEC-836-2026.md) (portaria; planejada; a conferir). Vem de: Lei 15.527
             - [Portaria SERES 644/2026, cautelares na supervisão do Enamed](portarias/PORT-SERES-644-2026.md) (portaria; planejada; a conferir). Vem de: Portaria MEC 836/2026
             - [Portaria SERES 642/2026, arquivamento de supervisões do Enamed 2025](portarias/PORT-SERES-642-2026.md) (portaria; planejada; a conferir). Vem de: Portaria MEC 836/2026
@@ -166,7 +166,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Decreto-Lei 715/1969, abono de faltas do reservista](leis/DEL-715-1969.md) | decreto-lei | Educação | LDB |
 | 2 | [Lei 12.871/2013, autorização de cursos de Medicina](leis/LEI-12871-2013.md) | lei | Educação | LDB |
 | 2 | [Lei 15.436/2026, altas habilidades ou superdotação](leis/LEI-15436-2026.md) | lei | Educação | LDB |
-| 2 | [Lei 15.527/2026, Enamed](leis/LEI-15527-2026.md) | lei | Educação | Lei do Sinaes |
 | 2 | [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) | lei | Educação | LDB |
 | 2 | [Lei 9.795/1999, Política Nacional de Educação Ambiental](leis/LEI-9795-1999.md) | lei | Educação | LDB |
 | 2 | [Lei Complementar 103/2000, piso salarial estadual](leis/LCP-103-2000.md) | lei complementar | Trabalho do professor | Constituição |
