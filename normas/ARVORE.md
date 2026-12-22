@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 64 já com texto no projeto e 77 planejadas. 75 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 65 já com texto no projeto e 76 planejadas. 74 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -155,7 +155,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
     - [Lei 14.540/2023, prevenção ao assédio sexual](leis/LEI-14540-2023.md) (lei; planejada; a conferir). Vem de: Constituição
     - [Lei 15.211/2025, ECA Digital](leis/LEI-15211-2025.md) (lei; planejada; a conferir). Vem de: Constituição
       - [Decreto 12.880/2026, regulamento do ECA Digital](decretos/DEC-12880-2026.md) (decreto; planejada; a conferir). Vem de: Lei 15.211
-    - [Decreto 5.296/2004, acessibilidade](decretos/DEC-5296-2004.md) (decreto; planejada; a conferir). Vem de: Constituição
+    - [Decreto 5.296/2004, acessibilidade](decretos/DEC-5296-2004.md) (decreto; texto completo). Vem de: Constituição
 
 ## O que falta extrair
 
@@ -174,7 +174,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 3 | [Decreto 12.686/2025, educação especial inclusiva](decretos/DEC-12686-2025.md) | decreto | Educação | LDB |
 | 3 | [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) | decreto | Educação | Lei 12.881 |
 | 3 | [Decreto 13.173/2026, transição da nova jornada](decretos/DEC-13173-2026.md) | decreto | Trabalho do professor | CLT |
-| 3 | [Decreto 5.296/2004, acessibilidade](decretos/DEC-5296-2004.md) | decreto | Leis gerais que também valem para a instituição | Constituição |
 | 3 | [Decreto 12.880/2026, regulamento do ECA Digital](decretos/DEC-12880-2026.md) | decreto | Leis gerais que também valem para a instituição | Lei 15.211 |
 | 4 | [Resolução CNE/CES 4/2002, DCN de Fisioterapia](resolucoes/RES-CNE-CES-4-2002.md) | resolução | Educação | LDB |
 | 4 | [Resolução CNE/CES 15/2002, DCN de Serviço Social](resolucoes/RES-CNE-CES-15-2002.md) | resolução | Educação | LDB |
