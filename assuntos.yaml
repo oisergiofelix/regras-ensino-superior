@@ -129,3 +129,7 @@
   tambem: [faculdade virar centro universitário]
   buscar: [credenciamento como centro universitário, recredenciamento de centro universitário, recredenciamento de centros universitários]
   normas: [RES-CNE-CES-1-2010, DEC-9235-2017]
+- assunto: Credenciamento como universidade
+  tambem: [centro universitário virar universidade, mestrado e doutorado exigidos]
+  buscar: [credenciamento de universidades, recredenciamento de universidades, credenciamento como universidade]
+  normas: [RES-CNE-CES-3-2010, DEC-9235-2017]
