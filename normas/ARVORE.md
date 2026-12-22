@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 58 já com texto no projeto e 83 planejadas. 81 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 59 já com texto no projeto e 82 planejadas. 80 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -20,6 +20,8 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Decreto-Lei 1.044/1969, exercícios domiciliares por condição de saúde](leis/DEL-1044-1969.md) (decreto-lei; texto completo). Vem de: LDB
       - [Lei 6.202/1975, exercícios domiciliares da estudante gestante](leis/LEI-6202-1975.md) (lei; texto completo). Vem de: LDB
       - [Lei 9.536/1997, transferência ex officio](leis/LEI-9536-1997.md) (lei; texto completo). Vem de: LDB, art. 49
+      - [Lei 9.795/1999, Política Nacional de Educação Ambiental](leis/LEI-9795-1999.md) (lei; texto completo). Vem de: LDB
+        - [Resolução CNE/CP 2/2012, educação ambiental](resolucoes/RES-CNE-CP-2-2012.md) (resolução; texto completo). Vem de: Lei 9.795
       - [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) (lei; texto completo). Vem de: LDB, art. 9º. Regras: RA-AVA-001, RA-AVA-002, RA-AVA-003, RA-AVA-004, RA-AVA-005
         - [Lei 15.527/2026, Enamed](leis/LEI-15527-2026.md) (lei; texto completo). Vem de: Lei do Sinaes, art. 5º; LDB, art. 46
           - [Portaria MEC 836/2026, supervisão de Medicina pelo Enamed](portarias/PORT-MEC-836-2026.md) (portaria; planejada; a conferir). Vem de: Lei 15.527
@@ -45,8 +47,6 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) (lei; planejada; a conferir). Vem de: LDB
         - [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) (decreto; planejada; a conferir). Vem de: Lei 12.881
           - [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) (portaria; planejada; a conferir). Vem de: Decreto 12.817
-      - [Lei 9.795/1999, Política Nacional de Educação Ambiental](leis/LEI-9795-1999.md) (lei; planejada; a conferir). Vem de: LDB
-        - [Resolução CNE/CP 2/2012, educação ambiental](resolucoes/RES-CNE-CP-2-2012.md) (resolução; texto completo). Vem de: Lei 9.795
       - [Decreto 5.626/2005, Libras](decretos/DEC-5626-2005.md) (decreto; planejada; a conferir). Vem de: LDB
       - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; texto completo). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-DOC-001, RA-DOC-002, RA-REG-001, RA-REG-002, RA-REG-003
         - [Portaria Normativa MEC 20/2017, processos de regulação da educação superior](portarias/PORT-MEC-20-2017.md) (portaria; planejada). Vem de: Decreto 9.235/2017; LDB; Lei do Sinaes; Lei da taxa de avaliação
@@ -166,7 +166,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Lei 12.871/2013, autorização de cursos de Medicina](leis/LEI-12871-2013.md) | lei | Educação | LDB |
 | 2 | [Lei 15.436/2026, altas habilidades ou superdotação](leis/LEI-15436-2026.md) | lei | Educação | LDB |
 | 2 | [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) | lei | Educação | LDB |
-| 2 | [Lei 9.795/1999, Política Nacional de Educação Ambiental](leis/LEI-9795-1999.md) | lei | Educação | LDB |
 | 2 | [Lei 11.738/2008, piso do magistério da educação básica](leis/LEI-11738-2008.md) | lei | Trabalho do professor | Constituição |
 | 2 | [Lei 14.457/2022, prevenção de assédio no trabalho](leis/LEI-14457-2022.md) | lei | Trabalho do professor | CLT |
 | 2 | [Lei 14.611/2023, igualdade salarial](leis/LEI-14611-2023.md) | lei | Trabalho do professor | CLT |
