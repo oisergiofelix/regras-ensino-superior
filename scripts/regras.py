@@ -895,6 +895,7 @@ cujo cuja cujos cujas sido tenha tenham dentro fora estar está estejam esteja f
 apenas somente inclusive exceto caso casos modo meio partir sejam seu sua ainda desta dessa nestes nestas
 referido referida referidos referidas previsto prevista previstos previstas observado observada observados
 respeitado respeitada respeitados dispõe trata trate aquelas aqueles estiver estiverem houver puder
+isso isto aquilo numa numas nunca então cujas quer vezes nestes daquele daquela
 """.split())
 
 NOTA_DE_EDICAO = re.compile(
@@ -940,7 +941,7 @@ def radical(palavra: str) -> str:
 def _palavras(texto: str) -> set[str]:
     texto = texto.lower().replace("ü", "u")  # textos antigos escrevem "freqüência"
     return {p for p in re.findall(r"[a-zà-öø-ÿ]+(?:-[a-zà-öø-ÿ]+)*", texto)
-            if len(p) >= 4 and p not in PALAVRAS_COMUNS}
+            if len(p) >= 4 and p not in PALAVRAS_COMUNS and not re.fullmatch(r"[ivxl]+", p)}
 
 
 def termos_da_norma(artigos: list[dict]) -> dict[str, list[str]]:
@@ -1025,7 +1026,7 @@ def grava_indices(n: Norma, citado_por: dict, pasta: Path) -> None:
         "Índice remissivo: em que artigos cada palavra aparece, com as variantes na mesma linha. "
         "Palavras presentes em boa parte da norma ficam de fora. "
         f"Para ler um artigo, troque N em {SITE}/normas/{n.id}/art-N.md pelo número da lista, como 1 ou 2-a. "
-        f"Índice dos artigos: {SITE}/normas/{n.id}/indice.md",
+        f"Se vierem vários números, veja do que trata cada um no índice dos artigos: {SITE}/normas/{n.id}/indice.md",
         "",
     ]
     blocos = [(t, f"{t}: {', '.join(a.removeprefix('art-') for a in arts)}")
