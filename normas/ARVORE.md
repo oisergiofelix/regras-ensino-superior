@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 68 já com texto no projeto e 73 planejadas. 71 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 69 já com texto no projeto e 72 planejadas. 70 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -152,7 +152,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Resolução CD/ANPD 15/2024, comunicação de incidente de segurança](resolucoes/RES-ANPD-15-2024.md) (resolução; planejada; a conferir). Vem de: LGPD
       - [Resolução CD/ANPD 18/2024, atuação do encarregado](resolucoes/RES-ANPD-18-2024.md) (resolução; planejada; a conferir). Vem de: LGPD
       - [Resolução CD/ANPD 19/2024, transferência internacional de dados](resolucoes/RES-ANPD-19-2024.md) (resolução; planejada; a conferir). Vem de: LGPD
-    - [Lei 14.540/2023, prevenção ao assédio sexual](leis/LEI-14540-2023.md) (lei; planejada; a conferir). Vem de: Constituição
+    - [Lei 14.540/2023, prevenção ao assédio sexual](leis/LEI-14540-2023.md) (lei; texto completo). Vem de: Constituição
     - [Lei 15.211/2025, ECA Digital](leis/LEI-15211-2025.md) (lei; planejada; a conferir). Vem de: Constituição
       - [Decreto 12.880/2026, regulamento do ECA Digital](decretos/DEC-12880-2026.md) (decreto; planejada; a conferir). Vem de: Lei 15.211
     - [Decreto 5.296/2004, acessibilidade](decretos/DEC-5296-2004.md) (decreto; texto completo). Vem de: Constituição
@@ -166,7 +166,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Lei 15.436/2026, altas habilidades ou superdotação](leis/LEI-15436-2026.md) | lei | Educação | LDB |
 | 2 | [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) | lei | Educação | LDB |
 | 2 | [Lei 14.457/2022, prevenção de assédio no trabalho](leis/LEI-14457-2022.md) | lei | Trabalho do professor | CLT |
-| 2 | [Lei 14.540/2023, prevenção ao assédio sexual](leis/LEI-14540-2023.md) | lei | Leis gerais que também valem para a instituição | Constituição |
 | 2 | [Lei 15.211/2025, ECA Digital](leis/LEI-15211-2025.md) | lei | Leis gerais que também valem para a instituição | Constituição |
 | 3 | [Decreto 12.686/2025, educação especial inclusiva](decretos/DEC-12686-2025.md) | decreto | Educação | LDB |
 | 3 | [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) | decreto | Educação | Lei 12.881 |
