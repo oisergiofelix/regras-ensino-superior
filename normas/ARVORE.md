@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 72 já com texto no projeto e 69 planejadas. 67 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 73 já com texto no projeto e 68 planejadas. 66 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -62,7 +62,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
         - [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](portarias/PORT-MEC-378-2025.md) (portaria; texto completo). Vem de: Decreto da EAD. Regras: RA-EAD-001, RA-EAD-004
         - [Portaria MEC 381/2025, transição para o marco da educação a distância](portarias/PORT-MEC-381-2025.md) (portaria; texto completo). Vem de: Decreto da EAD. Regras: RA-EAD-001, RA-EAD-004, RA-REG-002
         - [Portaria MEC 506/2025, regulamentação da educação a distância na graduação](portarias/PORT-MEC-506-2025.md) (portaria; texto completo). Vem de: Decreto da EAD. Regras: RA-EAD-001, RA-EAD-002, RA-EAD-003, RA-EAD-005
-      - [Decreto 12.686/2025, educação especial inclusiva](decretos/DEC-12686-2025.md) (decreto; planejada; a conferir). Vem de: LDB
+      - [Decreto 12.686/2025, educação especial inclusiva](decretos/DEC-12686-2025.md) (decreto; texto completo). Vem de: LDB
       - [Resolução CNE/CES 4/2002, DCN de Fisioterapia](resolucoes/RES-CNE-CES-4-2002.md) (resolução; planejada; a conferir). Vem de: LDB
       - [Resolução CNE/CES 15/2002, DCN de Serviço Social](resolucoes/RES-CNE-CES-15-2002.md) (resolução; planejada; a conferir). Vem de: LDB
       - [Resolução CNE/CES 2/2003, DCN de Biomedicina](resolucoes/RES-CNE-CES-2-2003.md) (resolução; planejada; a conferir). Vem de: LDB
@@ -164,7 +164,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | degrau | norma | tipo | ramo | vem de |
 | --- | --- | --- | --- | --- |
 | 2 | [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) | lei | Educação | LDB |
-| 3 | [Decreto 12.686/2025, educação especial inclusiva](decretos/DEC-12686-2025.md) | decreto | Educação | LDB |
 | 3 | [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) | decreto | Educação | Lei 12.881 |
 | 3 | [Decreto 13.173/2026, transição da nova jornada](decretos/DEC-13173-2026.md) | decreto | Trabalho do professor | CLT |
 | 3 | [Decreto 12.880/2026, regulamento do ECA Digital](decretos/DEC-12880-2026.md) | decreto | Leis gerais que também valem para a instituição | Lei 15.211 |
