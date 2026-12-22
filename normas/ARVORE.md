@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 97 já com texto no projeto e 44 planejadas. 42 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 98 já com texto no projeto e 43 planejadas. 41 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -98,7 +98,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Resolução CNE/CP 2/2026, DCN da educação profissional e tecnológica](resolucoes/RES-CNE-CP-2-2026.md) (resolução; texto completo). Vem de: LDB
       - [Resolução CNE/CES 4/2026, pós-graduação lato sensu](resolucoes/RES-CNE-CES-4-2026.md) (resolução; texto completo). Vem de: LDB
       - [Portaria MEC 3.284/2003, requisitos de acessibilidade](portarias/PORT-MEC-3284-2003.md) (portaria; texto completo). Vem de: LDB
-      - [Portaria MEC 514/2024, catálogo de cursos de tecnologia](portarias/PORT-MEC-514-2024.md) (portaria; planejada; a conferir). Vem de: LDB
+      - [Portaria MEC 514/2024, catálogo de cursos de tecnologia](portarias/PORT-MEC-514-2024.md) (portaria; texto completo). Vem de: LDB
         - [Portaria SERES 612/2024, transição para o catálogo de tecnologia](portarias/PORT-SERES-612-2024.md) (portaria; planejada; a conferir). Vem de: Portaria MEC 514/2024
       - [Portaria Inep 619/2026, Censo da Educação Superior 2026](portarias/PORT-INEP-619-2026.md) (portaria; planejada; a conferir). Vem de: LDB
     - [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](leis/LEI-13005-2014.md) (lei; trecho; histórica, substituída por PNE 2026). Vem de: Constituição, art. 214. Regras: RA-REG-004
@@ -176,7 +176,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 5 | [Portaria MEC 554/2019, diploma digital](portarias/PORT-MEC-554-2019.md) | portaria | Educação | Portaria MEC 1.095/2018 |
 | 5 | [Portaria MEC 1.771/2023, aumento de vagas em Medicina](portarias/PORT-MEC-1771-2023.md) | portaria | Educação | Lei 12.871 |
 | 5 | [Portaria SERES 531/2023, novos cursos e vagas de Medicina](portarias/PORT-SERES-531-2023.md) | portaria | Educação | Lei 12.871 |
-| 5 | [Portaria MEC 514/2024, catálogo de cursos de tecnologia](portarias/PORT-MEC-514-2024.md) | portaria | Educação | LDB |
 | 5 | [Portaria SERES 612/2024, transição para o catálogo de tecnologia](portarias/PORT-SERES-612-2024.md) | portaria | Educação | Portaria MEC 514/2024 |
 | 5 | [Portaria MEC 224/2025, calendário regulatório de 2026](portarias/PORT-MEC-224-2025.md) | portaria | Educação | Decreto 9.235/2017 |
 | 5 | [Portaria MEC 921/2025, transição para autorização de Enfermagem](portarias/PORT-MEC-921-2025.md) | portaria | Educação | Decreto 9.235/2017 |
