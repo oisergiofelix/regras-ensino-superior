@@ -151,3 +151,7 @@
 - assunto: Educação em direitos humanos
   buscar: [Direitos Humanos]
   normas: [RES-CNE-CP-1-2012]
+- assunto: Educação ambiental nos cursos
+  tambem: [meio ambiente no currículo, sustentabilidade]
+  buscar: [componente curricular específico, projetos institucionais e pedagógicos]
+  normas: [RES-CNE-CP-2-2012]
