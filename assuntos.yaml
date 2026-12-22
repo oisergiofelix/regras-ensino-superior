@@ -67,9 +67,14 @@
   tambem: [PNE, metas da educação superior]
   buscar: [plano nacional de educação - pne, aprovado o plano nacional de educação]
   normas: [LEI-13005-2014, LEI-15388-2026]
-- assunto: Autonomia universitária e ensino privado na Constituição
-  buscar: [autonomia didático-científica, livre à iniciativa privada]
-  normas: [CF-1988]
+- assunto: Autonomia universitária e liberdade do ensino privado
+  tambem: [criar cursos, fixar vagas]
+  buscar: [autonomia didático-científica, exercício de sua autonomia, livre à iniciativa privada]
+  normas: [CF-1988, LEI-9394-1996]
+- assunto: Informações ao aluno antes do período letivo
+  tambem: [programa do curso, grade e corpo docente, transparência]
+  buscar: [antes de cada período letivo, critérios de avaliação, grade e corpo docente]
+  normas: [LEI-9394-1996]
 - assunto: Contrato de trabalho do professor na CLT
   tambem: [férias, janelas, número de aulas por dia, remuneração por hora-aula]
   buscar: [professor*, magistério]

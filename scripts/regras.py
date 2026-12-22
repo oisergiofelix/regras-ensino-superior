@@ -1119,7 +1119,7 @@ def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
     linhas = [
         f"# {a['rotulo']}: {n.cab['titulo']}",
         "",
-        f"Localização na norma: {a['localizacao'] or 'não indicada'}.",
+        *([f"Localização na norma: {a['localizacao']}."] if a["localizacao"] else []),
         f"Texto oficial: {n.cab['url_oficial']}. Conferido em {n.cab['conferido_em']}.",
         f"Norma completa: {SITE}/{n.caminho}#{a['ancora']}",
         f"Outros artigos: {SITE}/normas/{n.id}/indice.md",
@@ -1144,7 +1144,8 @@ def pagina_do_artigo(n: Norma, a: dict, regras_ligadas: list[Regra]) -> str:
 def grava_indices_gerais(regras: list[Regra], normas: list[Norma], assuntos: list, saida: Path) -> None:
     """Os índices por onde se entra: regras de cada tema, normas com texto e assuntos."""
     for tema, (nome, _) in NOMES_TEMA.items():
-        do_tema = [r for r in regras if r.cab["tema"] == tema]
+        # As que valem hoje vêm primeiro; as históricas, no fim.
+        do_tema = sorted((r for r in regras if r.cab["tema"] == tema), key=lambda r: r.cab["status"] == "historica")
         if not do_tema:
             continue
         blocos = [(r.id, f"- [{r.id}]({SITE}/{r.caminho}): {r.cab['titulo']} "
