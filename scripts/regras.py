@@ -1321,6 +1321,7 @@ def publicar(regras: list[Regra], saida: Path, raiz: Path = RAIZ) -> None:
     if (raiz / "normas").is_dir():
         copiados += [p.relative_to(raiz).as_posix() for p in sorted((raiz / "normas").rglob("*.md"))]
     copiados += [c for c in ("COMO-FUNCIONA.md", "README.md", "ROADMAP.md", "AGENTS.md", "CONTRIBUTING.md", "glossario.md", "fontes.md", "LICENSE") if (raiz / c).is_file()]
+    copiados += [p.relative_to(raiz).as_posix() for p in sorted((raiz / "docs" / "imagens").glob("*.png"))]
     for c in copiados:
         _copia(raiz, saida, c)
         if c.startswith(("regras/", "temas/")):
