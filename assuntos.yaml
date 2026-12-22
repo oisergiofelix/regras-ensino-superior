@@ -1,0 +1,123 @@
+# Assuntos que alguém pergunta e as palavras com que a lei trata deles.
+# O site procura cada expressão no texto dos artigos e gera assuntos.md: não se anota número de artigo aqui.
+# "buscar" aceita expressões; um * no fim vale por qualquer terminação. "normas" restringe a busca.
+# Toda norma com artigos precisa aparecer em ao menos um assunto; o verificar cobra.
+
+- assunto: Frequência de alunos e professores
+  buscar: [frequência de alunos, assiduidade, controle de frequência]
+- assunto: Transferência de aluno
+  tambem: [aluno de outra instituição, transferência externa]
+  buscar: [transferências de alunos, transferência ex officio, transferências ex officio]
+- assunto: Notório saber e titulação para lecionar
+  tambem: [professor sem mestrado ou doutorado, magistério superior]
+  buscar: [notório saber, preparação para o exercício do magistério superior]
+- assunto: Universidade, centro universitário e tempo integral
+  tambem: [organização acadêmica, regime de trabalho, mestres e doutores]
+  buscar: [centros universitários, regime de tempo integral, um terço do corpo docente]
+  normas: [LEI-9394-1996, DEC-9235-2017]
+- assunto: Núcleo Docente Estruturante
+  tambem: [NDE]
+  buscar: [núcleo docente estruturante]
+- assunto: Extensão
+  tambem: [curricularização da extensão, 10% da carga horária]
+  buscar: [atividades de extensão, atividades extensionistas]
+  normas: [RES-CNE-CES-7-2018]
+- assunto: Educação a distância e formatos de oferta
+  tambem: [EaD, semipresencial, presencial]
+  buscar: [formatos de oferta, formato semipresencial]
+  normas: [DEC-12456-2025, PORT-MEC-378-2025]
+- assunto: Atividade síncrona mediada
+  tambem: [limite de alunos por professor, aula online ao vivo]
+  buscar: [síncrona mediada, síncronas mediadas]
+- assunto: Polo de educação a distância
+  buscar: [criação de polo*, extinção de polo*, endereço de polo*]
+  normas: [PORT-MEC-506-2025]
+- assunto: Credenciamento e recredenciamento de instituição
+  buscar: [pedido de credenciamento, pedido de recredenciamento]
+  normas: [DEC-9235-2017]
+- assunto: Autorização de curso
+  buscar: [pedido de autorização de curso*, autorização de curso*]
+  normas: [DEC-9235-2017]
+- assunto: Reconhecimento e renovação de reconhecimento de curso
+  buscar: [pedido de reconhecimento de curso*, renovação de reconhecimento de curso*]
+  normas: [DEC-9235-2017]
+- assunto: Transição para o novo marco da educação a distância
+  tambem: [prazo de adequação, cursos já autorizados]
+  buscar: [regras de transição, cursos ead autorizados, prazo de transição]
+  normas: [DEC-12456-2025, PORT-MEC-381-2025]
+- assunto: Supervisão, saneamento e penalidades
+  tambem: [irregularidades, sanções do MEC, descredenciamento]
+  buscar: [saneador*, saneamento, procedimento sancionador]
+  normas: [DEC-9235-2017]
+- assunto: Avaliação, Sinaes e Enade
+  tambem: [avaliação in loco, exame dos estudantes]
+  buscar: [sinaes, enade]
+  normas: [LEI-10861-2004]
+- assunto: Taxa de avaliação do INEP
+  buscar: [taxa de avaliação in loco]
+  normas: [LEI-10870-2004]
+- assunto: Instrumento de avaliação de cursos
+  buscar: [instrumentos de avaliação de cursos]
+  normas: [PORT-MEC-1383-2017]
+- assunto: Conselho Nacional de Educação
+  tambem: [CNE, Câmara de Educação Superior]
+  buscar: [câmara de educação superior]
+  normas: [LEI-9131-1995]
+- assunto: Plano Nacional de Educação
+  tambem: [PNE, metas da educação superior]
+  buscar: [plano nacional de educação - pne, aprovado o plano nacional de educação]
+  normas: [LEI-13005-2014, LEI-15388-2026]
+- assunto: Autonomia universitária e liberdade do ensino privado
+  tambem: [criar cursos, fixar vagas]
+  buscar: [autonomia didático-científica, exercício de sua autonomia, livre à iniciativa privada]
+  normas: [CF-1988, LEI-9394-1996]
+- assunto: Informações ao aluno antes do período letivo
+  tambem: [programa do curso, grade e corpo docente, transparência]
+  buscar: [antes de cada período letivo, critérios de avaliação, grade e corpo docente]
+  normas: [LEI-9394-1996]
+- assunto: Contrato de trabalho do professor na CLT
+  tambem: [férias, janelas, número de aulas por dia, remuneração por hora-aula]
+  buscar: [professor*, magistério]
+  normas: [DEL-5452-1943]
+- assunto: Convenção e acordo coletivo de trabalho
+  tambem: [CCT, sindicato, negociado sobre o legislado]
+  buscar: [convenção coletiva]
+  normas: [DEL-5452-1943]
+- assunto: Estágio
+  tambem: [duração e jornada do estagiário]
+  buscar: [estagiário*]
+  normas: [LEI-11788-2008]
+- assunto: Mensalidade, anuidade e inadimplência
+  tambem: [reajuste, rematrícula, devedor]
+  buscar: [anuidade*, inadimpl*]
+  normas: [LEI-9870-1999]
+- assunto: Desistência e arrependimento do aluno consumidor
+  buscar: [desistir do contrato]
+  normas: [LEI-8078-1990]
+- assunto: Publicidade e oferta ao consumidor
+  buscar: [publicidade enganosa, toda informação ou publicidade]
+  normas: [LEI-8078-1990]
+- assunto: Cobrança de dívidas e cláusulas abusivas
+  buscar: [cobrança de débitos, cláusulas contratuais]
+  normas: [LEI-8078-1990]
+- assunto: Direitos do titular de dados
+  tambem: [LGPD, pedido de acesso, exclusão de dados]
+  buscar: [direitos do titular, titular dos dados pessoais tem direito, confirmação de existência ou o acesso]
+  normas: [LEI-13709-2018]
+- assunto: Consentimento e base legal para tratar dados
+  buscar: [consentimento]
+  normas: [LEI-13709-2018]
+- assunto: Acessibilidade e aluno com deficiência
+  buscar: [pessoa com deficiência, pessoas com deficiência]
+  normas: [LEI-13146-2015, LEI-9394-1996]
+- assunto: FIES
+  tambem: [financiamento estudantil]
+  buscar: [fundo de financiamento estudantil, financiamento pelo fies]
+  normas: [LEI-10260-2001]
+- assunto: ProUni e bolsas
+  buscar: [bolsa de estudo integral, bolsas de estudo integrais, bolsa integral]
+  normas: [LEI-11096-2005]
+- assunto: Certificação de entidade beneficente (CEBAS)
+  tambem: [imunidade, filantropia]
+  buscar: [imunidade, bolsas de estudo]
+  normas: [LCP-187-2021]

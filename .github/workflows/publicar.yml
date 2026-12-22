@@ -14,6 +14,7 @@ on:
       - "CONTRIBUTING.md"
       - "glossario.md"
       - "fontes.md"
+      - "assuntos.yaml"
       - ".github/workflows/publicar.yml"
   # O roadmap mostra quem está extraindo cada norma. Sem gatilho de pull request
   # (o GitHub bloqueia pull_request_target em repositório público), a página é
@@ -40,11 +41,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -61,9 +62,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -61,6 +61,19 @@ No que o pull request muda:
 
 O resultado aparece na aba Checks do pull request, com uma tabela do que mudou em cada regra.
 
+## O que o site gera sozinho
+
+Uma regra ou norma nova já entra nos índices, sem passo extra: índice do tema, índice de normas, índice de artigos e de termos, página por artigo e JSON. Índice grande é dividido em partes.
+
+A única lista escrita à mão é `assuntos.yaml`, que leva de um assunto às expressões com que a lei trata dele. O `verificar` gera o site e reprova o pull request quando:
+
+- uma norma com artigos não aparece em nenhum assunto;
+- um assunto não casa com nenhum artigo, ou casa com mais de 12 de uma mesma norma;
+- uma página de índice passa de 20 mil caracteres, ou o `llms.txt` passa de 8 mil;
+- há link quebrado nas páginas geradas.
+
+Ao extrair uma norma, acrescente em `assuntos.yaml` o que alguém perguntaria sobre ela, com as palavras do texto oficial. Os sinônimos que a lei não usa vão em `tambem`.
+
 ## Critérios para uma regra entrar
 
 - Trata de gestão acadêmica no ensino superior privado brasileiro.

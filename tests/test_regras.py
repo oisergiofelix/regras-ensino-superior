@@ -12,6 +12,7 @@ from regras import (  # noqa: E402
     comparar, pendencias, publicar, validar_conjunto, validar_datas, validar_normas, validar_regra, verificar_arvore,
     resumo_do_artigo, termos_da_norma,
     LIMITE_PAGINA, grava_indices,
+    artigos_por_assunto, validar_assuntos, verificar_site,
 )
 
 HOJE = date(2026, 12, 21)
@@ -389,9 +390,10 @@ def test_publicar_gera_site_para_agentes(tmp_path):
     pagina = (saida / "normas/LEI-1-2000/art-2-a.md").read_text(encoding="utf-8")
     assert "Nenhuma mudança registrada" in pagina
     llms = (saida / "llms.txt").read_text(encoding="utf-8")
-    assert "- Cite o id." in llms and "RA-DOC-900" in llms and "arvore.json" in llms
-    assert "/normas/LEI-1-2000/indice.md" in llms and "/normas/DEC-1-2001/indice.md" not in llms
-    assert llms.index("## Regras") < llms.index("## Carga em lote")
+    assert "- Cite o id." in llms and "arvore.json" in llms
+    assert "/regras/docente/indice.md" in llms and "/assuntos.md" in llms and "RA-DOC-900" not in llms
+    assert "RA-DOC-900" in (saida / "regras/docente/indice.md").read_text(encoding="utf-8")
+    assert "/normas/LEI-1-2000/indice.md" in (saida / "normas/indice.md").read_text(encoding="utf-8")
 
     indice_md = (saida / "normas/LEI-1-2000/indice.md").read_text(encoding="utf-8")
     assert "## Título I. Das coisas" in indice_md and "/normas/LEI-1-2000/art-2-a.md" in indice_md
@@ -454,9 +456,8 @@ def test_termos_juntam_variantes():
 def test_indice_grande_e_dividido_em_partes(tmp_path):
     artigos = [{"ancora": f"art-{i}", "rotulo": f"Art. {i}", "localizacao": "Capítulo I. Geral",
                 "texto": f"**Art. {i}** " + "conteúdo " * 30} for i in range(1, 301)]
-    pasta = tmp_path / "LEI-1-2000"
-    pasta.mkdir()
-    grava_indices(Norma("x", {"id": "LEI-1-2000", "titulo": "Lei grande"}, "", artigos, {}), {}, pasta)
+    pasta = tmp_path / "normas" / "LEI-1-2000"
+    grava_indices(Norma("x", {"id": "LEI-1-2000", "titulo": "Lei grande"}, "", artigos, {}), {}, tmp_path)
     capa = (pasta / "indice.md").read_text(encoding="utf-8")
     partes = sorted(pasta.glob("indice-*.md"))
     assert len(partes) > 1 and "Art. 1 a Art. " in capa
@@ -468,3 +469,21 @@ def test_indice_grande_e_dividido_em_partes(tmp_path):
 def test_titulo_editorial_nao_vira_localizacao():
     corpo = '## Como ler o texto abaixo\n\nNota.\n\n<a id="art-1"></a>\n\n**Art. 1º** Texto.\n'
     assert artigos_do_texto(corpo)[0]["localizacao"] == ""
+
+
+def test_assunto_leva_ao_artigo_e_cobra_cobertura(tmp_path):
+    normas = carregar_normas(_raiz_exemplo(tmp_path))
+    lei = _norma(normas, "LEI-1-2000")
+    assunto = {"assunto": "Detalhes", "buscar": ["detalhe*"]}
+    [(_, por_norma)] = artigos_por_assunto([assunto], normas)
+    assert [(n.id, [a["ancora"] for a in arts]) for n, arts in por_norma] == [("LEI-1-2000", ["art-1"])]
+    assert not any("LEI-1-2000 tem artigos" in e for e in validar_assuntos([assunto], normas))
+    nada = validar_assuntos([{"assunto": "Nada", "buscar": ["xyzzy"]}], normas)
+    assert any("não casa" in e for e in nada) and any(f"{lei.id} tem artigos" in e for e in nada)
+
+
+def test_checagem_do_site_acha_link_quebrado_e_pagina_grande(tmp_path):
+    site = "https://oisergiofelix.github.io/regras-ensino-superior"
+    (tmp_path / "llms.txt").write_text(f"[x]({site}/nao-existe.md) " + "a" * 9000, encoding="utf-8")
+    erros = verificar_site(tmp_path)
+    assert any("o limite é" in e for e in erros) and any("nao-existe.md" in e for e in erros)
