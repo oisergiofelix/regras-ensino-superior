@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 59 já com texto no projeto e 82 planejadas. 80 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 60 já com texto no projeto e 81 planejadas. 79 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -47,7 +47,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
       - [Lei 12.881/2013, instituições comunitárias](leis/LEI-12881-2013.md) (lei; planejada; a conferir). Vem de: LDB
         - [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) (decreto; planejada; a conferir). Vem de: Lei 12.881
           - [Portaria MEC 71/2026, instituições comunitárias](portarias/PORT-MEC-71-2026.md) (portaria; planejada; a conferir). Vem de: Decreto 12.817
-      - [Decreto 5.626/2005, Libras](decretos/DEC-5626-2005.md) (decreto; planejada; a conferir). Vem de: LDB
+      - [Decreto 5.626/2005, Libras](decretos/DEC-5626-2005.md) (decreto; texto completo). Vem de: LDB
       - [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](decretos/DEC-9235-2017.md) (decreto; texto completo). Vem de: LDB, art. 9º, art. 46; Lei do Sinaes. Regras: RA-DOC-001, RA-DOC-002, RA-REG-001, RA-REG-002, RA-REG-003
         - [Portaria Normativa MEC 20/2017, processos de regulação da educação superior](portarias/PORT-MEC-20-2017.md) (portaria; planejada). Vem de: Decreto 9.235/2017; LDB; Lei do Sinaes; Lei da taxa de avaliação
         - [Portaria Normativa MEC 21/2017, sistema e-MEC](portarias/PORT-MEC-21-2017.md) (portaria; planejada; a conferir). Vem de: Decreto 9.235/2017
@@ -173,7 +173,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | 2 | [Lei 9.610/1998, direitos autorais](leis/LEI-9610-1998.md) | lei | Trabalho do professor | Constituição |
 | 2 | [Lei 14.540/2023, prevenção ao assédio sexual](leis/LEI-14540-2023.md) | lei | Leis gerais que também valem para a instituição | Constituição |
 | 2 | [Lei 15.211/2025, ECA Digital](leis/LEI-15211-2025.md) | lei | Leis gerais que também valem para a instituição | Constituição |
-| 3 | [Decreto 5.626/2005, Libras](decretos/DEC-5626-2005.md) | decreto | Educação | LDB |
 | 3 | [Decreto 12.686/2025, educação especial inclusiva](decretos/DEC-12686-2025.md) | decreto | Educação | LDB |
 | 3 | [Decreto 12.817/2026, instituições comunitárias](decretos/DEC-12817-2026.md) | decreto | Educação | Lei 12.881 |
 | 3 | [Decreto 13.173/2026, transição da nova jornada](decretos/DEC-13173-2026.md) | decreto | Trabalho do professor | CLT |
