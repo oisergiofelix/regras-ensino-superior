@@ -4,7 +4,7 @@
 
 Esta é a árvore das normas que a base cobre ou vai cobrir. Cada norma aparece embaixo da norma de onde vem, com o artigo, quando ele é conhecido. A [escada de normas](README.md) explica os degraus.
 
-São 141 normas: 48 já com texto no projeto e 93 planejadas. 91 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
+São 141 normas: 49 já com texto no projeto e 92 planejadas. 90 ainda não foram conferidas na fonte oficial e aparecem com a marca "a conferir".
 
 Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o tipo, o estado da extração (texto completo, trecho ou planejada) e a situação; "Vem de" diz de qual norma e artigo ela deriva; "Regras" lista as regras da base que citam a norma. Uma norma que deriva de mais de uma aparece embaixo da primeira, e as outras ficam em "Vem de".
 
@@ -18,7 +18,7 @@ Como ler cada linha: o nome leva ao arquivo da norma; entre parênteses vêm o t
     - [Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional](leis/LEI-9394-1996.md) (lei; texto completo). Vem de: Constituição, art. 22, art. 205. Regras: RA-REG-002
       - [Decreto-Lei 715/1969, abono de faltas do reservista](leis/DEL-715-1969.md) (decreto-lei; planejada; a conferir). Vem de: LDB
       - [Decreto-Lei 1.044/1969, exercícios domiciliares por condição de saúde](leis/DEL-1044-1969.md) (decreto-lei; planejada; a conferir). Vem de: LDB
-      - [Lei 6.202/1975, exercícios domiciliares da estudante gestante](leis/LEI-6202-1975.md) (lei; planejada; a conferir). Vem de: LDB
+      - [Lei 6.202/1975, exercícios domiciliares da estudante gestante](leis/LEI-6202-1975.md) (lei; texto completo). Vem de: LDB
       - [Lei 9.536/1997, transferência ex officio](leis/LEI-9536-1997.md) (lei; planejada; a conferir). Vem de: LDB
       - [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](leis/LEI-10861-2004.md) (lei; texto completo). Vem de: LDB, art. 9º. Regras: RA-AVA-001, RA-AVA-002, RA-AVA-003, RA-AVA-004, RA-AVA-005
         - [Lei 15.527/2026, Enamed](leis/LEI-15527-2026.md) (lei; planejada; a conferir). Vem de: Lei do Sinaes
@@ -165,7 +165,6 @@ Em ordem de degrau. Ao extrair uma norma, os filhos que ela revela entram aqui c
 | --- | --- | --- | --- | --- |
 | 2 | [Decreto-Lei 715/1969, abono de faltas do reservista](leis/DEL-715-1969.md) | decreto-lei | Educação | LDB |
 | 2 | [Decreto-Lei 1.044/1969, exercícios domiciliares por condição de saúde](leis/DEL-1044-1969.md) | decreto-lei | Educação | LDB |
-| 2 | [Lei 6.202/1975, exercícios domiciliares da estudante gestante](leis/LEI-6202-1975.md) | lei | Educação | LDB |
 | 2 | [Lei 9.536/1997, transferência ex officio](leis/LEI-9536-1997.md) | lei | Educação | LDB |
 | 2 | [Lei 12.871/2013, autorização de cursos de Medicina](leis/LEI-12871-2013.md) | lei | Educação | LDB |
 | 2 | [Lei 13.796/2019, prova alternativa por motivo religioso](leis/LEI-13796-2019.md) | lei | Educação | LDB |

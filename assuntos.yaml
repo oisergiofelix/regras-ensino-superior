@@ -191,3 +191,7 @@
   tambem: [DCN de Medicina]
   buscar: [Curso de Graduação em Medicina deve ser ofertado]
   normas: [RES-CNE-CES-3-2025]
+- assunto: Estudante gestante
+  tambem: [licença-maternidade de aluna]
+  buscar: [estudante em estado de gravidez]
+  normas: [LEI-6202-1975]
