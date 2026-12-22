@@ -6,6 +6,9 @@ enunciado: >-
   Para ser universidade, a instituição precisa ter ao menos um terço do corpo docente
   com mestrado ou doutorado e ao menos um terço em regime de tempo integral.
 fontes:
+  - titulo: Decreto 9.235/2017, arts. 17 e 93
+    url: https://planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm
+    tipo: norma
   - titulo: Lei 9.394/1996 (LDB), art. 52
     url: https://www.planalto.gov.br/ccivil_03/leis/l9394.htm
     tipo: norma
@@ -27,6 +30,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Relaciona os pisos da LDB ao recredenciamento e à definição de tempo integral.
+  - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
 ---
@@ -42,3 +48,7 @@ Universidades particulares precisam manter esses percentuais para não perder a 
 ## Em aberto
 
 Como o percentual é calculado (por pessoa ou por vínculo, e em qual data de referência) deve ser conferido nas normas de supervisão da SERES.
+
+## Base legal
+
+Para o recredenciamento como universidade, o art. 17, I e II, do Decreto 9.235/2017 exige os dois pisos. O art. 93, parágrafo único, define o regime integral na mesma instituição.

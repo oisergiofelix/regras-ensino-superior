@@ -7,6 +7,9 @@ enunciado: >-
   casos de supressão de disciplina, turma ou curso, de queda no número de alunos, ou a
   pedido do próprio professor. O valor da hora-aula nunca pode ser reduzido.
 fontes:
+  - titulo: CLT, arts. 611, 613 e 614
+    url: https://planalto.gov.br/ccivil_03/decreto-lei/del5452.htm
+    tipo: norma
   - titulo: Convenção Coletiva SinproSP, Fepesp e Semesp 2024, cláusula 34
     url: https://sinprosp.org.br/pdf/137
     tipo: norma
@@ -25,6 +28,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Distingue a base legal da negociação coletiva da condição prevista na convenção de 2024.
+  - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
 ---
@@ -36,3 +42,7 @@ Qualquer alteração na carga precisa de acordo escrito entre as partes. Fora da
 ## Na prática
 
 Atribuir carga a um professor cria um compromisso que dura além do semestre. Decisões de atribuição precisam considerar se aquela carga vai existir no semestre seguinte.
+
+## Base legal
+
+O art. 611 da CLT delimita a aplicação da convenção às categorias representadas. O art. 613, II e III, exige a indicação do prazo e das categorias abrangidas. O art. 614, § 3º, veda a ultratividade. A condição descrita nesta regra histórica vem da cláusula da convenção paulista de 2024 citada acima.

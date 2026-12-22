@@ -8,6 +8,9 @@ enunciado: >-
   didático-pedagógica, 40 para corpo docente e tutorial e 30 para infraestrutura. Na
   autorização, são 40, 20 e 40.
 fontes:
+  - titulo: Lei 10.861/2004, art. 4º
+    url: https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm
+    tipo: norma
   - titulo: Instrumento de Avaliação de Cursos de Graduação, reconhecimento e renovação (INEP, 2017)
     url: https://dibib.ufsj.edu.br/wordpress/wp-content/uploads/Instrumento-de-Avaliacao-MEC-2017.pdf
     tipo: oficial
@@ -29,6 +32,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: alteracao
+    descricao: Identifica o fundamento da avaliação na Lei do Sinaes e preserva a fonte específica da regra.
+  - data: '2026-12-21'
     tipo: criacao
     descricao: Regra criada na V1 a partir das fontes listadas.
 ---
@@ -49,3 +55,7 @@ Na autorização, o curso ainda não tem docentes atuando, e o peso do corpo doc
 ## Em aberto
 
 O INEP está revisando os instrumentos (ver RA-AVA-005). Os pesos podem mudar quando os novos instrumentos forem publicados.
+
+## Base legal
+
+O art. 4º da Lei 10.861/2004 inclui o perfil do corpo docente na avaliação de cursos. Os pesos de cada dimensão vêm do instrumento de avaliação.
