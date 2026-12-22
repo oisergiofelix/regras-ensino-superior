@@ -33,6 +33,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Inclui o PNE 2014 como contexto histórico, sem alterar a fonte vigente da exigência.
   - data: '2026-12-21'
@@ -54,3 +57,9 @@ A extensão passa a ser parte da carga do curso, e não atividade complementar. 
 ## Base legal
 
 O art. 1º da Lei 9.131/1995 deu nova redação ao art. 9º, § 2º, alínea c, da Lei 4.024/1961. Ele atribui à Câmara de Educação Superior a deliberação sobre as diretrizes curriculares propostas pelo MEC para a graduação. O mínimo de 10% vem do art. 4º da Resolução CNE/CES 7/2018.
+
+Texto no projeto:
+
+- [Lei 9.131/1995](../../normas/leis/LEI-9131-1995.md), art. [1º](../../normas/leis/LEI-9131-1995.md#art-1)
+- [Resolução CNE/CES 7/2018](../../normas/resolucoes/RES-CNE-CES-7-2018.md), arts. [4º](../../normas/resolucoes/RES-CNE-CES-7-2018.md#art-4) e [6º](../../normas/resolucoes/RES-CNE-CES-7-2018.md#art-6)
+- [Lei 13.005/2014](../../normas/leis/LEI-13005-2014.md), art. [1º](../../normas/leis/LEI-13005-2014.md#art-1)

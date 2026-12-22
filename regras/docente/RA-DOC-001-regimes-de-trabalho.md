@@ -28,6 +28,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Confirma o tempo integral na mesma instituição e separa os critérios ainda pendentes.
   - data: '2026-12-21'
@@ -56,3 +59,9 @@ O regime entra nos pisos de universidade e centro universitário, na composiçã
 ## Em aberto
 
 Conferir os critérios de tempo parcial e horista no manual do Censo. O art. 93 não prevê a exceção de jornada por acordo coletivo mencionada pela coluna.
+
+## Base legal
+
+Texto no projeto:
+
+- [Decreto 9.235/2017](../../normas/decretos/DEC-9235-2017.md), art. [93](../../normas/decretos/DEC-9235-2017.md#art-93)

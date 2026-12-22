@@ -25,6 +25,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Distingue autorização prévia e criação de cursos por ato próprio e corrige o início da vigência.
   - data: '2026-12-21'
@@ -45,3 +48,9 @@ A Secretaria de Regulação e Supervisão da Educação Superior (SERES), do MEC
 Faculdades precisam de autorização prévia do MEC para ofertar cursos de graduação (art. 39). Universidades e centros universitários podem criar cursos por ato próprio nos limites de sua autonomia e devem comunicá-los à SERES (art. 40). Direito, Medicina, Odontologia, Psicologia e Enfermagem exigem autorização do MEC também nessas instituições (art. 41).
 
 A autonomia para criar o curso não dispensa o reconhecimento. O art. 45 trata da validade nacional dos diplomas e o art. 49 disciplina o reconhecimento e sua renovação.
+
+## Base legal
+
+Texto no projeto:
+
+- [Decreto 9.235/2017](../../normas/decretos/DEC-9235-2017.md), arts. [1º](../../normas/decretos/DEC-9235-2017.md#art-1), [2º](../../normas/decretos/DEC-9235-2017.md#art-2), [5º](../../normas/decretos/DEC-9235-2017.md#art-5), [6º](../../normas/decretos/DEC-9235-2017.md#art-6), [7º](../../normas/decretos/DEC-9235-2017.md#art-7), [8º](../../normas/decretos/DEC-9235-2017.md#art-8), [10](../../normas/decretos/DEC-9235-2017.md#art-10), [39](../../normas/decretos/DEC-9235-2017.md#art-39), [40](../../normas/decretos/DEC-9235-2017.md#art-40), [41](../../normas/decretos/DEC-9235-2017.md#art-41), [45](../../normas/decretos/DEC-9235-2017.md#art-45), [49](../../normas/decretos/DEC-9235-2017.md#art-49) e [108](../../normas/decretos/DEC-9235-2017.md#art-108)

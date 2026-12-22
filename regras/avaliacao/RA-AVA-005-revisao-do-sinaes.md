@@ -37,6 +37,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Identifica o fundamento da avaliação na Lei do Sinaes e preserva a fonte específica da regra.
   - data: '2026-12-21'
@@ -63,3 +66,7 @@ Até 21/12/2026 não foi encontrada a publicação oficial dos novos instrumento
 ## Base legal
 
 O art. 4º da Lei 10.861/2004 inclui o perfil do corpo docente na avaliação de cursos. O art. 6º trata da coordenação pela CONAES e o art. 8º atribui a execução ao INEP. A revisão dos instrumentos está documentada nas consultas e nos atos citados acima.
+
+Texto no projeto:
+
+- [Lei 10.861/2004](../../normas/leis/LEI-10861-2004.md), arts. [4º](../../normas/leis/LEI-10861-2004.md#art-4), [6º](../../normas/leis/LEI-10861-2004.md#art-6) e [8º](../../normas/leis/LEI-10861-2004.md#art-8)

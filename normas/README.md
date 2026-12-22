@@ -35,9 +35,9 @@ Abaixo de tudo isso estão os documentos de cada instituição, como estatuto, r
 
 A escada mostra os degraus. A [árvore de normas](ARVORE.md) mostra as normas uma a uma, cada uma embaixo da norma de onde vem, separadas por ramo: educação, trabalho do professor, acesso e financiamento do aluno, relação com o aluno como consumidor e leis gerais que também valem para a instituição. Ela serve de roteiro: diz o que já tem texto no projeto, o que está planejado e o que falta conferir na fonte oficial.
 
-Hoje têm texto no projeto a [Constituição](constituicao/CF-1988.md), em trecho, e a [LDB](leis/LEI-9394-1996.md), completa e com [histórico desde 1996](leis/LEI-9394-1996-historico.md). As demais normas da árvore têm um arquivo curto, com o cabeçalho, o que a norma faz e o que extrair dela.
+A maior parte das normas da árvore já tem texto no projeto, completo ou em trecho. A [LDB](leis/LEI-9394-1996.md), com [histórico desde 1996](leis/LEI-9394-1996-historico.md), é o modelo das demais. As que ainda estão planejadas têm um arquivo curto, com o cabeçalho, o que a norma faz e o que extrair dela.
 
-As regras [RA-DOC-001](../regras/docente/RA-DOC-001-regimes-de-trabalho.md) e [RA-DOC-002](../regras/docente/RA-DOC-002-regime-nao-e-forma-de-pagamento.md), sobre regime de trabalho do docente, ainda se apoiam só em fonte secundária. A norma de origem delas está por conferir e por isso não aparecem na árvore.
+Cada regra aponta, na seção "Base legal", para os artigos e fichas desta pasta que a sustentam. A regra [RA-DOC-001](../regras/docente/RA-DOC-001-regimes-de-trabalho.md), sobre regime de trabalho do docente, ainda está a confirmar: os critérios de tempo parcial e de horista vêm de fonte secundária.
 
 ## Como ler esta pasta
 

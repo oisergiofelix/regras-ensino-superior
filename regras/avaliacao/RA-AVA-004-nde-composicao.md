@@ -31,6 +31,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Identifica o fundamento da avaliação na Lei do Sinaes e preserva a fonte específica da regra.
   - data: '2026-12-21'
@@ -60,3 +63,8 @@ Para cada curso, a instituição precisa manter um núcleo de docentes titulados
 ## Base legal
 
 O art. 6º, I, atribui à CONAES a proposta e a avaliação dos mecanismos de avaliação. A composição do NDE vem da Resolução CONAES 1/2010.
+
+Texto no projeto:
+
+- [Lei 10.861/2004](../../normas/leis/LEI-10861-2004.md), art. [6º](../../normas/leis/LEI-10861-2004.md#art-6)
+- [Resolução CONAES 1/2010](../../normas/resolucoes/RES-CONAES-1-2010.md)

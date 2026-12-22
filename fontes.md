@@ -1,18 +1,47 @@
 # Fontes
 
-Todas as fontes citadas nas regras e nos temas. Normas e documentos oficiais primeiro.
+As normas com arquivo na base e as fontes citadas nas regras e nos temas. Normas e documentos oficiais primeiro.
 
 ## Normas
 
-- [Constituição Federal de 1988](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)
-- [Lei 9.394/1996, LDB, texto compilado](https://www.planalto.gov.br/ccivil_03/leis/l9394.htm)
+Uma linha por norma com arquivo na base, na ordem da escada. O link do título leva à fonte externa.
+
+- [Constituição Federal de 1988](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm), [no projeto](normas/constituicao/CF-1988.md): trecho
+- [Lei Complementar 187/2021, certificação das entidades beneficentes](https://planalto.gov.br/ccivil_03/leis/lcp/lcp187.htm), [no projeto](normas/leis/LCP-187-2021.md): trecho
+- [Lei 8.078/1990, Código de Defesa do Consumidor](https://planalto.gov.br/ccivil_03/leis/l8078compilado.htm), [no projeto](normas/leis/LEI-8078-1990.md): trecho
+- [Lei 9.131/1995, Conselho Nacional de Educação](https://planalto.gov.br/ccivil_03/leis/l9131.htm), [no projeto](normas/leis/LEI-9131-1995.md): texto completo
+- [Lei 9.394/1996, Lei de Diretrizes e Bases da Educação Nacional](https://www.planalto.gov.br/ccivil_03/leis/l9394.htm), [no projeto](normas/leis/LEI-9394-1996.md): texto completo
+- [Lei 9.870/1999, valor das anuidades escolares](https://planalto.gov.br/ccivil_03/leis/l9870.htm), [no projeto](normas/leis/LEI-9870-1999.md): texto completo
+- [Lei 10.260/2001, Fundo de Financiamento Estudantil](https://planalto.gov.br/ccivil_03/leis/leis_2001/l10260.htm), [no projeto](normas/leis/LEI-10260-2001.md): texto completo
+- [Lei 10.861/2004, Sistema Nacional de Avaliação da Educação Superior](https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.861.htm), [no projeto](normas/leis/LEI-10861-2004.md): texto completo
+- [Lei 10.870/2004, Taxa de Avaliação in loco](https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.870.htm), [no projeto](normas/leis/LEI-10870-2004.md): texto completo
+- [Lei 11.096/2005, Programa Universidade para Todos](https://planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11096.htm), [no projeto](normas/leis/LEI-11096-2005.md): texto completo
+- [Lei 11.788/2008, estágio de estudantes](https://planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm), [no projeto](normas/leis/LEI-11788-2008.md): trecho
+- [Lei 13.005/2014, Plano Nacional de Educação 2014-2024](https://planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13005.htm), [no projeto](normas/leis/LEI-13005-2014.md): trecho
+- [Lei 13.146/2015, Estatuto da Pessoa com Deficiência](https://planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm), [no projeto](normas/leis/LEI-13146-2015.md): trecho
+- [Lei 13.709/2018, Lei Geral de Proteção de Dados Pessoais](https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm), [no projeto](normas/leis/LEI-13709-2018.md): trecho
+- [Lei 15.388/2026, Plano Nacional de Educação 2026-2036](https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15388.htm), [no projeto](normas/leis/LEI-15388-2026.md): trecho
+- [Decreto-Lei 5.452/1943, Consolidação das Leis do Trabalho](https://planalto.gov.br/ccivil_03/decreto-lei/del5452.htm), [no projeto](normas/leis/DEL-5452-1943.md): trecho
+- [Decreto 9.235/2017, regulação, supervisão e avaliação da educação superior](https://planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm), [no projeto](normas/decretos/DEC-9235-2017.md): texto completo
+- [Decreto 12.456/2025, educação a distância na graduação](https://planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12456.htm), [no projeto](normas/decretos/DEC-12456-2025.md): texto completo
+- [Resolução CONAES 1/2010, Núcleo Docente Estruturante](https://mecnormas.mec.gov.br/pesquisa/detalhar/4625), [no projeto](normas/resolucoes/RES-CONAES-1-2010.md): texto completo
+- [Resolução CNE/CES 7/2018, diretrizes da extensão na educação superior](https://www.gov.br/mec/pt-br/cne/pdf/resolucoes-do-cne/ces/2018/rces007_18.pdf), [no projeto](normas/resolucoes/RES-CNE-CES-7-2018.md): texto completo
+- [Portaria MEC 1.383/2017, indicadores do instrumento de avaliação de cursos](https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=01%2F11%2F2017&jornal=1&pagina=15), [no projeto](normas/portarias/PORT-MEC-1383-2017.md): texto completo
+- [Portaria MEC 378/2025, formatos de oferta dos cursos de graduação](https://mecnormas.mec.gov.br/pesquisa/detalhar/2000), [no projeto](normas/portarias/PORT-MEC-378-2025.md): texto completo
+- [Portaria MEC 381/2025, transição para o marco da educação a distância](https://mecnormas.mec.gov.br/pesquisa/detalhar/4599), [no projeto](normas/portarias/PORT-MEC-381-2025.md): texto completo
+- [Portaria MEC 506/2025, regulamentação da educação a distância na graduação](https://mecnormas.mec.gov.br/pesquisa/detalhar/5186), [no projeto](normas/portarias/PORT-MEC-506-2025.md): só a ficha
+- [Instrumento de avaliação de cursos de graduação, reconhecimento e renovação de reconhecimento (INEP, 2017)](https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/avaliacao-in-loco/instrumentos-de-avaliacao/2017), [no projeto](normas/instrumentos/INST-INEP-CURSOS-2017.md): só a ficha
+- [Nota técnica do INEP sobre o cálculo do CPC 2023](https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2023/nota_tecnica_n_19_2024_cei_cggi_daes_inep_metodologia_utilizada_no_calculo_do_cpc_referente_ao_ano_de_2023.pdf), [no projeto](normas/instrumentos/NT-INEP-CPC-2023.md): só a ficha
+- [Nota técnica do INEP sobre o cálculo do CPC (2019)](https://download.inep.gov.br/educacao_superior/enade/notas_tecnicas/2019/NOTA_TECNICA_N_58-2020_CGCQES-DAES_Metodologia_de_calculo_do_CPC_2019.pdf), [no projeto](normas/instrumentos/NT-INEP-CPC-2019.md): só a ficha
+- [Convenção coletiva SinproSP, Fepesp e Semesp 2024](https://sinprosp.org.br/pdf/137), [no projeto](normas/convencoes/SP/CCT-SP-SINPROSP-SEMESP-2024.md): só a ficha
+
+Outras cópias citadas nas regras e nos textos:
+
 - [Lei 9.394/1996, LDB, publicação original](https://www2.camara.leg.br/legin/fed/lei/1996/lei-9394-20-dezembro-1996-362578-publicacaooriginal-1-pl.html)
-- [Decreto 9.235/2017, regulação, supervisão e avaliação](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm)
 - [Decreto 12.456/2025, educação a distância](https://legis.senado.leg.br/norma/40844510/publicacao/40845168)
 - [Portaria MEC 1.383/2017, instrumento de autorização](https://abmes.org.br/public/arquivos/legislacoes/Port-MEC-1383-2017-10-31.pdf)
 - [Resolução CONAES 1/2010, NDE](https://deg.unb.br/wp-content/uploads/resolucao_conaes_1_2010_nucleo_docente.pdf)
 - [Resolução CNE/CES 7/2018, extensão](https://www.icex.ufmg.br/icex_novo/wp-content/uploads/2022/08/DOU_-_Principios_e_Diretrizes_da_Extensao.pdf)
-- [Convenção Coletiva SinproSP, Fepesp e Semesp 2024](https://sinprosp.org.br/pdf/137)
 
 ## Documentos oficiais
 
@@ -51,5 +80,6 @@ Todas as fontes citadas nas regras e nos temas. Normas e documentos oficiais pri
 - [EQAR, revisão das ESG](https://www.azvo.hr/wp-azvo-files/uploads/2025/11/Aleksandar-Susnjar_EQAR-1.pdf)
 - [Advance HE, Professional Standards Framework 2023](https://www.advance-he.ac.uk/teaching-learning/professional-standards-framework)
 - [Advance HE, Fellowship](https://advance-he.ac.uk/fellowship-0)
+- [AAUP, dados sobre docentes](https://data.aaup.org)
 - [AACRAO, grade horária](https://www.aacrao.org/resources/newsletters-blogs/aacrao-connect/article/3-ways-to-optimize-your-course-schedule-with-actionable-analytics)
 - [Coursedog, pesquisa da AACRAO sobre grade horária](https://coursedog.com/blog/5-insights-on-the-state-of-scheduling-in-higher-education)

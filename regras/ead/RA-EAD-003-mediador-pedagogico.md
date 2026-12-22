@@ -31,6 +31,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Corrige os profissionais mencionados na obrigação de informar o Censo. Ajusta a vigência à publicação.
   - data: '2026-12-21'
@@ -56,3 +59,9 @@ Instituições precisam decidir como contratam mediadores e em qual categoria os
 ## Em aberto
 
 Os requisitos de formação do mediador e o enquadramento trabalhista devem ser conferidos nas portarias e na jurisprudência.
+
+## Base legal
+
+Texto no projeto:
+
+- [Decreto 12.456/2025](../../normas/decretos/DEC-12456-2025.md), arts. [19](../../normas/decretos/DEC-12456-2025.md#art-19), [20](../../normas/decretos/DEC-12456-2025.md#art-20), [21](../../normas/decretos/DEC-12456-2025.md#art-21), [22](../../normas/decretos/DEC-12456-2025.md#art-22) e [45](../../normas/decretos/DEC-12456-2025.md#art-45)

@@ -25,6 +25,9 @@ atualizado_em: '2026-12-21'
 conferido_em: '2026-12-21'
 historico:
   - data: '2026-12-21'
+    tipo: texto
+    descricao: Base legal ganhou links para os textos e as fichas em normas/.
+  - data: '2026-12-21'
     tipo: alteracao
     descricao: Corrige a vigência e delimita o recredenciamento e as exceções à autonomia.
   - data: '2026-12-21'
@@ -43,3 +46,9 @@ O mesmo artigo traz requisitos institucionais, como cursos de graduação reconh
 ## Na prática
 
 A instituição privada começa como faculdade e muda de organização acadêmica no recredenciamento (art. 15, §§ 1º e 2º). Para calcular o quinto em tempo integral, aplica-se o art. 93, parágrafo único. A autonomia para criar cursos tem as exceções do art. 41, conforme o art. 40.
+
+## Base legal
+
+Texto no projeto:
+
+- [Decreto 9.235/2017](../../normas/decretos/DEC-9235-2017.md), arts. [15](../../normas/decretos/DEC-9235-2017.md#art-15), [16](../../normas/decretos/DEC-9235-2017.md#art-16), [40](../../normas/decretos/DEC-9235-2017.md#art-40), [41](../../normas/decretos/DEC-9235-2017.md#art-41), [93](../../normas/decretos/DEC-9235-2017.md#art-93) e [108](../../normas/decretos/DEC-9235-2017.md#art-108)
