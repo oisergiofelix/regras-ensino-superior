@@ -1,118 +1,113 @@
 # Regras Abertas do Ensino Superior
 
-Base pública e estruturada das regras que governam a gestão acadêmica no ensino superior privado brasileiro: regulação e avaliação do MEC e do INEP, exigências sobre o corpo docente, regras trabalhistas do professor, planejamento da oferta e seleção de docentes.
+**As regras do ensino superior privado no Brasil, cada uma com o artigo de lei, a vigência e a data em que foi conferida.** Para pessoas, sistemas e agentes de IA.
 
-Cada regra é um arquivo em markdown com fonte, vigência, escopo e histórico próprio. Pessoas e sistemas conseguem consultar, citar e verificar o que vale hoje, desde quando e quando foi conferido pela última vez.
+[**Abrir o site**](https://oisergiofelix.github.io/regras-ensino-superior/) · [Roadmap](https://oisergiofelix.github.io/regras-ensino-superior/roadmap.html) · [Para agentes (llms.txt)](https://oisergiofelix.github.io/regras-ensino-superior/llms.txt) · [Como a base funciona](COMO-FUNCIONA.md) · [Contribuir](CONTRIBUTING.md)
 
-Serve para quem constrói produto para instituições de ensino, para quem opera coordenação de curso, planejamento acadêmico ou recrutamento docente, e para agentes de IA que precisam responder com base na norma, não na memória.
+[![Validar](https://github.com/oisergiofelix/regras-ensino-superior/actions/workflows/validar.yml/badge.svg)](https://github.com/oisergiofelix/regras-ensino-superior/actions/workflows/validar.yml)
+[![Publicar](https://github.com/oisergiofelix/regras-ensino-superior/actions/workflows/publicar.yml/badge.svg)](https://github.com/oisergiofelix/regras-ensino-superior/actions/workflows/publicar.yml)
 
-Para entender de onde vêm as regras, comece por [normas/](normas/README.md): ela mostra a escada que vai da Constituição aos documentos do INEP e traz o texto das normas, inteiro ou em trecho, como a LDB completa, com o histórico de cada artigo desde 1996. A [árvore de normas](normas/ARVORE.md) põe cada norma embaixo da norma de onde vem e serve de roteiro do que falta extrair.
+[![Página inicial do projeto, com a busca de regras](docs/imagens/pagina-inicial.png)](https://oisergiofelix.github.io/regras-ensino-superior/)
 
-Não é parecer jurídico e não substitui a leitura da norma. Também não traz opinião sobre política educacional nem dados de nenhuma instituição específica.
+## Para que serve
 
-## Escopo
+Achar a lei é fácil. Difícil é saber se ela ainda vale e de onde vem cada exigência: portarias mudam em partes, e muita exigência repetida no setor vem do instrumento de avaliação, não da lei.
 
-- Instituições privadas de ensino superior do sistema federal de ensino: faculdades, centros universitários e universidades particulares.
-- Cursos de graduação, nos formatos presencial, semipresencial e a distância.
-- Regras trabalhistas tomadas da convenção coletiva de São Paulo como referência. Outros estados entram em versões seguintes.
+| se você é | a base ajuda a |
+| --- | --- |
+| produto e tecnologia | transformar regra em requisito, com o artigo citado, antes de programar |
+| regulação | conferir se a exigência ainda vale antes do próximo processo no MEC |
+| gestão acadêmica | separar o que é lei do que é indicador de avaliação ao montar o quadro docente |
 
-Fora do escopo por enquanto: instituições públicas, sistemas estaduais de ensino, pós-graduação stricto sensu e educação básica.
+Cobre regulação e avaliação do MEC e do INEP, corpo docente, regras trabalhistas do professor (com a convenção de São Paulo como referência) e educação a distância. Não é parecer jurídico, não substitui a leitura da norma e não traz dados de nenhuma instituição.
 
-## Como consultar
+## Busque uma regra
+
+Cada resultado mostra a base legal, a fonte, desde quando vale, quando foi conferida e a confiança.
+
+![Busca por "síncrona": aparece a regra do limite de 70 estudantes, com base legal e data de conferência](docs/imagens/busca.png)
+
+## Veja de onde vem cada exigência
+
+As normas formam uma árvore, da Constituição aos documentos do INEP. O [roadmap](https://oisergiofelix.github.io/regras-ensino-superior/roadmap.html) mostra o que já está documentado e o que falta.
+
+[![Árvore de normas no roadmap, com o estado de cada uma](docs/imagens/roadmap.png)](https://oisergiofelix.github.io/regras-ensino-superior/roadmap.html)
+
+## Use com um agente de IA
+
+Cole no assistente que você usa:
+
+```
+Use a base em https://oisergiofelix.github.io/regras-ensino-superior/llms.txt como fonte.
+Cite o id da regra e o artigo da lei, e diga se a regra vale hoje.
+
+Pergunta: quantos estudantes pode ter uma atividade síncrona mediada num curso a distância?
+```
+
+O agente lê só o que a pergunta pede:
+
+```mermaid
+flowchart LR
+    M["llms.txt<br>mapa curto"] --> R["índice do tema"] --> G["regra"] --> A["artigo de lei"]
+    M --> S["assuntos<br>ex.: transferência"] --> A
+    M --> N["índice de cada norma<br>artigos e termos"] --> A
+```
+
+## Outras formas de consultar
 
 | quero | onde |
 | --- | --- |
-| entender de onde vêm as regras | [normas/](normas/README.md), começando pela escada de normas, e a [árvore de normas](normas/ARVORE.md) |
-| ler o texto de uma norma | [normas/](normas/README.md), uma pasta por tipo de norma, com o histórico ao lado quando houver |
-| ler sobre um assunto | [temas/](temas/), na ordem numérica |
-| achar uma regra | [regras/](regras/), uma pasta por tema |
-| consultar com um agente de IA | [llms.txt](https://oisergiofelix.github.io/regras-ensino-superior/llms.txt), o ponto de entrada para agentes |
-| consumir as regras por sistema | [regras.json](https://oisergiofelix.github.io/regras-ensino-superior/regras.json) |
-| ir de um assunto ao artigo de lei | [Assuntos](https://oisergiofelix.github.io/regras-ensino-superior/assuntos.md) |
-| ler as leis artigo por artigo | o índice de cada norma, como o da [LDB](https://oisergiofelix.github.io/regras-ensino-superior/normas/LEI-9394-1996/indice.md), e a página de cada artigo, como [LDB, art. 47](https://oisergiofelix.github.io/regras-ensino-superior/normas/LEI-9394-1996/art-47.md) |
-| consumir as leis por sistema | o catálogo [normas.json](https://oisergiofelix.github.io/regras-ensino-superior/normas.json), com o link do JSON de cada norma |
-| explorar as normas por ramo e acompanhar o que falta documentar | [Roadmap](https://oisergiofelix.github.io/regras-ensino-superior/roadmap.html) |
-| ver a árvore de normas por sistema | [arvore.json](https://oisergiofelix.github.io/regras-ensino-superior/arvore.json) |
-| ver o que mudou e quando | [historico.json](https://oisergiofelix.github.io/regras-ensino-superior/historico.json) ou o histórico de cada regra |
-| entender um termo | [glossario.md](glossario.md) |
-| ver todas as fontes | [fontes.md](fontes.md) |
-
-O site do projeto, em https://oisergiofelix.github.io/regras-ensino-superior, é gerado a cada mudança aprovada. Ele publica os índices em JSON e em markdown, o llms.txt, uma página por artigo de lei e todos os textos em markdown, nos mesmos caminhos do repositório. O repositório guarda só o markdown, que é a fonte de verdade.
+| ler as regras aqui no GitHub | [regras/](regras/), uma pasta por tema |
+| ler por assunto do setor | [temas/](temas/), na ordem numérica |
+| entender de onde vêm as regras | [normas/](normas/README.md), com a [árvore de normas](normas/ARVORE.md) |
+| ir de um assunto ao artigo de lei | [assuntos](https://oisergiofelix.github.io/regras-ensino-superior/assuntos.md) |
+| ler um artigo, com o histórico ao lado | por exemplo [LDB, art. 47](https://oisergiofelix.github.io/regras-ensino-superior/normas/LEI-9394-1996/art-47.md) |
+| carregar as regras num sistema | [regras.json](https://oisergiofelix.github.io/regras-ensino-superior/regras.json) ou o [índice enxuto](https://oisergiofelix.github.io/regras-ensino-superior/indice.json) |
+| carregar as leis num sistema | [normas.json](https://oisergiofelix.github.io/regras-ensino-superior/normas.json), com o link do JSON de cada norma |
+| carregar a árvore de normas | [arvore.json](https://oisergiofelix.github.io/regras-ensino-superior/arvore.json) |
+| ver o que mudou e quando | [historico.json](https://oisergiofelix.github.io/regras-ensino-superior/historico.json) |
+| entender um termo ou conferir as fontes | [glossario.md](glossario.md) e [fontes.md](fontes.md) |
 
 ## Uma regra por dentro
 
+Cada regra é um arquivo em markdown. O cabeçalho é lido por máquina e o texto explica o que muda na prática.
+
 ```yaml
----
 id: RA-REG-003
 titulo: Centro universitário precisa de 1/5 do corpo docente em tempo integral e 1/3 de mestres ou doutores
-tema: regulacao
-enunciado: >-
-  Para ser credenciada ou recredenciada como centro universitário, a instituição privada
-  precisa ter ao menos um quinto do corpo docente em tempo integral e ao menos um terço
-  com mestrado ou doutorado.
 fontes:
   - titulo: Decreto 9.235/2017, art. 16
     url: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d9235.htm
     tipo: norma
-vigente_desde: '2017-12-15'      # data da norma de origem
-vigente_ate: null                # preenchido quando a regra deixa de valer
-escopo:
-  organizacao: [centro_universitario]
-  uf: [todas]
-  modalidade: [todas]
-  nivel: [graduacao]
+vigente_desde: '2017-12-15'
 status: vigente
 confianca: alta
-relacionadas: [RA-REG-002, RA-DOC-001]
-criado_em: '2026-12-21'          # quando a regra entrou na base
-atualizado_em: '2026-12-21'      # última mudança no conteúdo
-conferido_em: '2026-12-21'       # última vez que a fonte foi aberta
-historico:
-  - data: '2026-12-21'
-    tipo: criacao
-    descricao: Regra criada na V1 a partir das fontes listadas.
----
+conferido_em: '2026-12-21'
 ```
 
-Abaixo do cabeçalho vem a explicação: o que diz, detalhes, o que muda na prática e o que está em aberto.
-
-## Datas
-
-Há dois grupos de data, e eles não se confundem. `vigente_desde` e `vigente_ate` dizem quando a regra vale no mundo. `criado_em`, `atualizado_em` e `conferido_em` dizem quando a regra entrou aqui, quando mudou e quando alguém abriu a fonte pela última vez.
-
-As datas da base saem do `historico` de cada regra, que guarda todas as mudanças da mais recente para a mais antiga e nunca perde linhas. A verificação automática confere se as três datas batem com ele. A tabela completa está em [CONTRIBUTING.md](CONTRIBUTING.md#o-histórico-e-as-datas).
-
-## Como a base funciona
-
-O que entra, o que cada status e nível de confiança significam, o que o sistema cobra e o que depende de revisão estão em [COMO-FUNCIONA.md](COMO-FUNCIONA.md).
+`vigente_desde` diz quando a regra vale no mundo, e `conferido_em` diz quando alguém abriu a fonte pela última vez. Os status, os níveis de confiança e o que o sistema cobra estão em [Como a base funciona](COMO-FUNCIONA.md).
 
 ## Contribuir
 
-Pull requests são bem-vindos, inclusive feitos direto pelo navegador. Toda mudança passa por uma verificação automática, que lista o que mudou em cada regra e barra o que quebra as regras da base, e só entra com aprovação do mantenedor. O passo a passo está em [CONTRIBUTING.md](CONTRIBUTING.md). Para só avisar de um erro, abra uma [issue](https://github.com/oisergiofelix/regras-ensino-superior/issues/new/choose).
-
-## Roadmap
-
-O que já está na base e o que falta fica na [página de roadmap](https://oisergiofelix.github.io/regras-ensino-superior/roadmap.html). Para mudar a lista, veja [ROADMAP.md](ROADMAP.md).
+O projeto está no começo. Para avisar de um erro ou pedir uma regra, abra uma [issue](https://github.com/oisergiofelix/regras-ensino-superior/issues/new/choose). Pull requests são bem-vindos, inclusive feitos direto pelo navegador: o passo a passo está em [CONTRIBUTING.md](CONTRIBUTING.md). Toda mudança passa por uma verificação automática e só entra com aprovação do mantenedor.
 
 ## Estrutura do repositório
 
 ```
 regras/<tema>/RA-*.md   as regras
-regras/_modelo.md       modelo para regra nova
-COMO-FUNCIONA.md        as regras do produto
-assuntos.yaml           do assunto ao artigo de lei
 normas/                 textos e fichas das normas, a escada e a árvore
 temas/                  textos por assunto
-glossario.md, fontes.md
-scripts/regras.py       verificação, árvore e publicação
-scripts/planalto.py     extração de texto e histórico do Planalto
-scripts/andamento.py    issue e página com o andamento das extrações
+assuntos.yaml           do assunto ao artigo de lei
+COMO-FUNCIONA.md        as regras do produto
+scripts/                verificação, publicação, extração do Planalto e andamento
 tests/                  testes dos scripts
-.github/                verificação, publicação, modelos de issue e pull request
+docs/imagens/           imagens deste README
 ```
 
 ## Licença
 
 O conteúdo está sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br): pode ser usado e adaptado, inclusive comercialmente, desde que a fonte seja citada. O código em `scripts/` e `tests/` está sob a licença MIT. Detalhes em [LICENSE](LICENSE).
 
-Textos de lei e atos oficiais são citados por serem de domínio público. Material de terceiros, como convenções coletivas e publicações de associações, aparece resumido com link para o original.
+Textos de lei e atos oficiais são de domínio público. Material de terceiros, como convenções coletivas e publicações de associações, aparece resumido com link para o original.
+
+Feito por [Sérgio Felix](https://www.linkedin.com/in/oisergiofelix).
