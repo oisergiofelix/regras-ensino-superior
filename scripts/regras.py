@@ -573,7 +573,7 @@ def validar_normas(normas: list[Norma], raiz: Path = RAIZ) -> list[str]:
         for campo in ("data", "publicado_em", "vigente_ate", "conferido_em"):
             if cab[campo] is not None and como_data(cab[campo]) is None:
                 erro(f"'{campo}' precisa ser uma data 'AAAA-MM-DD' ou null")
-        if cab["data"] is None and cab["conferido_em"]:
+        if cab["data"] is None and cab["conferido_em"] and cab["tipo"] not in {"instrumento", "nota_tecnica"}:
             erro("'data' só pode ficar vazia enquanto a norma não foi conferida")
         if cab["situacao"] == "historica" and not cab["vigente_ate"]:
             erro("norma histórica precisa de 'vigente_ate'")
@@ -609,7 +609,11 @@ def validar_normas(normas: list[Norma], raiz: Path = RAIZ) -> list[str]:
 
         # Extração: texto no projeto exige artigos marcados e conferência.
         if cab["extracao"] != "planejada":
-            if not n.artigos:
+            if cab["tipo"] in {"instrumento", "nota_tecnica"}:
+                conteudo = re.search(r"^## Conteúdo extraído\s*$([\s\S]*?)(?=^## |\Z)", n.corpo, re.M)
+                if not conteudo or not re.sub(r"[\s#*\-]", "", conteudo.group(1)):
+                    erro("instrumento ou nota técnica extraída precisa de conteúdo em '## Conteúdo extraído'")
+            elif not n.artigos:
                 erro("norma extraída sem nenhum artigo marcado com <a id=\"art-N\"></a>")
             if not cab["conferido_em"]:
                 erro("norma extraída precisa de 'conferido_em'")

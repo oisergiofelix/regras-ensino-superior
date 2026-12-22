@@ -384,3 +384,19 @@ def test_publicar_gera_site_para_agentes(tmp_path):
     assert "Nenhuma mudança registrada" in pagina
     llms = (saida / "llms.txt").read_text(encoding="utf-8")
     assert "- Cite o id." in llms and "RA-DOC-900" in llms and "arvore.json" in llms
+
+
+def test_instrumento_e_nota_extraidos_sem_artigos_exigem_conteudo_real(tmp_path):
+    raiz = _raiz_exemplo(tmp_path)
+    cf, lei, dec = (_norma(carregar_normas(raiz), i) for i in ("CF-1988", "LEI-1-2000", "DEC-1-2001"))
+    for tipo in ("instrumento", "nota_tecnica"):
+        cab = copy.deepcopy(dec.cab)
+        cab.update(tipo=tipo, extracao="trecho", url_oficial="https://exemplo.gov.br/fonte",
+                   data=None, conferido_em="2020-01-01")
+        caminho = "normas/instrumentos/" + dec.id + ".md"
+        texto = Norma(caminho, cab, "## Conteúdo extraído\n\nSíntese dos indicadores.", [], {})
+        assert validar_normas([cf, lei, texto], raiz) == []
+        vazio = Norma(caminho, cab, "## Conteúdo extraído\n\n", [], {})
+        assert any("precisa de conteúdo" in e for e in validar_normas([cf, lei, vazio], raiz))
+    lei_sem_artigos = Norma(lei.caminho, lei.cab, lei.corpo, [], lei.historico)
+    assert any("sem nenhum artigo" in e for e in validar_normas([cf, lei_sem_artigos, dec], raiz))
